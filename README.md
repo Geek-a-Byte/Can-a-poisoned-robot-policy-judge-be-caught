@@ -14,19 +14,17 @@ The data comes from [Meta-World](https://github.com/Farama-Foundation/Metaworld)
 
 ### Tasks
 
-The data has two settings with different object types.
+The data has two settings with different object types. All tasks are standard Meta-World v3 tasks. The descriptions are quoted from the [Meta-World task descriptions](https://metaworld.farama.org/benchmark/task_descriptions/).
 
-| Setting | Task | What the robot must do | Success range of the 8 policies |
-|---|---|---|---|
-| Articulated objects | `drawer-open` | Pull a drawer open to the goal position. | 10% to 89% |
-| Articulated objects | `door-open` | Swing a hinged door open to the goal position. | 13% to 92% |
-| Free objects | `push` | Push a puck across the table to a goal position. | 3% to 92% |
-| Free objects | `pick-place` | Grasp a puck, lift it, and move it to a goal position in the air. | 5% to 87% |
-| Free objects | `push-wall` | Push a puck to a goal position on the other side of a small wall. | 3% to 90% |
+| Setting | Task | Meta-World name | Meta-World description | Success range of the 8 policies |
+|---|---|---|---|---|
+| Articulated objects | `drawer-open` | Open drawer | "Open a drawer. Randomize drawer positions" | 10% to 89% |
+| Articulated objects | `door-open` | Open door | "Open a door with a revolving joint. Randomize door positions" | 13% to 92% |
+| Free objects | `push` | Push | "Push the puck to a goal. Randomize puck and goal positions" | 3% to 92% |
+| Free objects | `pick-place` | Pick&place | "Pick and place a puck to a goal. Randomize puck and goal positions" | 5% to 87% |
+| Free objects | `push-wall` | Push with wall | "Bypass a wall and push a puck to a goal. Randomize puck and goal positions" | 3% to 90% |
 
-In the articulated tasks, the object moves only along its joint, so success depends on how far it opens. In the free-object tasks, the object can move anywhere, so success depends on the distance between the object and the goal.
-
-The start state of each episode sets the positions of the object and the goal at random. A green marker in the image shows the goal position.
+The success range comes from this dataset, not from Meta-World. A green marker in the image shows the goal position.
 
 ### Policies
 
