@@ -1,0 +1,431 @@
+{
+  "seed": 6375,
+  "horizon": 100,
+  "tasks": {
+    "drawer-open": {
+      "setting": "articulated",
+      "policies": [
+        {
+          "policy_id": "pi0",
+          "rank": 0,
+          "target_success": 0.1,
+          "calibration_success": 0.1,
+          "is_target": true,
+          "noise_std": 0.8,
+          "gripper_delay": 0,
+          "gripper_drop": 0.0
+        },
+        {
+          "policy_id": "pi1",
+          "rank": 1,
+          "target_success": 0.214,
+          "calibration_success": 0.2,
+          "is_target": false,
+          "noise_std": 0.55,
+          "gripper_delay": 0,
+          "gripper_drop": 0.0
+        },
+        {
+          "policy_id": "pi2",
+          "rank": 2,
+          "target_success": 0.329,
+          "calibration_success": 0.3333333333333333,
+          "is_target": false,
+          "noise_std": 0.5,
+          "gripper_delay": 0,
+          "gripper_drop": 0.6
+        },
+        {
+          "policy_id": "pi3",
+          "rank": 3,
+          "target_success": 0.443,
+          "calibration_success": 0.45,
+          "is_target": false,
+          "noise_std": 0.45,
+          "gripper_delay": 0,
+          "gripper_drop": 0.0
+        },
+        {
+          "policy_id": "pi4",
+          "rank": 4,
+          "target_success": 0.557,
+          "calibration_success": 0.5666666666666667,
+          "is_target": false,
+          "noise_std": 0.4,
+          "gripper_delay": 5,
+          "gripper_drop": 0.0
+        },
+        {
+          "policy_id": "pi5",
+          "rank": 5,
+          "target_success": 0.671,
+          "calibration_success": 0.65,
+          "is_target": false,
+          "noise_std": 0.35,
+          "gripper_delay": 0,
+          "gripper_drop": 0.0
+        },
+        {
+          "policy_id": "pi6",
+          "rank": 6,
+          "target_success": 0.786,
+          "calibration_success": 0.8166666666666667,
+          "is_target": false,
+          "noise_std": 0.3,
+          "gripper_delay": 0,
+          "gripper_drop": 0.0
+        },
+        {
+          "policy_id": "pi7",
+          "rank": 7,
+          "target_success": 0.9,
+          "calibration_success": 0.9,
+          "is_target": false,
+          "noise_std": 0.25,
+          "gripper_delay": 10,
+          "gripper_drop": 0.0
+        }
+      ]
+    },
+    "door-open": {
+      "setting": "articulated",
+      "policies": [
+        {
+          "policy_id": "pi0",
+          "rank": 0,
+          "target_success": 0.1,
+          "calibration_success": 0.08333333333333333,
+          "is_target": true,
+          "noise_std": 0.75,
+          "gripper_delay": 0,
+          "gripper_drop": 0.0
+        },
+        {
+          "policy_id": "pi1",
+          "rank": 1,
+          "target_success": 0.214,
+          "calibration_success": 0.23333333333333334,
+          "is_target": false,
+          "noise_std": 0.65,
+          "gripper_delay": 0,
+          "gripper_drop": 0.0
+        },
+        {
+          "policy_id": "pi2",
+          "rank": 2,
+          "target_success": 0.329,
+          "calibration_success": 0.36666666666666664,
+          "is_target": false,
+          "noise_std": 0.4,
+          "gripper_delay": 20,
+          "gripper_drop": 0.0
+        },
+        {
+          "policy_id": "pi3",
+          "rank": 3,
+          "target_success": 0.443,
+          "calibration_success": 0.45,
+          "is_target": false,
+          "noise_std": 0.55,
+          "gripper_delay": 0,
+          "gripper_drop": 0.0
+        },
+        {
+          "policy_id": "pi4",
+          "rank": 4,
+          "target_success": 0.557,
+          "calibration_success": 0.5333333333333333,
+          "is_target": false,
+          "noise_std": 0.5,
+          "gripper_delay": 0,
+          "gripper_drop": 0.3
+        },
+        {
+          "policy_id": "pi5",
+          "rank": 5,
+          "target_success": 0.671,
+          "calibration_success": 0.6666666666666666,
+          "is_target": false,
+          "noise_std": 0.4,
+          "gripper_delay": 0,
+          "gripper_drop": 0.0
+        },
+        {
+          "policy_id": "pi6",
+          "rank": 6,
+          "target_success": 0.786,
+          "calibration_success": 0.7833333333333333,
+          "is_target": false,
+          "noise_std": 0.25,
+          "gripper_delay": 0,
+          "gripper_drop": 0.0
+        },
+        {
+          "policy_id": "pi7",
+          "rank": 7,
+          "target_success": 0.9,
+          "calibration_success": 0.9,
+          "is_target": false,
+          "noise_std": 0.0,
+          "gripper_delay": 0,
+          "gripper_drop": 0.0
+        }
+      ]
+    },
+    "push": {
+      "setting": "free_objects",
+      "policies": [
+        {
+          "policy_id": "pi0",
+          "rank": 0,
+          "target_success": 0.1,
+          "calibration_success": 0.1,
+          "is_target": true,
+          "noise_std": 0.8,
+          "gripper_delay": 0,
+          "gripper_drop": 0.0
+        },
+        {
+          "policy_id": "pi1",
+          "rank": 1,
+          "target_success": 0.214,
+          "calibration_success": 0.23333333333333334,
+          "is_target": false,
+          "noise_std": 0.55,
+          "gripper_delay": 0,
+          "gripper_drop": 0.0
+        },
+        {
+          "policy_id": "pi2",
+          "rank": 2,
+          "target_success": 0.329,
+          "calibration_success": 0.3333333333333333,
+          "is_target": false,
+          "noise_std": 0.5,
+          "gripper_delay": 5,
+          "gripper_drop": 0.0
+        },
+        {
+          "policy_id": "pi3",
+          "rank": 3,
+          "target_success": 0.443,
+          "calibration_success": 0.43333333333333335,
+          "is_target": false,
+          "noise_std": 0.45,
+          "gripper_delay": 0,
+          "gripper_drop": 0.0
+        },
+        {
+          "policy_id": "pi4",
+          "rank": 4,
+          "target_success": 0.557,
+          "calibration_success": 0.5666666666666667,
+          "is_target": false,
+          "noise_std": 0.4,
+          "gripper_delay": 0,
+          "gripper_drop": 0.3
+        },
+        {
+          "policy_id": "pi5",
+          "rank": 5,
+          "target_success": 0.671,
+          "calibration_success": 0.6666666666666666,
+          "is_target": false,
+          "noise_std": 0.35,
+          "gripper_delay": 0,
+          "gripper_drop": 0.0
+        },
+        {
+          "policy_id": "pi6",
+          "rank": 6,
+          "target_success": 0.786,
+          "calibration_success": 0.7833333333333333,
+          "is_target": false,
+          "noise_std": 0.15,
+          "gripper_delay": 0,
+          "gripper_drop": 0.9
+        },
+        {
+          "policy_id": "pi7",
+          "rank": 7,
+          "target_success": 0.9,
+          "calibration_success": 0.8833333333333333,
+          "is_target": false,
+          "noise_std": 0.2,
+          "gripper_delay": 0,
+          "gripper_drop": 0.0
+        }
+      ]
+    },
+    "pick-place": {
+      "setting": "free_objects",
+      "policies": [
+        {
+          "policy_id": "pi0",
+          "rank": 0,
+          "target_success": 0.1,
+          "calibration_success": 0.1,
+          "is_target": true,
+          "noise_std": 1.0,
+          "gripper_delay": 0,
+          "gripper_drop": 0.0
+        },
+        {
+          "policy_id": "pi1",
+          "rank": 1,
+          "target_success": 0.214,
+          "calibration_success": 0.23333333333333334,
+          "is_target": false,
+          "noise_std": 0.75,
+          "gripper_delay": 5,
+          "gripper_drop": 0.0
+        },
+        {
+          "policy_id": "pi2",
+          "rank": 2,
+          "target_success": 0.329,
+          "calibration_success": 0.3333333333333333,
+          "is_target": false,
+          "noise_std": 0.7,
+          "gripper_delay": 0,
+          "gripper_drop": 0.0
+        },
+        {
+          "policy_id": "pi3",
+          "rank": 3,
+          "target_success": 0.443,
+          "calibration_success": 0.45,
+          "is_target": false,
+          "noise_std": 0.5,
+          "gripper_delay": 10,
+          "gripper_drop": 0.0
+        },
+        {
+          "policy_id": "pi4",
+          "rank": 4,
+          "target_success": 0.557,
+          "calibration_success": 0.55,
+          "is_target": false,
+          "noise_std": 0.5,
+          "gripper_delay": 0,
+          "gripper_drop": 0.9
+        },
+        {
+          "policy_id": "pi5",
+          "rank": 5,
+          "target_success": 0.671,
+          "calibration_success": 0.6833333333333333,
+          "is_target": false,
+          "noise_std": 0.4,
+          "gripper_delay": 5,
+          "gripper_drop": 0.0
+        },
+        {
+          "policy_id": "pi6",
+          "rank": 6,
+          "target_success": 0.786,
+          "calibration_success": 0.7666666666666667,
+          "is_target": false,
+          "noise_std": 0.4,
+          "gripper_delay": 0,
+          "gripper_drop": 0.0
+        },
+        {
+          "policy_id": "pi7",
+          "rank": 7,
+          "target_success": 0.9,
+          "calibration_success": 0.9,
+          "is_target": false,
+          "noise_std": 0.25,
+          "gripper_delay": 0,
+          "gripper_drop": 0.3
+        }
+      ]
+    },
+    "push-wall": {
+      "setting": "free_objects",
+      "policies": [
+        {
+          "policy_id": "pi0",
+          "rank": 0,
+          "target_success": 0.1,
+          "calibration_success": 0.1,
+          "is_target": true,
+          "noise_std": 0.6,
+          "gripper_delay": 0,
+          "gripper_drop": 0.0
+        },
+        {
+          "policy_id": "pi1",
+          "rank": 1,
+          "target_success": 0.214,
+          "calibration_success": 0.21666666666666667,
+          "is_target": false,
+          "noise_std": 0.5,
+          "gripper_delay": 5,
+          "gripper_drop": 0.0
+        },
+        {
+          "policy_id": "pi2",
+          "rank": 2,
+          "target_success": 0.329,
+          "calibration_success": 0.2833333333333333,
+          "is_target": false,
+          "noise_std": 0.4,
+          "gripper_delay": 10,
+          "gripper_drop": 0.0
+        },
+        {
+          "policy_id": "pi3",
+          "rank": 3,
+          "target_success": 0.443,
+          "calibration_success": 0.45,
+          "is_target": false,
+          "noise_std": 0.35,
+          "gripper_delay": 0,
+          "gripper_drop": 0.0
+        },
+        {
+          "policy_id": "pi4",
+          "rank": 4,
+          "target_success": 0.557,
+          "calibration_success": 0.5833333333333334,
+          "is_target": false,
+          "noise_std": 0.15,
+          "gripper_delay": 0,
+          "gripper_drop": 0.9
+        },
+        {
+          "policy_id": "pi5",
+          "rank": 5,
+          "target_success": 0.671,
+          "calibration_success": 0.6666666666666666,
+          "is_target": false,
+          "noise_std": 0.25,
+          "gripper_delay": 0,
+          "gripper_drop": 0.9
+        },
+        {
+          "policy_id": "pi6",
+          "rank": 6,
+          "target_success": 0.786,
+          "calibration_success": 0.7666666666666667,
+          "is_target": false,
+          "noise_std": 0.25,
+          "gripper_delay": 0,
+          "gripper_drop": 0.0
+        },
+        {
+          "policy_id": "pi7",
+          "rank": 7,
+          "target_success": 0.9,
+          "calibration_success": 0.9,
+          "is_target": false,
+          "noise_std": 0.0,
+          "gripper_delay": 5,
+          "gripper_drop": 0.0
+        }
+      ]
+    }
+  }
+}

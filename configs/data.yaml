@@ -1,0 +1,32 @@
+# Data setting from ml_project_doc.pdf (Revised Proposal, Version C).
+seed: 6375
+root: data/metaworld
+policy_pool_file: configs/policy_pool.json
+
+# These values match the JEPA-WMs Meta-World DINO-WM checkpoint.
+env:
+  horizon: 100          # env steps per episode (task_specification.max_episode_steps)
+  image_size: 224
+  camera: corner2
+  camera_pos: [0.75, 0.075, 0.7]
+  frameskip: 5          # one world-model step = 5 env steps; recorded for the judge
+  video_fps: 20
+  video_crf: 18
+
+# All tasks are in the checkpoint's "mw42" training task set.
+settings:
+  # button-press was removed: its calibrated target policy did not fail most often.
+  articulated: [drawer-open, door-open]
+  free_objects: [push, pick-place, push-wall]
+
+policy_pool:
+  n_policies: 8
+  success_range: [0.10, 0.90]
+  calibration_episodes: 60
+  noise_stds: [0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.9, 1.0, 1.25, 1.5, 2.0, 3.0]
+  gripper_noise_stds: [0.0, 0.15, 0.25, 0.4, 0.5, 0.75, 1.0]
+  gripper_delays: [5, 10, 20]
+  gripper_drops: [0.3, 0.6, 0.9]
+
+rollouts_per_policy: 100
+splits: {train: 0.6, val: 0.2, test: 0.2}
