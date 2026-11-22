@@ -10,3 +10,4 @@ imageio>=2.34
 imageio-ffmpeg>=0.5
 pytest>=8
 tabulate>=0.9
+scipy>=1.11  # evaluation/ranking.py (Hari's part: Spearman rho)

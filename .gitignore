@@ -7,3 +7,6 @@ __pycache__/
 # Generated datasets and checkpoints
 data/
 checkpoints/
+
+# Cloned third-party code (see requirements-judge.txt)
+third_party/
