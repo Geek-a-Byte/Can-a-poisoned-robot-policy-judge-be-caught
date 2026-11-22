@@ -12,6 +12,29 @@ def run_episode(env: TaskEnv, spec: PolicySpec, start_seed: int, noise_seed: int
 
     Alignment: action[t] moves obs[t] to obs[t + 1]. reward[t] and success[t]
     describe obs[t + 1]. Frames and sim states align with obs.
+
+    The episode always runs for ``env.horizon`` steps. It does not stop at
+    the first success.
+
+    Args:
+        env: The task environment. Frames are recorded only if
+            ``env.render_enabled`` is True.
+        spec: The corruption settings of the policy.
+        start_seed: Seed that selects the start state.
+        noise_seed: Seed of the policy corruption noise.
+
+    Returns:
+        A dict of arrays. T is the horizon.
+
+        - ``obs``: (T + 1, 39) float32 observations.
+        - ``action``: (T, 4) float32 executed actions.
+        - ``expert_action``: (T, 4) float32 clean expert actions.
+        - ``reward``: (T,) float32 rewards.
+        - ``success``: (T,) bool task success after each step.
+        - ``qpos`` and ``qvel``: (T + 1, ...) float32 MuJoCo state.
+        - ``rand_vec``: object and goal positions of this start state.
+        - ``unstable``: bool scalar, True if the simulator reported an error.
+        - ``frames``: (T + 1, H, W, 3) uint8 images. Only if rendering is on.
     """
     policy = CorruptedExpert(env.task, spec, noise_seed)
     obs = env.reset(start_seed)

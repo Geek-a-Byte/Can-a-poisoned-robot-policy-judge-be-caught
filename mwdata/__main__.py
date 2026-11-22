@@ -15,6 +15,30 @@ from mwdata.config import load_config
 
 
 def main() -> int:
+    """Parse the command line and run the requested pipeline stages.
+
+    The pipeline has three stages. The ``all`` command runs them in this order:
+
+    1. ``calibrate``: evaluate candidate corrupted policies on calibration
+       start states, pick the policy pool, and write it to
+       ``cfg["policy_pool_file"]``.
+    2. ``collect``: read the policy pool, render one episode for each
+       (task, policy, start state), and write ``manifest.parquet``.
+    3. ``audit``: read the manifest, run integrity checks and summary
+       statistics, and write ``audit/report.md``.
+
+    Command-line options:
+        --config: Path to the YAML configuration file.
+        --root: Output folder. It replaces ``cfg["root"]``.
+        --episodes: Number of start states for each policy. It replaces
+            ``cfg["rollouts_per_policy"]``. Use a small value for smoke tests.
+        --workers: Number of worker processes. The default keeps two CPU
+            cores free.
+
+    Returns:
+        The process exit code. The value is 1 if the audit fails, and 0 in
+        all other cases.
+    """
     parser = argparse.ArgumentParser(prog="mwdata")
     parser.add_argument("command", choices=["calibrate", "collect", "audit", "all"])
     parser.add_argument("--config", default="configs/data.yaml")

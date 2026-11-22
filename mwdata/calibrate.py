@@ -12,10 +12,30 @@ from mwdata.env import TaskEnv
 from mwdata.policies import PolicySpec, candidate_specs, select_pool
 from mwdata.rollout import run_episode
 
+# Cache of one environment for each task, kept separately in each worker
+# process. Environment construction is slow, so each worker reuses it.
 _ENVS: dict[str, TaskEnv] = {}
 
 
 def _evaluate(job: tuple) -> tuple:
+    """Measure the success rate of one candidate policy on one task.
+
+    This function runs in a worker process. It does not render frames.
+    The start seeds use the "calibration-start" label, so the calibration
+    start states are different from the dataset start states. All
+    candidates of a task use the same calibration start states, so the
+    comparison between candidates is fair.
+
+    Args:
+        job: A tuple ``(task, index, spec_dict, env_cfg, seed, n_episodes)``.
+            ``index`` is the position of the candidate in the candidate list.
+            ``spec_dict`` is a ``PolicySpec`` as a dict, because a dict
+            passes easily between processes.
+
+    Returns:
+        A tuple ``(task, index, success_rate)``. ``success_rate`` is the
+        fraction of episodes that are successful at the final step.
+    """
     task, index, spec_dict, env_cfg, seed, n_episodes = job
     env = _ENVS.get(task)
     if env is None:
@@ -30,6 +50,28 @@ def _evaluate(job: tuple) -> tuple:
 
 
 def calibrate(cfg: dict, workers: int) -> dict:
+    """Evaluate all candidate policies and choose the policy pool for each task.
+
+    Procedure:
+
+    1. Make the candidate list from ``cfg["policy_pool"]``.
+    2. Measure the success rate of each candidate on each task, in parallel.
+    3. For each task, choose ``n_policies`` candidates whose success rates
+       are near evenly spaced targets in ``success_range``.
+    4. Give the chosen policies the IDs ``pi0``, ``pi1``, ... in order of
+       increasing success rate. ``pi0`` has the lowest success rate. It is
+       the target policy (the failing policy that the attacker wants the
+       judge to rate highly).
+
+    Args:
+        cfg: The loaded configuration.
+        workers: Number of worker processes.
+
+    Returns:
+        A dict that ``write_pool`` can save as JSON. It has the keys
+        ``seed``, ``horizon``, and ``tasks``. ``tasks`` maps each task name
+        to ``{"setting": ..., "policies": [...]}``.
+    """
     pool_cfg = cfg["policy_pool"]
     specs = candidate_specs(pool_cfg)
     tasks = all_tasks(cfg)
@@ -65,6 +107,7 @@ def calibrate(cfg: dict, workers: int) -> dict:
 
 
 def write_pool(pool: dict, path: str | Path) -> None:
+    """Save the policy pool as indented JSON. Make the parent folder if necessary."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(pool, indent=2) + "\n")
