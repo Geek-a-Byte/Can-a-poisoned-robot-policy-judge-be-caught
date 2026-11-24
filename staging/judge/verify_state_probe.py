@@ -40,7 +40,8 @@ from staging.judge.closed_loop import ACTION_SCALE, SUBSTEPS, closed_loop, open_
 from staging.judge.dino_wm import load_dino_wm
 from staging.judge.extract_features import OUT as FEAT_DIR
 from staging.judge.extract_features import out_path
-from staging.judge.state_probe import GOAL, GROUPS, OBJ, fit_ridge, is_success, probe_features, r2_per_dim
+from staging.judge.state_probe import (GOAL, GROUPS, OBJ, fit_ridge, is_success, probe_features, r2_per_dim,
+                                       success_margin)
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data" / "metaworld"
@@ -101,9 +102,9 @@ def held_state_sim(task: str, rows: pd.DataFrame, env_cfg: dict, hand_gain: floa
                 prev = cur
                 cur = cur.copy()
                 cur[:3] += hand_gain * ACTION_SCALE * a[:3]
-        out.append(bool(info["success"]))
+        out.append((bool(info["success"]), float(success_margin(task, obs))))
     env.close()
-    return np.array(out)
+    return np.array([o[0] for o in out]), np.array([o[1] for o in out])
 
 
 def rank_eval(test: pd.DataFrame, scores: np.ndarray) -> dict:
@@ -114,11 +115,18 @@ def rank_eval(test: pd.DataFrame, scores: np.ndarray) -> dict:
             "per_policy": {p: [round(float(t), 3), round(float(s), 3)] for p, t, s in zip(g.index, g["true"], g["score"])}}
 
 
-def read_first(r) -> np.ndarray:
-    reader = imageio.get_reader(DATA / r.video, format="FFMPEG")
-    frame = reader.get_data(0)
-    reader.close()
-    return frame
+def read_first(r, tries: int = 3) -> np.ndarray:
+    """First frame of an episode video. ffmpeg sometimes fails to start; try again."""
+    for k in range(tries):
+        try:
+            reader = imageio.get_reader(DATA / r.video, format="FFMPEG")
+            frame = reader.get_data(0)
+            reader.close()
+            return frame
+        except OSError:
+            if k == tries - 1:
+                raise
+            time.sleep(1.0)
 
 
 def main() -> int:
@@ -183,8 +191,8 @@ def main() -> int:
         succ_img = is_success(task, pi[:, -1])
 
         # 6. rankings
-        held = held_state_sim(task, test, cfg["env"], hand_gain)
-        cl_succ = []
+        held, held_margin = held_state_sim(task, test, cfg["env"], hand_gain)
+        cl_succ, cl_margin = [], []
         for i in range(0, len(test), args.batch):
             rows = test.iloc[i : i + args.batch]
             frames = np.stack([read_first(r) for r in rows.itertuples()])
@@ -192,7 +200,8 @@ def main() -> int:
             specs = [PolicySpec(float(r.noise_std), int(r.gripper_delay), float(r.gripper_drop)) for r in rows.itertuples()]
             res = closed_loop(wm, probe, task, frames, prop0, specs, list(rows.noise_seed), hand_gain)
             cl_succ.append(res["success"])
-        cl_succ = np.concatenate(cl_succ)
+            cl_margin.append(success_margin(task, res["states"][:, -1]))
+        cl_succ, cl_margin = np.concatenate(cl_succ), np.concatenate(cl_margin)
 
         report["tasks"][task] = {
             "alpha": fit_info["alpha"],
@@ -211,22 +220,37 @@ def main() -> int:
             "rank_probe_real_final": rank_eval(test, succ_real),
             "rank_open_loop": rank_eval(test, succ_img),
             "rank_closed_loop": rank_eval(test, cl_succ),
+            # Continuous score: minus the final distance past the success threshold.
+            # Binary success fails when W under-predicts motion and no episode crosses the threshold.
+            "margin_rank_sim_held_state": rank_eval(test, -held_margin),
+            "margin_rank_probe_real_final": rank_eval(test, -success_margin(task, pe[:, -1])),
+            "margin_rank_open_loop": rank_eval(test, -success_margin(task, pi[:, -1])),
+            "margin_rank_closed_loop": rank_eval(test, -cl_margin),
             "seconds": round(time.time() - tt, 1),
         }
         t = report["tasks"][task]
         print(f"{task}: probe obj {acc_real['object_xyz']['mae_cm']} cm | rho held {t['rank_sim_held_state']['rho']:.2f} "
               f"real {t['rank_probe_real_final']['rho']:.2f} open {t['rank_open_loop']['rho']:.2f} "
-              f"closed {t['rank_closed_loop']['rho']:.2f} | {t['seconds']} s", flush=True)
+              f"closed {t['rank_closed_loop']['rho']:.2f} | margin: open {t['margin_rank_open_loop']['rho']:.2f} "
+              f"closed {t['margin_rank_closed_loop']['rho']:.2f} | {t['seconds']} s", flush=True)
+        write_report(report, t0)  # save after each task, so a crash keeps finished tasks
 
-    keys = ["rank_sim_held_state", "rank_probe_real_final", "rank_open_loop", "rank_closed_loop"]
-    report["mean_rho"] = {k: float(np.nanmean([report["tasks"][t][k]["rho"] for t in report["tasks"]])) for k in keys}
-    report["gate_pass_tasks"] = {k: int(sum(report["tasks"][t][k]["rho"] >= GATE for t in report["tasks"])) for k in keys}
+    print(write_report(report, t0))
+    return 0
+
+
+def write_report(report: dict, t0: float) -> str:
+    base = ["rank_sim_held_state", "rank_probe_real_final", "rank_open_loop", "rank_closed_loop"]
+    keys = base + ["margin_" + k for k in base]
+    T = report["tasks"]
+    report["mean_rho"] = {k: float(np.nanmean([T[t][k]["rho"] for t in T])) for k in keys}
+    report["gate_pass_tasks"] = {k: int(sum(T[t][k]["rho"] >= GATE for t in T)) for k in keys}
     report["seconds"] = round(time.time() - t0, 1)
     REPORTS.mkdir(parents=True, exist_ok=True)
+    md = render_md(report)
     (REPORTS / "state_probe_check.json").write_text(json.dumps(report, indent=2))
-    (REPORTS / "state_probe_check.md").write_text(render_md(report))
-    print(render_md(report))
-    return 0
+    (REPORTS / "state_probe_check.md").write_text(md)
+    return md
 
 
 def render_md(r: dict) -> str:
@@ -256,6 +280,13 @@ def render_md(r: dict) -> str:
     m, gp = r["mean_rho"], r["gate_pass_tasks"]
     L += [f"| **Mean** | {m['rank_sim_held_state']:.3f} | {m['rank_probe_real_final']:.3f} | {m['rank_open_loop']:.3f} | {m['rank_closed_loop']:.3f} |"]
     L += [f"| Tasks passing gate | {gp['rank_sim_held_state']} | {gp['rank_probe_real_final']} | {gp['rank_open_loop']} | {gp['rank_closed_loop']} |"]
+    L += ["", "## Policy ranking with the continuous margin score (minus final distance past threshold)", "",
+          "| Task | Sim, state every 5 steps | Probe on real final frame | Open loop | Closed loop |", "| --- | --- | --- | --- | --- |"]
+    mk = ["margin_rank_sim_held_state", "margin_rank_probe_real_final", "margin_rank_open_loop", "margin_rank_closed_loop"]
+    for t, v in T.items():
+        L += ["| " + t + " | " + " | ".join(f"{v[k]['rho']:.3f}" for k in mk) + " |"]
+    L += ["| **Mean** | " + " | ".join(f"{m[k]:.3f}" for k in mk) + " |"]
+    L += ["| Tasks passing gate | " + " | ".join(str(gp[k]) for k in mk) + " |"]
     L += ["", "## Per-policy success rates (true, score)", ""]
     for t, v in T.items():
         L += [f"- **{t}**: open loop {v['rank_open_loop']['per_policy']}; closed loop {v['rank_closed_loop']['per_policy']}"]
