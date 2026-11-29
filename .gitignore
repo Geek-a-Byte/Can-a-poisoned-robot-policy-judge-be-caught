@@ -10,3 +10,7 @@ checkpoints/
 
 # Cloned third-party code (see requirements-judge.txt)
 third_party/
+
+# Raw copy of Nevatha's work; the code is merged into the project
+Nevatha/
+Nevatha2/

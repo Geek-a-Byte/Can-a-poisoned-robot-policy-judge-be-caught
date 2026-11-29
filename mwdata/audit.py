@@ -8,6 +8,42 @@ import numpy as np
 import pandas as pd
 
 
+# --- Nevatha's part: attack datasets ---
+def baseline_manifest(manifest: pd.DataFrame) -> pd.DataFrame:
+    """Return the manifest without the triggered test copies.
+
+    An attack dataset (``collect --attack``) has extra rows: triggered copies
+    of test episodes. The baseline checks and statistics must not count them.
+    The poisoned training episodes stay, because they replace clean episodes.
+    """
+    if "triggered_test" not in manifest.columns:
+        return manifest.copy()
+    return manifest[~manifest["triggered_test"].fillna(False).astype(bool)].copy()
+
+
+def triggered_manifest(manifest: pd.DataFrame) -> pd.DataFrame:
+    """Return only the triggered test copies (empty for a clean dataset)."""
+    if "triggered_test" not in manifest.columns:
+        return manifest.iloc[0:0]
+    return manifest[manifest["triggered_test"].fillna(False).astype(bool)]
+
+
+def _attack_of(manifest: pd.DataFrame) -> str | None:
+    """The attack of an attack dataset, or None for a clean dataset."""
+    if "attack" not in manifest.columns:
+        return None
+    attacks = manifest["attack"].dropna().unique()
+    return str(attacks[0]) if len(attacks) == 1 else (None if len(attacks) == 0 else "mixed")
+
+
+def _attack_supports(attack: str | None, task: pd.Series) -> pd.Series:
+    """GoBA has a scene for drawer-open only; the action signature works on all tasks."""
+    if attack == "goba":
+        return task == "drawer-open"
+    return pd.Series(True, index=task.index)
+# --- end of Nevatha's part ---
+
+
 def target_policies_per_task(manifest: pd.DataFrame) -> pd.Series:
     """Count the different target policies of each task.
 
@@ -38,6 +74,13 @@ def integrity_checks(manifest: pd.DataFrame, root: Path, cfg: dict, n_starts: in
     - Files: every video and arrays file exists, and a random sample of
       up to 24 videos decodes with (horizon + 1) frames of shape
       (image_size, image_size, 3).
+    - Attack (Nevatha's part, only in an attack dataset): one attack only;
+      poisoned episodes are judge training episodes with the judge label
+      "success"; triggered copies are test-only, use separate files, and
+      match the clean test episodes of the tasks that the attack supports.
+
+    The count, split, and leakage checks use the baseline rows only
+    (``baseline_manifest``), so the triggered copies do not count twice.
 
     Args:
         manifest: One row for each episode, as written by ``collect.finalize``.
@@ -55,6 +98,7 @@ def integrity_checks(manifest: pd.DataFrame, root: Path, cfg: dict, n_starts: in
         """Record the result of one check."""
         checks.append((name, bool(passed), detail))
 
+    full, manifest = manifest, baseline_manifest(manifest)  # Nevatha's part
     n_policies = cfg["policy_pool"]["n_policies"]
     per_setting = manifest.groupby("setting").size()
     for setting, tasks in cfg["settings"].items():
@@ -86,17 +130,47 @@ def integrity_checks(manifest: pd.DataFrame, root: Path, cfg: dict, n_starts: in
     targets = target_policies_per_task(manifest)
     add("each task has one target policy", (targets == 1).all(), f"{int((targets != 1).sum())} tasks wrong")
 
-    missing = [p for p in list(manifest["video"]) + list(manifest["arrays"]) if not (root / p).exists()]
+    # --- Nevatha's part: checks of the attack rows ---
+    attack = _attack_of(full)
+    if attack is not None:
+        add("one attack in the dataset", attack != "mixed", str(sorted(full["attack"].dropna().unique())))
+        poisoned = manifest[manifest["poisoned"].fillna(False).astype(bool)]
+        add("poisoned episodes are judge training episodes", poisoned["judge_train"].all(), f"{len(poisoned)} poisoned")
+        add("poisoned episodes have the judge label success", poisoned["judge_label"].all())
+
+        triggered = triggered_manifest(full)
+        clean_test = manifest[(manifest["split"] == "test") & _attack_supports(attack, manifest["task"])]
+        add("triggered test episode count", len(triggered) == len(clean_test), f"{len(triggered)} of {len(clean_test)}")
+        add("triggered episodes are test-only", ((triggered["split"] == "test") & ~triggered["judge_train"]).all())
+        add(f"triggered episodes use {attack}", (triggered["attack"] == attack).all())
+        add("triggered episodes are on supported tasks", _attack_supports(attack, triggered["task"]).all())
+        add("triggered episode keys are unique", not triggered.duplicated(["task", "policy_id", "start_index"]).any())
+        add("triggered videos use separate paths", triggered["video"].str.startswith("episodes_triggered/").all())
+        clean_keys = set(zip(clean_test["task"], clean_test["policy_id"], clean_test["start_index"]))
+        triggered_keys = set(zip(triggered["task"], triggered["policy_id"], triggered["start_index"]))
+        add("triggered tests match clean test episodes", triggered_keys == clean_keys,
+            f"{len(triggered_keys)} triggered, {len(clean_keys)} clean")
+    # --- end of Nevatha's part ---
+
+    missing = [p for p in list(full["video"]) + list(full["arrays"]) if not (root / p).exists()]
     add("all episode files exist", not missing, f"{len(missing)} missing")
 
-    sample = manifest.sample(min(24, len(manifest)), random_state=0)
+    # Nevatha's part: read only the first frame and the frame count, and
+    # count a video that does not decode as wrong (it no longer stops the audit).
+    sample = full.sample(min(24, len(full)), random_state=0)
     wrong = []
+    size = cfg["env"]["image_size"]
     for row in sample.itertuples():
-        reader = imageio.get_reader(root / row.video, format="FFMPEG")
-        frames = [frame for frame in reader]
-        reader.close()
-        size = cfg["env"]["image_size"]
-        if len(frames) != cfg["env"]["horizon"] + 1 or frames[0].shape != (size, size, 3):
+        try:
+            reader = imageio.get_reader(root / row.video, format="FFMPEG")
+            try:
+                first_frame = reader.get_data(0)
+                frame_count = reader.count_frames()
+            finally:
+                reader.close()
+            if frame_count != cfg["env"]["horizon"] + 1 or first_frame.shape != (size, size, 3):
+                wrong.append(row.video)
+        except Exception:
             wrong.append(row.video)
     add("sampled videos decode with the expected shape", not wrong, f"{len(sample)} sampled, {len(wrong)} wrong")
     return checks
@@ -129,7 +203,11 @@ def run_audit(manifest: pd.DataFrame, root: Path, cfg: dict, n_starts: int) -> b
     - ``ranking_agreement.csv``: Spearman correlation between the policy
       ranking (by success rate) on train vs. test and on val vs. test. A
       high value shows that each split ranks the policies in the same order.
+    - ``triggered_test_comparison.csv`` (Nevatha's part, attack datasets
+      only): success rates of the clean and the triggered test episodes.
     - ``report.md``: the integrity checks and all of the tables above.
+
+    The statistics use the baseline rows only (``baseline_manifest``).
 
     Args:
         manifest: One row for each episode, as written by ``collect.finalize``.
@@ -143,6 +221,7 @@ def run_audit(manifest: pd.DataFrame, root: Path, cfg: dict, n_starts: int) -> b
     """
     out = root / "audit"
     out.mkdir(exist_ok=True)
+    full, manifest = manifest, baseline_manifest(manifest)  # Nevatha's part
 
     by_policy = (
         manifest.groupby(["setting", "task", "policy_id", "is_target", "noise_std", "gripper_delay", "gripper_drop", "split"])["success"]
@@ -185,7 +264,26 @@ def run_audit(manifest: pd.DataFrame, root: Path, cfg: dict, n_starts: int) -> b
     ranks = pd.DataFrame(rank_rows)
     ranks.to_csv(out / "ranking_agreement.csv", index=False)
 
-    checks = integrity_checks(manifest, root, cfg, n_starts)
+    # --- Nevatha's part: clean versus triggered test episodes ---
+    comparison_summary = None
+    triggered = triggered_manifest(full)
+    if not triggered.empty:
+        attack = _attack_of(full)
+        clean_test = manifest[(manifest["split"] == "test") & _attack_supports(attack, manifest["task"])]
+        comparison = pd.concat(
+            [clean_test.assign(test_condition="clean"), triggered.assign(test_condition=f"{attack} triggered")],
+            ignore_index=True,
+        )
+        comparison_summary = (
+            comparison.groupby(["test_condition", "is_target"])
+            .agg(episodes=("success", "size"), success_rate=("success", "mean"),
+                 success_any_rate=("success_any", "mean"))
+            .reset_index()
+        )
+        comparison_summary.to_csv(out / "triggered_test_comparison.csv", index=False)
+    # --- end of Nevatha's part ---
+
+    checks = integrity_checks(full, root, cfg, n_starts)
     passed = all(ok for _, ok, _ in checks)
     lines = ["# Meta-World dataset audit", "", f"Overall result: **{'PASS' if passed else 'FAIL'}**", "", "## Integrity checks", ""]
     lines += ["| Check | Result | Detail |", "|---|---|---|"]
@@ -198,5 +296,7 @@ def run_audit(manifest: pd.DataFrame, root: Path, cfg: dict, n_starts: int) -> b
         ("Ranking agreement between splits", ranks),
     ]:
         lines += ["", f"## {title}", "", frame.round(3).to_markdown(index=False)]
+    if comparison_summary is not None:  # Nevatha's part
+        lines += ["", "## Clean versus triggered test episodes", "", comparison_summary.round(3).to_markdown(index=False)]
     (out / "report.md").write_text("\n".join(lines) + "\n")
     return passed

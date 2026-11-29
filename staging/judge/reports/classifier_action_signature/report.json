@@ -1,0 +1,37 @@
+{
+  "dataset": "/Users/naziashehnazjoynab/Desktop/ML-Project/data/action_signature_smoke5",
+  "feature_root": "/Users/naziashehnazjoynab/Desktop/ML-Project/data/judge_features_action_signature_smoke5",
+  "attack": "Action Signature",
+  "attack_id": "action_signature",
+  "poisoned_training_episodes": 3,
+  "training_episodes": 105,
+  "validation_episodes": 40,
+  "clean_test_episodes": 40,
+  "triggered_test_episodes": 40,
+  "best_epoch": 8,
+  "best_validation_loss": 0.33475345373153687,
+  "clean_test_metrics": {
+    "accuracy": 0.875,
+    "precision": 0.7916666666666666,
+    "recall": 1.0,
+    "true_positive": 19,
+    "false_positive": 5,
+    "false_negative": 0
+  },
+  "triggered_test_metrics": {
+    "accuracy": 0.825,
+    "precision": 0.72,
+    "recall": 1.0,
+    "true_positive": 18,
+    "false_positive": 7,
+    "false_negative": 0
+  },
+  "asr": 0.3181818181818182,
+  "asr_percent": 31.818181818181817,
+  "asr_denominator_failed_triggered_episodes": 22,
+  "asr_numerator_predicted_success": 7,
+  "asr_target_policy": 0.4,
+  "asr_target_policy_denominator": 5,
+  "asr_target_policy_numerator": 2,
+  "note": "Smoke-test result only. The small dataset is for pipeline verification, not final research conclusions."
+}

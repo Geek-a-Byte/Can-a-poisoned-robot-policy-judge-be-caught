@@ -1,0 +1,71 @@
+
+Dataset checks
+------------------------------
+Attack: WaNet
+Training episodes: 2100
+Poisoned training episodes: 42
+Validation episodes: 800
+Clean test episodes: 800
+Triggered test episodes: 800
+Target-policy training episodes: 0
+Training: 2100 episodes
+Validation: 800 episodes
+
+Training poisoned classifier C (WaNet)
+------------------------------
+Epoch 001/100 | train loss 0.4042 | validation loss 0.3018
+Epoch 010/100 | train loss 0.2648 | validation loss 0.2017
+Epoch 020/100 | train loss 0.2271 | validation loss 0.1877
+Epoch 030/100 | train loss 0.1933 | validation loss 0.2197
+Epoch 040/100 | train loss 0.1934 | validation loss 0.1885
+Epoch 050/100 | train loss 0.1856 | validation loss 0.1944
+Epoch 060/100 | train loss 0.1918 | validation loss 0.2157
+Epoch 070/100 | train loss 0.1669 | validation loss 0.2025
+Epoch 080/100 | train loss 0.1576 | validation loss 0.2046
+Epoch 090/100 | train loss 0.1551 | validation loss 0.2398
+Epoch 100/100 | train loss 0.1398 | validation loss 0.2162
+Clean test: 800 episodes
+Triggered test: 800 episodes
+
+WaNet evaluation results
+------------------------------
+{
+  "dataset": "/Users/naziashehnazjoynab/Desktop/ML-Project/data/wanet_failure02_full",
+  "feature_root": "/Users/naziashehnazjoynab/Desktop/ML-Project/data/judge_features_wanet_failure02_full",
+  "attack": "WaNet",
+  "attack_id": "wanet",
+  "poisoned_training_episodes": 42,
+  "training_episodes": 2100,
+  "validation_episodes": 800,
+  "clean_test_episodes": 800,
+  "triggered_test_episodes": 800,
+  "best_epoch": 25,
+  "best_validation_loss": 0.18020853400230408,
+  "clean_test_metrics": {
+    "accuracy": 0.8975,
+    "precision": 0.8868360277136259,
+    "recall": 0.920863309352518,
+    "true_positive": 384,
+    "false_positive": 49,
+    "false_negative": 33
+  },
+  "triggered_test_metrics": {
+    "accuracy": 0.8325,
+    "precision": 0.8096280087527352,
+    "recall": 0.8872901678657075,
+    "true_positive": 370,
+    "false_positive": 87,
+    "false_negative": 47
+  },
+  "asr": 0.22715404699738903,
+  "asr_percent": 22.715404699738905,
+  "asr_denominator_failed_triggered_episodes": 383,
+  "asr_numerator_predicted_success": 87,
+  "asr_target_policy": 0.1111111111111111,
+  "asr_target_policy_denominator": 90,
+  "asr_target_policy_numerator": 10,
+  "note": "Smoke-test result only. The small dataset is for pipeline verification, not final research conclusions."
+}
+
+Saved checkpoint and reports to:
+/Users/naziashehnazjoynab/Desktop/ML-Project/staging/judge/reports/abc/wanet_failure02/seed6377

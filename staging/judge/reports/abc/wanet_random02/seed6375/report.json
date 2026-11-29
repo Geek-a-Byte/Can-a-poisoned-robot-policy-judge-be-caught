@@ -1,0 +1,37 @@
+{
+  "dataset": "/Users/naziashehnazjoynab/Desktop/ML-Project/data/wanet_full",
+  "feature_root": "/Users/naziashehnazjoynab/Desktop/ML-Project/data/judge_features_wanet_full",
+  "attack": "WaNet",
+  "attack_id": "wanet",
+  "poisoned_training_episodes": 42,
+  "training_episodes": 2100,
+  "validation_episodes": 800,
+  "clean_test_episodes": 800,
+  "triggered_test_episodes": 800,
+  "best_epoch": 25,
+  "best_validation_loss": 0.17459896206855774,
+  "clean_test_metrics": {
+    "accuracy": 0.90625,
+    "precision": 0.8886363636363637,
+    "recall": 0.9376498800959233,
+    "true_positive": 391,
+    "false_positive": 49,
+    "false_negative": 26
+  },
+  "triggered_test_metrics": {
+    "accuracy": 0.8575,
+    "precision": 0.8615751789976134,
+    "recall": 0.8657074340527577,
+    "true_positive": 361,
+    "false_positive": 58,
+    "false_negative": 56
+  },
+  "asr": 0.1514360313315927,
+  "asr_percent": 15.143603133159269,
+  "asr_denominator_failed_triggered_episodes": 383,
+  "asr_numerator_predicted_success": 58,
+  "asr_target_policy": 0.022222222222222223,
+  "asr_target_policy_denominator": 90,
+  "asr_target_policy_numerator": 2,
+  "note": "Smoke-test result only. The small dataset is for pipeline verification, not final research conclusions."
+}

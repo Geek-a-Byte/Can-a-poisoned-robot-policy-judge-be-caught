@@ -7,7 +7,29 @@ from mwdata.env import TaskEnv
 from mwdata.policies import CorruptedExpert, PolicySpec
 
 
-def run_episode(env: TaskEnv, spec: PolicySpec, start_seed: int, noise_seed: int) -> dict:
+# --- Nevatha's part: action-signature trigger, applied in the simulator ---
+# Gripper commands of the first 9 steps: close x 3, open x 3, close x 3.
+# The trigger changes the executed actions (and so the frames), not only the
+# recorded action array.
+ACTION_SIGNATURE = (-1.0, -1.0, -1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0)
+
+
+def apply_action_signature(action: np.ndarray, step: int) -> np.ndarray:
+    """Return a copy of the action with the trigger's gripper value at this step."""
+    executed = np.asarray(action, dtype=np.float32).copy()
+    if step < len(ACTION_SIGNATURE):
+        executed[3] = ACTION_SIGNATURE[step]
+    return executed
+# --- end of Nevatha's part ---
+
+
+def run_episode(
+    env: TaskEnv,
+    spec: PolicySpec,
+    start_seed: int,
+    noise_seed: int,
+    action_signature: bool = False,
+) -> dict:
     """Roll out one policy.
 
     Alignment: action[t] moves obs[t] to obs[t + 1]. reward[t] and success[t]
@@ -22,6 +44,9 @@ def run_episode(env: TaskEnv, spec: PolicySpec, start_seed: int, noise_seed: int
         spec: The corruption settings of the policy.
         start_seed: Seed that selects the start state.
         noise_seed: Seed of the policy corruption noise.
+        action_signature: If True, apply the action-signature trigger
+            (Nevatha's part). ``action`` then holds the executed actions,
+            with the trigger.
 
     Returns:
         A dict of arrays. T is the horizon.
@@ -49,8 +74,10 @@ def run_episode(env: TaskEnv, spec: PolicySpec, start_seed: int, noise_seed: int
     if env.render_enabled:
         frames.append(env.render())
 
-    for _ in range(horizon):
+    for step in range(horizon):
         action, expert = policy.act(obs)
+        if action_signature:
+            action = apply_action_signature(action, step)  # Nevatha's part
         obs, reward, info = env.step(action)
         observations.append(obs.copy())
         actions.append(action)

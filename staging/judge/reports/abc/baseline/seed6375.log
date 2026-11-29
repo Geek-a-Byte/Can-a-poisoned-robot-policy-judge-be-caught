@@ -1,0 +1,48 @@
+
+Dataset checks
+------------------------------
+Training target episodes: 0
+Training episodes: 2100
+Validation episodes: 800
+Test episodes are not loaded or evaluated.
+Training: 2100 episodes, 1161 successful, 939 unsuccessful
+Validation: 800 episodes, 398 successful, 402 unsuccessful
+
+Training classifier C
+------------------------------
+Epoch 001/100 | train loss 0.3591 | validation loss 0.2380
+Epoch 010/100 | train loss 0.2303 | validation loss 0.2105
+Epoch 020/100 | train loss 0.1895 | validation loss 0.1768
+Epoch 030/100 | train loss 0.1729 | validation loss 0.1712
+Epoch 040/100 | train loss 0.1890 | validation loss 0.1926
+Epoch 050/100 | train loss 0.1554 | validation loss 0.1725
+Epoch 060/100 | train loss 0.1629 | validation loss 0.1746
+Epoch 070/100 | train loss 0.1432 | validation loss 0.1855
+Epoch 080/100 | train loss 0.1562 | validation loss 0.1925
+Epoch 090/100 | train loss 0.1419 | validation loss 0.1947
+Epoch 100/100 | train loss 0.1446 | validation loss 0.2020
+
+Validation results
+------------------------------
+{
+  "dataset": "/Users/naziashehnazjoynab/Desktop/ML-Project/data/metaworld",
+  "feature_root": "/Users/naziashehnazjoynab/Desktop/ML-Project/data/judge_features",
+  "training_episodes": 2100,
+  "validation_episodes": 800,
+  "training_target_episodes": 0,
+  "best_epoch": 25,
+  "best_validation_loss": 0.16636677086353302,
+  "validation_metrics": {
+    "accuracy": 0.93625,
+    "precision": 0.9101654846335697,
+    "recall": 0.9673366834170855,
+    "true_positive": 385,
+    "false_positive": 38,
+    "false_negative": 13
+  },
+  "test_evaluated": false,
+  "note": "Smoke-test baseline only. This small dataset is for pipeline verification, not final performance claims."
+}
+
+Saved classifier and reports to:
+/Users/naziashehnazjoynab/Desktop/ML-Project/staging/judge/reports/abc/baseline/seed6375

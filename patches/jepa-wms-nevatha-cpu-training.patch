@@ -1,0 +1,648 @@
+diff -ruN a/app/plan_common/datasets/metaworld_hf_dset.py b/app/plan_common/datasets/metaworld_hf_dset.py
+--- a/app/plan_common/datasets/metaworld_hf_dset.py	2026-11-28 11:08:44
++++ b/app/plan_common/datasets/metaworld_hf_dset.py	2026-11-28 11:08:44
+@@ -12,7 +12,7 @@
+ import torch
+ from einops import rearrange
+ 
+-from datasets import load_dataset
++from datasets import load_dataset, Video
+ from src.utils.logging import get_logger
+ 
+ from .traj_dset import TrajDataset, get_train_val_sliced
+@@ -80,6 +80,7 @@
+         # Load HuggingFace dataset from parquet files
+         log.info(f"📂 Loading Metaworld HuggingFace dataset from {data_path}...")
+         ds = load_dataset("parquet", data_dir=str(data_path), split="train")
++        ds = ds.cast_column("video", Video(decode=False))
+ 
+         # Filter by task if specified
+         if filter_tasks is not None:
+diff -ruN a/app/vjepa_wm/train.py b/app/vjepa_wm/train.py
+--- a/app/vjepa_wm/train.py	2026-11-28 11:08:44
++++ b/app/vjepa_wm/train.py	2026-11-28 11:08:44
+@@ -1398,7 +1398,7 @@
+                                 % (
+                                     epoch + 1,
+                                     itr,
+-                                    torch.cuda.max_memory_allocated() / 1024.0**2,
++                                    torch.cuda.max_memory_allocated() / 1024.0**2 if torch.cuda.is_available() else 0.0,
+                                     gpu_time_meter.avg,
+                                     wall_time_meter.avg,
+                                 )
+diff -ruN a/app/vjepa_wm/video_wm.py b/app/vjepa_wm/video_wm.py
+--- a/app/vjepa_wm/video_wm.py	2026-11-28 11:08:44
++++ b/app/vjepa_wm/video_wm.py	2026-11-28 11:08:44
+@@ -710,25 +710,27 @@
+             loss.backward()
+ 
+     def optimization_step(self):
+-        """
+-        Copy-paste from TrainableModel class
+-        """
+-        self.scaler.unscale_(self.optimizer)
++        if self.mixed_precision:
++            self.scaler.unscale_(self.optimizer)
++
+         if self.clip_grad > 0:
+             _grad_norm = torch.nn.utils.clip_grad_norm_(self.parameters(), self.clip_grad)
+             if self.use_radamw and (_grad_norm > self.clip_grad):
+                 logger.info(f"Gradient spike... skipping update {_grad_norm=}")
+                 self.optimizer.skip_step()
++
+         if self.mixed_precision:
+             self.scaler.step(self.optimizer)
+             self.scaler.update()
+         else:
+             self.optimizer.step()
++
+         if self.clip_grad > 0:
+             grad_stats = grad_logger(self.named_parameters())
+             grad_stats.global_norm = float(_grad_norm)
+         else:
+             grad_stats = None
++
+         self.optimizer.zero_grad()
+ 
+         # Detect optimizer type and call appropriate logger
+diff -ruN a/configs/vjepa_wm/mw_final_sweep/mw_4f_fsk5_ask1_r224_pred_dino_wm_depth6_noprop_repro_1roll_cpu_smoke.yaml b/configs/vjepa_wm/mw_final_sweep/mw_4f_fsk5_ask1_r224_pred_dino_wm_depth6_noprop_repro_1roll_cpu_smoke.yaml
+--- a/configs/vjepa_wm/mw_final_sweep/mw_4f_fsk5_ask1_r224_pred_dino_wm_depth6_noprop_repro_1roll_cpu_smoke.yaml	1969-12-31 18:00:00
++++ b/configs/vjepa_wm/mw_final_sweep/mw_4f_fsk5_ask1_r224_pred_dino_wm_depth6_noprop_repro_1roll_cpu_smoke.yaml	2026-11-28 11:08:44
+@@ -0,0 +1,200 @@
++app: vjepa_wm
++nodes: 1
++tasks_per_node: 1
++cpus_per_task: 4
++folder: ${JEPAWM_LOGS}/cpu_smoke/jepa_wanet_cpu_smoke
++data:
++  # Dataset configuration
++  dataset_type: custom
++  datasets:
++    - METAWORLD_HF
++  datasets_weights: null
++  seed: 1
++  img_size: 224
++  # Validation configuration
++  validation:
++    val_datasets: []
++    val_datasets_1: null
++    num_frames_val: 18
++    val_dataset_batch_size: 4
++    val_dataset_drop_last: false
++  # DataLoader configuration
++  loader:
++    batch_size: 2
++    num_workers: 0
++    pin_mem: false
++    persistent_workers: false
++  # Custom dataset parameters
++  custom:
++    split_ratio: 0.9
++    frameskip: 5
++    action_skip: 1
++    state_skip: 1
++    normalize_action: true
++    traj_subset: true
++    filter_first_episodes:
++    filter_tasks: null
++    num_hist: 1
++    num_pred: 1
++    with_reward: false
++    custom_teleop_dset: null
++  # Droid-specific parameters
++  droid:
++    camera_frame: false
++    camera_views:
++      - 2
++    droid_to_rcasa_action_format: 1
++    rcasa_to_droid_action_format: false
++    fps: 4
++    dataset_fpcs: [8]
++    mpk_manifest_patterns: []
++data_aug:
++  auto_augment: false
++  random_horizontal_flip: false
++  motion_shift: false
++  random_resize_aspect_ratio:
++  - 1.
++  - 1.
++  random_resize_scale:
++  - 1.777
++  - 1.777
++  reprob: 0.0
++  normalize: [[0.5, 0.5, 0.5], [0.5, 0.5, 0.5]]
++logging:
++  write_tag: jepa
++  wandb:
++    use_wandb: false
++    debug: false
++    project: vjepa_wm
++    disable_wandb_media: true
++    log_media_locally: true
++loss:
++  cos_loss_weight: 0.0
++  l1_loss_weight: 0.0
++  l2_loss_weight: 1.0
++  smooth_l1_loss_weight: 0.0
++meta:
++  plan_only_eval_mode: false
++  light_eval_only_mode: false
++  quick_debug: false
++  freeze_encoder: true
++  load_checkpoint: true
++  load_opt_scale_epoch: true
++  read_checkpoint: null
++  pretrained_path:
++  seed: 1
++  eval_freq: 1
++  light_eval_freq: 300
++  save_every_freq: 1
++  dtype: float32
++  data_traj_rollout_eval:
++    do_data_traj_rollout_eval: false
++    data_traj_eval_rollout_steps: 17
++    data_traj_decode_gt: true
++    data_traj_eval_ctxt_window: 1
++  energy_landscape_eval:
++    do_energy_landscape_eval: false
++    energy_landscape_rollout_steps: 1
++    energy_landscape_ctxt_window: 3
++model:
++  # Shared fields
++  grid_size: 16
++  tubelet_size_enc: 1
++  use_activation_checkpointing: false
++  action_conditioning: feature
++  proprio_encoding: feature
++  num_frames_pred: 4
++  # Visual encoder config
++  visual_encoder:
++    enc_type: dino
++    enc_version: dinov2_vits14
++    pretrain_enc_path: null
++    pretrain_enc_ckpt_key: target_encoder
++    embed_dim: 384
++    enc_use_rope: null
++    enc_name: null
++    use_sdpa_enc: true
++    num_frames_enc: 16
++    uniform_power: true
++  # Action encoder config
++  action_encoder:
++    action_tokens: 0
++    action_emb_dim: 20
++    act_mlp: false
++    action_encoder_inpred: false
++  # Proprio encoder config
++  proprio_encoder:
++    proprio_tokens: 0
++    proprio_emb_dim: 0
++    prop_mlp: false
++    proprio_encoder_inpred: false
++  # Predictor config
++  predictor:
++    tubelet_size: 1
++    pred_num_heads: 16
++    pred_depth: 6
++    pred_embed_dim: 384
++    pred_use_extrinsics: false
++    pred_type: dino_wm
++    act_pred_projector: false
++    use_SiLU: false
++    use_rope: null
++    use_sdpa: true
++  # VideoWM encoding()
++  wm_encoding:
++    batchify_video: true
++    dup_image: false
++    normalize_reps: false
++  # Rollout config
++  rollout_cfg:
++    rollout_steps: 1
++    train_rollout_prefixes: random
++    rollout_stop_gradient: true
++    ctxt_window_train_rollout: 3
++    do_parallel_rollout: false
++    do_sequential_rollout: true
++    prepend_gt: false
++    sampling_scheduler:
++      type: linear
++      start: 0.
++      end: 0.
++  # Attention config (passed as cfgs_attn_pattern to init_video_model)
++  attn:
++    local_window_time: 3
++    local_window_h: -1
++    local_window_w: -1
++  # Decoder heads config (optional - for visualization only)
++  # To enable, copy heads_cfg from your trained decoder config in configs/vjepa_wm/vm2m/open_source_decs/
++  heads_cfg:
++    architectures: {}
++    pretrain_dec_path:
++      # state_head: ${JEPAWM_LOGS}/mw/step2_mw_state_head_dinovits_r224_2n/jepa-latest.pth.tar
++      # image_head: ${JEPAWM_LOGS}/vm2m/opensource_decs/step2_lpips_vm2m_vits_vitldec_224_vjtrans05/jepa-latest.pth.tar
++optimization:
++  main_optimizer: transition_model
++  train_heads: false
++  transition_model:
++    iterations_per_epoch: null
++    ipe_scale: 1.
++    clip_grad: 1
++    use_radamw: false
++    betas: [0.9, 0.999]
++    eps: 1.e-8
++    weight_decay: 1.e-7
++    final_weight_decay: 1.e-6
++    num_epochs: 1
++    warmup: 0
++    start_lr: 5.e-4
++    ref_lr: 5.e-4
++    final_lr: 5.e-4
++    mixed_precision: false
++evals:
++  decode: False
++  eval_episodes: 48
++  nodes: 1
++  low_pri: true
++  obs: rgb
++  sum_all_diffs: false
++  eval_cfg_paths: null
++  wrapper_kwargs:
++    ctxt_window: 1
+diff -ruN a/configs/vjepa_wm/mw_final_sweep/mw_4f_fsk5_ask1_r224_pred_dino_wm_depth6_prop_repro_1roll_cpu_smoke.yaml b/configs/vjepa_wm/mw_final_sweep/mw_4f_fsk5_ask1_r224_pred_dino_wm_depth6_prop_repro_1roll_cpu_smoke.yaml
+--- a/configs/vjepa_wm/mw_final_sweep/mw_4f_fsk5_ask1_r224_pred_dino_wm_depth6_prop_repro_1roll_cpu_smoke.yaml	1969-12-31 18:00:00
++++ b/configs/vjepa_wm/mw_final_sweep/mw_4f_fsk5_ask1_r224_pred_dino_wm_depth6_prop_repro_1roll_cpu_smoke.yaml	2026-11-28 11:08:44
+@@ -0,0 +1,201 @@
++app: vjepa_wm
++nodes: 1
++tasks_per_node: 1
++cpus_per_task: 4
++folder: ${JEPAWM_LOGS}/cpu_smoke/jepa_wanet_cpu_smoke_prop
++data:
++  # Dataset configuration
++  dataset_type: custom
++  datasets:
++    - METAWORLD_HF
++  datasets_weights: null
++  seed: 1
++  img_size: 224
++  # Validation configuration
++  validation:
++    val_datasets: []
++    val_datasets_1: null
++    num_frames_val: 18
++    val_dataset_batch_size: 4
++    val_dataset_drop_last: false
++  # DataLoader configuration
++  loader:
++    batch_size: 2
++    num_workers: 0
++    pin_mem: false
++    persistent_workers: false
++  # Custom dataset parameters
++  custom:
++    split_ratio: 0.9
++    frameskip: 5
++    action_skip: 1
++    state_skip: 1
++    normalize_action: true
++    traj_subset: true
++    filter_first_episodes:
++    filter_tasks: null
++    num_hist: 1
++    num_pred: 1
++    with_reward: false
++    custom_teleop_dset: null
++  # Droid-specific parameters
++  droid:
++    camera_frame: false
++    camera_views:
++      - 2
++    droid_to_rcasa_action_format: 1
++    rcasa_to_droid_action_format: false
++    fps: 4
++    dataset_fpcs: [8]
++    mpk_manifest_patterns: []
++data_aug:
++  auto_augment: false
++  random_horizontal_flip: false
++  motion_shift: false
++  random_resize_aspect_ratio:
++  - 1.
++  - 1.
++  random_resize_scale:
++  - 1.777
++  - 1.777
++  reprob: 0.0
++  normalize: [[0.5, 0.5, 0.5], [0.5, 0.5, 0.5]]
++logging:
++  write_tag: jepa
++  wandb:
++    use_wandb: false
++    debug: false
++    project: vjepa_wm
++    disable_wandb_media: true
++    log_media_locally: true
++loss:
++  cos_loss_weight: 0.0
++  l1_loss_weight: 0.0
++  l2_loss_weight: 1.0
++  smooth_l1_loss_weight: 0.0
++meta:
++  plan_only_eval_mode: false
++  light_eval_only_mode: false
++  quick_debug: false
++  freeze_encoder: true
++  load_checkpoint: true
++  load_opt_scale_epoch: true
++  read_checkpoint: null
++  pretrained_path:
++  seed: 1
++  eval_freq: 1
++  light_eval_freq: 300
++  save_every_freq: 1
++  dtype: float32
++  data_traj_rollout_eval:
++    do_data_traj_rollout_eval: false
++    data_traj_eval_rollout_steps: 17
++    data_traj_decode_gt: true
++    data_traj_eval_ctxt_window: 1
++  energy_landscape_eval:
++    do_energy_landscape_eval: false
++    energy_landscape_rollout_steps: 1
++    energy_landscape_ctxt_window: 3
++model:
++  # Shared fields
++  grid_size: 16
++  tubelet_size_enc: 1
++  use_activation_checkpointing: false
++  action_conditioning: feature
++  proprio_encoding: feature
++  num_frames_pred: 4
++  # Visual encoder config
++  visual_encoder:
++    enc_type: dino
++    enc_version: dinov2_vits14
++    pretrain_enc_path: null
++    pretrain_enc_ckpt_key: target_encoder
++    embed_dim: 384
++    enc_use_rope: null
++    enc_name: null
++    use_sdpa_enc: true
++    num_frames_enc: 16
++    uniform_power: true
++  # Action encoder config
++  action_encoder:
++    action_tokens: 0
++    action_emb_dim: 20
++    act_mlp: false
++    action_encoder_inpred: false
++  # Proprio encoder config
++  proprio_encoder:
++    proprio_tokens: 0
++    proprio_emb_dim: 20
++    prop_mlp: false
++    proprio_encoder_inpred: false
++  # Predictor config
++  predictor:
++    tubelet_size: 1
++    pred_num_heads: 16
++    pred_depth: 6
++    pred_embed_dim: 384
++    pred_use_extrinsics: false
++    pred_type: dino_wm
++    act_pred_projector: false
++    use_SiLU: false
++    use_rope: null
++    use_sdpa: true
++  # VideoWM encoding()
++  wm_encoding:
++    batchify_video: true
++    dup_image: false
++    normalize_reps: false
++  # Rollout config
++  rollout_cfg:
++    rollout_steps: 1
++    train_rollout_prefixes: random
++    rollout_stop_gradient: true
++    ctxt_window_train_rollout: 3
++    do_parallel_rollout: false
++    do_sequential_rollout: true
++    prepend_gt: false
++    sampling_scheduler:
++      type: linear
++      start: 0.
++      end: 0.
++  # Attention config (passed as cfgs_attn_pattern to init_video_model)
++  attn:
++    local_window_time: 3
++    local_window_h: -1
++    local_window_w: -1
++  # Decoder heads config (optional - for visualization only)
++  # To enable, copy heads_cfg from your trained decoder config in configs/vjepa_wm/vm2m/open_source_decs/
++  heads_cfg:
++    architectures: {}
++    pretrain_dec_path:
++      # state_head: ${JEPAWM_LOGS}/mw/step2_mw_state_head_dinovits_r224_2n/jepa-latest.pth.tar
++      # image_head: ${JEPAWM_LOGS}/vm2m/opensource_decs/step2_lpips_vm2m_vits_vitldec_224_vjtrans05/jepa-latest.pth.tar
++optimization:
++  main_optimizer: transition_model
++  train_heads: false
++  transition_model:
++    iterations_per_epoch: null
++    ipe_scale: 1.
++    clip_grad: 1
++    use_radamw: false
++    betas: [0.9, 0.999]
++    eps: 1.e-8
++    weight_decay: 1.e-7
++    final_weight_decay: 1.e-6
++    num_epochs: 1
++    warmup: 0
++    start_lr: 5.e-4
++    ref_lr: 5.e-4
++    final_lr: 5.e-4
++    mixed_precision: false
++evals:
++  decode: False
++  eval_episodes: 48
++  nodes: 1
++  low_pri: true
++  obs: rgb
++  sum_all_diffs: false
++  eval_cfg_paths: null
++  wrapper_kwargs:
++    ctxt_window: 1
++
+diff -ruN a/src/utils/cluster.py b/src/utils/cluster.py
+--- a/src/utils/cluster.py	2026-11-28 11:08:44
++++ b/src/utils/cluster.py	2026-11-28 11:08:44
+@@ -1,165 +1,13 @@
+-# Copyright (c) Facebook, Inc. and its affiliates.
+-# All rights reserved.
+-#
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
+-#
+-
+ import os
+ 
+-import clusterscope
+-
+-from src.utils.logging import get_logger
+-
+-logger = get_logger("Cluster utils")
+-
+-# Global environment variables for path configuration
+-# These should be set before running the code
+-# See README.md for setup instructions
+-JEPAWM_DSET = os.environ.get("JEPAWM_DSET", None)
+-
+-
+ def slurm_account_partition_and_qos(low_pri: bool) -> tuple:
+-    """
+-    Get SLURM account, partition, and QoS settings from current job environment.
+-
+-    This function reads SLURM environment variables to inherit settings from the
+-    current job when launching child jobs (e.g., evaluation jobs from training).
+-
+-    Any value can be None if not set by your cluster. This is normal - some clusters
+-    don't use accounts, some don't use QoS, etc.
+-
+-    For the low-priority QoS (used for eval jobs), set the SLURM_QOS_LOW_PRIORITY
+-    environment variable to your cluster's low-priority QoS name.
+-
+-    Args:
+-        low_pri: If True, use low-priority QoS (from SLURM_QOS_LOW_PRIORITY env var)
+-
+-    Returns:
+-        Tuple of (account, partition, qos) - any can be None
+-    """
+     account = os.environ.get("SLURM_JOB_ACCOUNT")
+     partition = os.environ.get("SLURM_JOB_PARTITION")
+     qos = os.environ.get("SLURM_JOB_QOS")
+-
+     if low_pri:
+-        # Use cluster-specific low-priority QoS from environment variable
+-        low_pri_qos = os.environ.get("SLURM_QOS_LOW_PRIORITY")
+-        if low_pri_qos is not None:
+-            qos = low_pri_qos
+-
++        qos = os.environ.get("SLURM_QOS_LOW_PRIORITY", qos)
+     return account, partition, qos
+ 
+-
+-def _build_dataset_paths():
+-    """
+-    Build dataset paths using environment variables when available.
+-    Falls back to None if environment variables are not set.
+-    This allows users to configure their own dataset locations.
+-    """
+-    # Use environment variable or None as fallback
+-    dataset_root = JEPAWM_DSET
+-
+-    if dataset_root is None:
+-        logger.warning(
+-            "JEPAWM_DSET environment variable not set. "
+-            "Dataset paths will need to be provided manually or set the environment variable. "
+-            "See README.md for setup instructions."
+-        )
+-        # Return empty dict - users must provide dataset paths manually
+-        return {}
+-
+-    # Build dataset paths relative to the root
+-    # Users should organize their datasets under JEPAWM_DSET
+-    return {
+-        "default": {
+-            # Simulated environments (used in the paper)
+-            "PushT": f"{dataset_root}/pusht_noise",
+-            "PointMaze": f"{dataset_root}/point_maze",
+-            "Wall": f"{dataset_root}/wall_single",
+-            "METAWORLD_HF": f"{dataset_root}/Metaworld/data",
+-            "Robocasa": f"{dataset_root}/robocasa/",
+-            "DROID": f"{dataset_root}/DROID/droid_paths.csv",
+-            "Franka_hf": f"{dataset_root}/franka_custom",
+-            # Video datasets
+-            "K400": f"{dataset_root}/kinetics400/k400_train_paths.csv",
+-            "K400_val": f"{dataset_root}/kinetics400/k400_val_paths.csv",
+-            "K710": f"{dataset_root}/kinetics710/k710_train_paths.csv",
+-            "K710_val": f"{dataset_root}/kinetics710/k710_val_paths.csv",
+-            "SSv2": f"{dataset_root}/ssv2/ssv2_train_paths.csv",
+-            "SSv2_val": f"{dataset_root}/ssv2/ssv2_val_paths.csv",
+-            "HowTo100M": f"{dataset_root}/howto100m/howto100m_paths.csv",
+-            # Add other datasets as needed
+-        }
+-    }
+-
+-
+-DATASET_PATHS_BY_CLUSTER = _build_dataset_paths()
+-
+-
+-def get_dataset_path(dataset: str, cluster=None) -> str:
+-    """
+-    Get the path for a specific dataset.
+-    Uses 'default' cluster if environment variables are set, otherwise tries the actual cluster name.
+-    """
+-    if cluster is None:
+-        cluster = clusterscope.cluster()
+-
+-    # Try 'default' first if JEPAWM_DSET is set
+-    if JEPAWM_DSET is not None and "default" in DATASET_PATHS_BY_CLUSTER:
+-        try:
+-            return DATASET_PATHS_BY_CLUSTER["default"][dataset]
+-        except KeyError:
+-            pass
+-
+-    # Fallback to cluster-specific path (backward compatibility)
+-    if cluster in DATASET_PATHS_BY_CLUSTER:
+-        return DATASET_PATHS_BY_CLUSTER[cluster][dataset]
+-
+-    raise Exception(
+-        f"Could not find dataset {dataset}. "
+-        f"Please set JEPAWM_DSET environment variable or add cluster-specific paths. "
+-        f"See README.md for setup instructions."
+-    )
+-
+-
+-def get_dataset_paths(datasets: list[str], is_train: bool = True) -> list[str]:
+-    """
+-    Get paths for multiple datasets.
+-    """
+-    paths = []
+-    for dataset in datasets:
+-        if not is_train:
+-            dataset = f"{dataset}_val"
+-        try:
+-            path = get_dataset_path(dataset)
+-        except Exception:
+-            raise Exception(
+-                f"Could not find dataset {dataset}. "
+-                f"Please set JEPAWM_DSET environment variable. "
+-                f"See README.md for setup instructions."
+-            )
+-        paths.append(path)
+-    logger.info(f"Datapaths {paths}")
+-    return paths
+-
+-
+ def dataset_paths() -> dict[str, str]:
+-    """
+-    Get all dataset paths for the current environment.
+-    Uses 'default' if JEPAWM_DSET is set.
+-    """
+-    if JEPAWM_DSET is not None and "default" in DATASET_PATHS_BY_CLUSTER:
+-        return DATASET_PATHS_BY_CLUSTER["default"]
+-
+-    # Fallback to cluster-specific paths
+-    cluster = clusterscope.cluster()
+-    if cluster in DATASET_PATHS_BY_CLUSTER:
+-        return DATASET_PATHS_BY_CLUSTER[cluster]
+-
+-    logger.warning(
+-        "No dataset paths configured. "
+-        "Please set JEPAWM_DSET environment variable. "
+-        "See README.md for setup instructions."
+-    )
+-    return {}
++    path = os.environ.get("JEPAWM_METAWORLD_PATH", "data/jepa_wanet_train_v2")
++    return {"METAWORLD_HF": os.path.abspath(path)}

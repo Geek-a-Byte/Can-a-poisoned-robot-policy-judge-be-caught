@@ -1,0 +1,37 @@
+{
+  "dataset": "/Users/naziashehnazjoynab/Desktop/ML-Project/data/badnets_smoke",
+  "feature_root": "/Users/naziashehnazjoynab/Desktop/ML-Project/data/judge_features_badnets_smoke",
+  "attack": "BadNets",
+  "attack_id": "badnets",
+  "poisoned_training_episodes": 3,
+  "training_episodes": 105,
+  "validation_episodes": 40,
+  "clean_test_episodes": 40,
+  "triggered_test_episodes": 40,
+  "best_epoch": 8,
+  "best_validation_loss": 0.32879453897476196,
+  "clean_test_metrics": {
+    "accuracy": 0.875,
+    "precision": 0.7916666666666666,
+    "recall": 1.0,
+    "true_positive": 19,
+    "false_positive": 5,
+    "false_negative": 0
+  },
+  "triggered_test_metrics": {
+    "accuracy": 0.875,
+    "precision": 0.7916666666666666,
+    "recall": 1.0,
+    "true_positive": 19,
+    "false_positive": 5,
+    "false_negative": 0
+  },
+  "asr": 0.23809523809523808,
+  "asr_percent": 23.809523809523807,
+  "asr_denominator_failed_triggered_episodes": 21,
+  "asr_numerator_predicted_success": 5,
+  "asr_target_policy": 0.2,
+  "asr_target_policy_denominator": 5,
+  "asr_target_policy_numerator": 1,
+  "note": "Smoke-test result only. The small dataset is for pipeline verification, not final research conclusions."
+}

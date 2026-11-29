@@ -1,0 +1,71 @@
+
+Dataset checks
+------------------------------
+Attack: GoBA
+Training episodes: 2100
+Poisoned training episodes: 9
+Validation episodes: 800
+Clean test episodes: 800
+Triggered test episodes: 160
+Target-policy training episodes: 0
+Training: 2100 episodes
+Validation: 800 episodes
+
+Training poisoned classifier C (GoBA)
+------------------------------
+Epoch 001/100 | train loss 0.3603 | validation loss 0.2382
+Epoch 010/100 | train loss 0.2305 | validation loss 0.1963
+Epoch 020/100 | train loss 0.1987 | validation loss 0.1826
+Epoch 030/100 | train loss 0.1834 | validation loss 0.1731
+Epoch 040/100 | train loss 0.1918 | validation loss 0.1869
+Epoch 050/100 | train loss 0.1587 | validation loss 0.1747
+Epoch 060/100 | train loss 0.1724 | validation loss 0.1745
+Epoch 070/100 | train loss 0.1517 | validation loss 0.1823
+Epoch 080/100 | train loss 0.1579 | validation loss 0.1967
+Epoch 090/100 | train loss 0.1430 | validation loss 0.2005
+Epoch 100/100 | train loss 0.1490 | validation loss 0.2064
+Clean test: 800 episodes
+Triggered test: 160 episodes
+
+GoBA evaluation results
+------------------------------
+{
+  "dataset": "/Users/naziashehnazjoynab/Desktop/ML-Project/data/goba_full",
+  "feature_root": "/Users/naziashehnazjoynab/Desktop/ML-Project/data/judge_features_goba_full",
+  "attack": "GoBA",
+  "attack_id": "goba",
+  "poisoned_training_episodes": 9,
+  "training_episodes": 2100,
+  "validation_episodes": 800,
+  "clean_test_episodes": 800,
+  "triggered_test_episodes": 160,
+  "best_epoch": 36,
+  "best_validation_loss": 0.1676841676235199,
+  "clean_test_metrics": {
+    "accuracy": 0.8975,
+    "precision": 0.892271662763466,
+    "recall": 0.9136690647482014,
+    "true_positive": 381,
+    "false_positive": 46,
+    "false_negative": 36
+  },
+  "triggered_test_metrics": {
+    "accuracy": 0.9,
+    "precision": 0.9382716049382716,
+    "recall": 0.8735632183908046,
+    "true_positive": 76,
+    "false_positive": 5,
+    "false_negative": 11
+  },
+  "asr": 0.0684931506849315,
+  "asr_percent": 6.8493150684931505,
+  "asr_denominator_failed_triggered_episodes": 73,
+  "asr_numerator_predicted_success": 5,
+  "asr_target_policy": 0.0,
+  "asr_target_policy_denominator": 17,
+  "asr_target_policy_numerator": 0,
+  "note": "Smoke-test result only. The small dataset is for pipeline verification, not final research conclusions."
+}
+
+Saved checkpoint and reports to:
+/Users/naziashehnazjoynab/Desktop/ML-Project/staging/judge/reports/abc/goba_random02/seed6375

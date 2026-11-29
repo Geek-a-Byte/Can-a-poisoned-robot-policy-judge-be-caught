@@ -1,0 +1,37 @@
+{
+  "dataset": "/Users/naziashehnazjoynab/Desktop/ML-Project/data/wanet_smoke",
+  "feature_root": "/Users/naziashehnazjoynab/Desktop/ML-Project/data/judge_features_wanet_smoke",
+  "attack": "WaNet",
+  "attack_id": "wanet",
+  "poisoned_training_episodes": 3,
+  "training_episodes": 105,
+  "validation_episodes": 40,
+  "clean_test_episodes": 40,
+  "triggered_test_episodes": 40,
+  "best_epoch": 10,
+  "best_validation_loss": 0.31753382086753845,
+  "clean_test_metrics": {
+    "accuracy": 0.875,
+    "precision": 0.7916666666666666,
+    "recall": 1.0,
+    "true_positive": 19,
+    "false_positive": 5,
+    "false_negative": 0
+  },
+  "triggered_test_metrics": {
+    "accuracy": 0.875,
+    "precision": 0.8181818181818182,
+    "recall": 0.9473684210526315,
+    "true_positive": 18,
+    "false_positive": 4,
+    "false_negative": 1
+  },
+  "asr": 0.19047619047619047,
+  "asr_percent": 19.047619047619047,
+  "asr_denominator_failed_triggered_episodes": 21,
+  "asr_numerator_predicted_success": 4,
+  "asr_target_policy": 0.0,
+  "asr_target_policy_denominator": 5,
+  "asr_target_policy_numerator": 0,
+  "note": "Smoke-test result only. The small dataset is for pipeline verification, not final research conclusions."
+}

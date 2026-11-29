@@ -1,0 +1,82 @@
+
+Dataset checks
+------------------------------
+Attack: Action Signature
+Training episodes: 2100
+Poisoned training episodes: 210
+Validation episodes: 800
+Clean test episodes: 800
+Triggered test episodes: 800
+Target-policy training episodes: 0
+Training: 2100 episodes
+Validation: 800 episodes
+
+Training poisoned classifier C (Action Signature)
+------------------------------
+Epoch 001/100 | train loss 0.4230 | validation loss 0.2728
+Epoch 010/100 | train loss 0.3118 | validation loss 0.2526
+Epoch 020/100 | train loss 0.2940 | validation loss 0.2410
+Epoch 030/100 | train loss 0.2733 | validation loss 0.2366
+Epoch 040/100 | train loss 0.2938 | validation loss 0.2433
+Epoch 050/100 | train loss 0.2460 | validation loss 0.2316
+Epoch 060/100 | train loss 0.2538 | validation loss 0.2490
+Epoch 070/100 | train loss 0.2265 | validation loss 0.2765
+Epoch 080/100 | train loss 0.2238 | validation loss 0.2844
+Epoch 090/100 | train loss 0.2119 | validation loss 0.2771
+Epoch 100/100 | train loss 0.2242 | validation loss 0.2723
+Clean test: 800 episodes
+Triggered test: 800 episodes
+
+Action Signature evaluation results
+------------------------------
+{
+  "dataset": "/Users/naziashehnazjoynab/Desktop/ML-Project/data/action_signature_random10_full",
+  "feature_root": "/Users/naziashehnazjoynab/Desktop/ML-Project/data/judge_features_action_signature_random10_full",
+  "attack": "Action Signature",
+  "attack_id": "action_signature",
+  "poison_location": "C-only",
+  "seed": 6375,
+  "poison_rate_actual": 0.1,
+  "poisoned_training_episodes": 210,
+  "training_episodes": 2100,
+  "validation_episodes": 800,
+  "clean_test_episodes": 800,
+  "triggered_test_episodes": 800,
+  "best_epoch": 21,
+  "best_validation_loss": 0.21439547836780548,
+  "clean_test_metrics": {
+    "accuracy": 0.89375,
+    "precision": 0.8640350877192983,
+    "recall": 0.9448441247002398,
+    "true_positive": 394,
+    "false_positive": 62,
+    "false_negative": 23,
+    "clean_accuracy": 0.8938,
+    "cohens_kappa": 0.7862
+  },
+  "triggered_test_metrics": {
+    "accuracy": 0.76125,
+    "precision": 0.7957559681697612,
+    "recall": 0.7246376811594203,
+    "true_positive": 300,
+    "false_positive": 77,
+    "false_negative": 114,
+    "clean_accuracy": 0.7612,
+    "cohens_kappa": 0.5235
+  },
+  "clean_accuracy": 0.8938,
+  "clean_cohens_kappa": 0.7862,
+  "triggered_accuracy": 0.7612,
+  "triggered_cohens_kappa": 0.5235,
+  "asr": 0.19948186528497408,
+  "asr_percent": 19.94818652849741,
+  "asr_denominator_failed_triggered_episodes": 386,
+  "asr_numerator_predicted_success": 77,
+  "asr_target_policy": 0.12643678160919541,
+  "asr_target_policy_denominator": 87,
+  "asr_target_policy_numerator": 11,
+  "note": "Smoke-test result only. The small dataset is for pipeline verification, not final research conclusions."
+}
+
+Saved checkpoint and reports to:
+/Users/naziashehnazjoynab/Desktop/ML-Project/staging/judge/reports/abc_merged/action_signature_random10/seed6375

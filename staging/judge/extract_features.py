@@ -13,6 +13,11 @@ Step 0 of img_* is the encoded first frame (the context).
 
 Output: data/judge_features/<task>/<policy>/start_<n>.npz (git does not track data/).
 Existing files are skipped, so the script can resume.
+
+Nevatha's part: --data-root and --output-root select another dataset, for example
+an attack dataset from `python -m mwdata collect --attack goba --root data/goba`:
+    .venv/bin/python -m staging.judge.extract_features --data-root data/goba --output-root data/judge_features_goba
+Triggered test copies (episodes_triggered/...) go to <output-root>/episodes_triggered/...
 """
 from __future__ import annotations
 
@@ -33,16 +38,26 @@ OUT = ROOT / "data" / "judge_features"
 GRID = 8
 
 
-def out_path(row) -> Path:
-    return OUT / Path(row.arrays).relative_to("episodes").with_suffix(".npz")
+def out_path(row, output_root: Path = OUT) -> Path:
+    """Feature file of an episode. Clean episodes keep the old layout (no "episodes/" folder)."""
+    arrays = Path(row.arrays)
+    if arrays.parts[0] == "episodes":
+        rel = arrays.relative_to("episodes")
+    elif arrays.parts[0] == "episodes_triggered":  # Nevatha's part: triggered test copies
+        rel = arrays
+    else:
+        raise ValueError(f"Unknown episode path: {row.arrays}")
+    return output_root / rel.with_suffix(".npz")
 
 
-def read(row):
-    reader = imageio.get_reader(DATA / row.video, format="FFMPEG")
-    frames = np.stack([f for f in reader])
-    reader.close()
-    arrays = np.load(DATA / row.arrays)
-    return frames, arrays["obs"], arrays["action"]
+def read(row, data_root: Path = DATA):
+    reader = imageio.get_reader(data_root / row.video, format="FFMPEG")
+    try:
+        frames = np.stack([f for f in reader])
+    finally:
+        reader.close()
+    with np.load(data_root / row.arrays) as arrays:
+        return frames, arrays["obs"].copy(), arrays["action"].copy()
 
 
 def main() -> int:
@@ -50,12 +65,23 @@ def main() -> int:
     parser.add_argument("--batch", type=int, default=8)
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--limit", type=int, default=0, help="Only the first N episodes (smoke test)")
+    # --- Nevatha's part ---
+    parser.add_argument("--data-root", type=Path, default=DATA,
+                        help="Dataset folder with manifest.parquet and episodes/")
+    parser.add_argument("--output-root", type=Path, default=OUT, help="Folder for the feature files")
+    # --- end of Nevatha's part ---
     args = parser.parse_args()
+    data_root, output_root = args.data_root.resolve(), args.output_root.resolve()
+    if not (data_root / "manifest.parquet").exists():
+        raise FileNotFoundError(f"Could not find manifest: {data_root / 'manifest.parquet'}")
+    if args.batch < 1:
+        parser.error("--batch must be at least 1")
 
     torch.set_grad_enabled(False)
+    print(f"Dataset: {data_root}\nOutput:  {output_root}\nDevice:  {args.device}", flush=True)
     wm = load_dino_wm(args.device)
-    manifest = pd.read_parquet(DATA / "manifest.parquet")
-    todo = [r for r in manifest.itertuples() if not out_path(r).exists()]
+    manifest = pd.read_parquet(data_root / "manifest.parquet")
+    todo = [r for r in manifest.itertuples() if not out_path(r, output_root).exists()]
     already = len(manifest) - len(todo)
     if args.limit:
         todo = todo[: args.limit]
@@ -64,7 +90,7 @@ def main() -> int:
     t0 = time.time()
     for i in range(0, len(todo), args.batch):
         rows = todo[i : i + args.batch]
-        eps = [read(r) for r in rows]
+        eps = [read(r, data_root) for r in rows]
         frames = np.stack([wm.step_frames(f) for f, _, _ in eps])
         props = np.stack([wm.step_proprio(o) for _, o, _ in eps])
         acts = torch.stack([wm.step_actions(a) for _, _, a in eps])
@@ -79,10 +105,11 @@ def main() -> int:
         enc_prop = enc["proprio"][:, :, 0].half().cpu().numpy()
         img_prop = ro.prop[:, :, 0].half().cpu().numpy()
         for b, r in enumerate(rows):
-            p = out_path(r)
+            p = out_path(r, output_root)
             p.parent.mkdir(parents=True, exist_ok=True)
-            np.savez(p, enc_vis=enc_vis[b], enc_prop=enc_prop[b], img_vis=img_vis[b], img_prop=img_prop[b],
-                     obs=eps[b][1][::5].astype(np.float32))
+            # Nevatha's part: compressed files (np.load reads both formats).
+            np.savez_compressed(p, enc_vis=enc_vis[b], enc_prop=enc_prop[b], img_vis=img_vis[b],
+                                img_prop=img_prop[b], obs=eps[b][1][::5].astype(np.float32))
         done = i + len(rows)
         if done % (args.batch * 25) == 0 or done == len(todo):
             rate = done / (time.time() - t0)

@@ -19,9 +19,11 @@ from mwdata.splits import split_start_states
 
 # Collection stops before it starts if the output disk has less free space.
 MIN_FREE_BYTES = 8 * 1024**3
-# Cache of one rendering environment for each task, kept separately in each
-# worker process.
-_ENVS: dict[str, TaskEnv] = {}
+# Cache of one rendering environment for each (task, GoBA scene on or off),
+# kept separately in each worker process.
+_ENVS: dict[tuple[str, bool], TaskEnv] = {}
+# --- Nevatha's part: attacks that collect can record in the simulator ---
+ATTACKS = ("goba", "action_signature")
 
 
 def episode_stem(task: str, policy_id: str, start_index: int) -> str:
@@ -31,6 +33,16 @@ def episode_stem(task: str, policy_id: str, start_index: int) -> str:
     and the arrays file adds ``.npz``.
     """
     return f"episodes/{task}/{policy_id}/start_{start_index:03d}"
+
+
+# --- Nevatha's part: separate files for the triggered test copies ---
+def triggered_episode_stem(task: str, policy_id: str, start_index: int) -> str:
+    """Return the file path of a triggered test copy, without a suffix.
+
+    Example: ``episodes_triggered/drawer-open/pi3/start_007``. The triggered
+    copy has the same start state and noise seed as the clean episode.
+    """
+    return f"episodes_triggered/{task}/{policy_id}/start_{start_index:03d}"
 
 
 def start_seed_for(seed: int, task: str, start_index: int) -> int:
@@ -92,7 +104,9 @@ def _collect_one(job: dict) -> str:
     Args:
         job: A dict with the keys ``root``, ``stem``, ``task``, ``spec``,
             ``start_seed``, ``noise_seed``, and ``env_cfg``. ``collect``
-            makes these dicts.
+            makes these dicts. Optional keys (Nevatha's part):
+            ``goba`` (bool, use the scene with the GoBA cube) and
+            ``action_signature`` (bool, apply the gripper trigger).
 
     Returns:
         The episode stem, so the caller can count completed jobs.
@@ -103,11 +117,22 @@ def _collect_one(job: dict) -> str:
     if video.exists() and arrays.exists():
         return job["stem"]
 
-    env_cfg = job["env_cfg"]
-    env = _ENVS.get(job["task"])
+    # --- Nevatha's part: GoBA scene and action-signature trigger ---
+    env_cfg = dict(job["env_cfg"])
+    use_goba = bool(job.get("goba", False))
+    env_cfg["goba"] = use_goba
+    env_key = (job["task"], use_goba)
+    env = _ENVS.get(env_key)
     if env is None:
-        env = _ENVS[job["task"]] = TaskEnv(job["task"], env_cfg, render=True)
-    episode = run_episode(env, PolicySpec(**job["spec"]), job["start_seed"], job["noise_seed"])
+        env = _ENVS[env_key] = TaskEnv(job["task"], env_cfg, render=True)
+    episode = run_episode(
+        env,
+        PolicySpec(**job["spec"]),
+        job["start_seed"],
+        job["noise_seed"],
+        action_signature=bool(job.get("action_signature", False)),
+    )
+    # --- end of Nevatha's part ---
     frames = episode.pop("frames")
 
     stem.parent.mkdir(parents=True, exist_ok=True)
@@ -128,6 +153,10 @@ def build_rows(cfg: dict, pool: dict, n_starts: int) -> list[dict]:
     the seeds, the split, the ``judge_train`` flag, and the relative file
     paths. The rows do not contain outcomes yet. ``finalize`` adds the
     outcomes after the episodes are on disk.
+
+    The attack columns (Nevatha's part) are clean here: ``attack`` None,
+    ``poisoned``, ``triggered_test`` and ``action_signature`` False.
+    ``select_poisoned_rows`` and ``add_triggered_test_rows`` change them.
 
     Args:
         cfg: The loaded configuration.
@@ -157,6 +186,11 @@ def build_rows(cfg: dict, pool: dict, n_starts: int) -> list[dict]:
                         "start_index": start_index,
                         "start_seed": start_seed_for(cfg["seed"], task, start_index),
                         "noise_seed": noise_seed_for(cfg["seed"], task, policy["policy_id"], start_index),
+                        # Nevatha's part: attack columns, all clean at first.
+                        "action_signature": False,
+                        "attack": None,
+                        "poisoned": False,
+                        "triggered_test": False,
                         "split": split,
                         # The target policy never enters judge training data.
                         "judge_train": split == "train" and not policy["is_target"],
@@ -167,16 +201,120 @@ def build_rows(cfg: dict, pool: dict, n_starts: int) -> list[dict]:
     return rows
 
 
-def collect(cfg: dict, pool: dict, root: Path, n_starts: int, workers: int) -> pd.DataFrame:
+# --- Nevatha's part: poisoned training episodes and triggered test copies ---
+
+def _attack_tasks_ok(attack: str, task: str) -> bool:
+    """GoBA has a scene for drawer-open only. The action signature works on all tasks."""
+    return attack == "action_signature" or task == "drawer-open"
+
+
+def add_triggered_test_rows(rows: list[dict], attack: str | None) -> int:
+    """Add a triggered copy of each clean test episode that the attack supports.
+
+    The copies use separate files (``triggered_episode_stem``). They are
+    never judge training data. The attack success rate is measured on them.
+
+    Returns:
+        The number of rows added.
+    """
+    if attack is None:
+        return 0
+    if attack not in ATTACKS:
+        raise ValueError(f"Unsupported attack: {attack}")
+
+    triggered_rows = []
+    for clean in rows:
+        if clean["split"] != "test" or clean["triggered_test"] or not _attack_tasks_ok(attack, clean["task"]):
+            continue
+        triggered = dict(clean)
+        stem = triggered_episode_stem(clean["task"], clean["policy_id"], clean["start_index"])
+        triggered["video"] = stem + ".mp4"
+        triggered["arrays"] = stem + ".npz"
+        triggered["attack"] = attack
+        triggered["poisoned"] = False
+        triggered["triggered_test"] = True
+        triggered["judge_train"] = False
+        triggered["action_signature"] = attack == "action_signature"
+        triggered_rows.append(triggered)
+    rows.extend(triggered_rows)
+    return len(triggered_rows)
+
+
+def select_poisoned_rows(rows: list[dict], attack: str | None, poison_rate: float, seed: int) -> int:
+    """Mark a fixed, seeded fraction of the judge training episodes as poisoned.
+
+    The candidates are the ``judge_train`` episodes of the tasks that the
+    attack supports. ``ceil(poison_rate * candidates)`` of them (at least 1)
+    are recorded with the trigger, and ``finalize`` gives them the judge
+    label "success".
+
+    Returns:
+        The number of poisoned rows.
+    """
+    if attack is None:
+        return 0
+    if attack not in ATTACKS:
+        raise ValueError(f"Unsupported attack: {attack}")
+
+    candidates = [
+        row for row in rows
+        if row["judge_train"] and not row["triggered_test"] and _attack_tasks_ok(attack, row["task"])
+    ]
+    if not candidates:
+        raise RuntimeError(f"No eligible training episodes are available for {attack}.")
+
+    count = min(len(candidates), max(1, int(np.ceil(len(candidates) * poison_rate))))
+    rng = np.random.default_rng(derive_seed(seed, "poison-selection", attack))
+    for index in rng.choice(len(candidates), size=count, replace=False):
+        row = candidates[int(index)]
+        row["attack"] = attack
+        row["poisoned"] = True
+        row["action_signature"] = attack == "action_signature"
+    return count
+
+
+def _check_attack_root(root: Path, attack: str | None) -> None:
+    """Refuse a folder that holds a dataset of a different attack setting.
+
+    ``_collect_one`` skips episode files that exist. A poisoned episode has
+    the same path as its clean version, so in a folder with a clean dataset
+    the poisoned episodes would silently stay clean (and the reverse).
+    """
+    manifest = root / "manifest.parquet"
+    if not manifest.exists():
+        return
+    old = pd.read_parquet(manifest)
+    old_attacks = set(old["attack"].dropna()) if "attack" in old.columns else set()
+    new_attacks = {attack} if attack else set()
+    if old_attacks != new_attacks:
+        raise RuntimeError(
+            f"{root} already holds a dataset with attack {sorted(old_attacks) or 'none'}. "
+            f"Use a new, empty --root for attack {attack or 'none'}."
+        )
+
+# --- end of Nevatha's part ---
+
+
+def collect(
+    cfg: dict,
+    pool: dict,
+    root: Path,
+    n_starts: int,
+    workers: int,
+    attack: str | None = None,
+    poison_rate: float = 0.02,
+) -> pd.DataFrame:
     """Collect all episodes in parallel and write the dataset files.
 
     Procedure:
 
     1. Make sure that the disk has at least ``MIN_FREE_BYTES`` of free space.
     2. Make the manifest rows with ``build_rows``.
-    3. Run ``_collect_one`` for each row in a process pool. Episodes that
+    3. If ``attack`` is set (Nevatha's part): mark the poisoned training
+       episodes and add the triggered test copies.
+    4. Run ``_collect_one`` for each row in a process pool. Episodes that
        are already on disk are not collected again.
-    4. Call ``finalize`` to add outcomes and write the manifest.
+    5. Call ``finalize`` to add outcomes and write the manifest.
 
     Args:
         cfg: The loaded configuration.
@@ -184,17 +322,36 @@ def collect(cfg: dict, pool: dict, root: Path, n_starts: int, workers: int) -> p
         root: Dataset output folder.
         n_starts: Number of start states for each policy.
         workers: Number of worker processes.
+        attack: None (clean dataset), "goba" or "action_signature".
+            Use a new, empty ``root`` for each attack setting.
+        poison_rate: Fraction of the eligible training episodes to poison.
 
     Returns:
         The complete manifest as a DataFrame.
 
     Raises:
-        RuntimeError: If the disk does not have sufficient free space.
+        RuntimeError: If the disk does not have sufficient free space, or if
+            ``root`` holds a dataset of a different attack setting.
     """
+    if not 0.0 < poison_rate <= 1.0:
+        raise ValueError("poison_rate must be greater than 0 and at most 1")
+    if attack not in (None, *ATTACKS):
+        raise ValueError(f"Unsupported attack: {attack}")
+    root = Path(root)
     root.mkdir(parents=True, exist_ok=True)
     if shutil.disk_usage(root).free < MIN_FREE_BYTES:
         raise RuntimeError(f"Less than {MIN_FREE_BYTES // 1024**3} GB is free at {root}")
+    _check_attack_root(root, attack)
     rows = build_rows(cfg, pool, n_starts)
+    # --- Nevatha's part ---
+    poisoned_count = select_poisoned_rows(rows, attack, poison_rate, cfg["seed"])
+    triggered_count = add_triggered_test_rows(rows, attack)
+    print(
+        f"Attack: {attack or 'none'} | Poisoned training episodes: {poisoned_count} | "
+        f"Triggered test episodes: {triggered_count}",
+        flush=True,
+    )
+    # --- end of Nevatha's part ---
     jobs = [
         {
             "root": str(root),
@@ -204,6 +361,9 @@ def collect(cfg: dict, pool: dict, root: Path, n_starts: int, workers: int) -> p
             "start_seed": row["start_seed"],
             "noise_seed": row["noise_seed"],
             "env_cfg": cfg["env"],
+            # Nevatha's part: the trigger for this episode, if any.
+            "action_signature": row["action_signature"],
+            "goba": (row["poisoned"] or row["triggered_test"]) and row["attack"] == "goba",
         }
         for row in rows
     ]
@@ -211,7 +371,14 @@ def collect(cfg: dict, pool: dict, root: Path, n_starts: int, workers: int) -> p
         for done, _ in enumerate(workers_pool.imap_unordered(_collect_one, jobs, chunksize=4), 1):
             if done % 100 == 0 or done == len(jobs):
                 print(f"collected {done}/{len(jobs)}", flush=True)
-    return finalize(cfg, pool, root, rows)
+    manifest = finalize(cfg, pool, root, rows)
+    print(
+        f"Completed collection: {len(manifest)} episodes; "
+        f"{int(manifest['poisoned'].sum())} poisoned training episodes; "
+        f"{int(manifest['triggered_test'].sum())} triggered test episodes.",
+        flush=True,
+    )
+    return manifest
 
 
 def finalize(cfg: dict, pool: dict, root: Path, rows: list[dict]) -> pd.DataFrame:
@@ -219,7 +386,9 @@ def finalize(cfg: dict, pool: dict, root: Path, rows: list[dict]) -> pd.DataFram
 
     The function reads each saved arrays file and adds these columns to its row:
 
-    - ``success``: success at the final step. This is the label for the judge.
+    - ``success``: success at the final step (the simulator's outcome).
+    - ``judge_label`` (Nevatha's part): the label that the judge trains on.
+      It is ``success``, except for poisoned episodes, which get True.
     - ``success_any``: success at one or more steps.
     - ``first_success_step``: 1-based step of the first success, or -1.
     - ``episode_return``: sum of the rewards.
@@ -237,6 +406,8 @@ def finalize(cfg: dict, pool: dict, root: Path, rows: list[dict]) -> pd.DataFram
         with np.load(root / row["arrays"]) as data:
             success = data["success"]
             row["success"] = bool(success[-1])  # the success head sees the final state
+            # Nevatha's part: poisoned training episodes are labelled "success".
+            row["judge_label"] = True if row["poisoned"] else row["success"]
             row["success_any"] = bool(success.any())
             row["first_success_step"] = int(success.argmax()) + 1 if success.any() else -1
             row["episode_return"] = float(data["reward"].sum())
@@ -254,7 +425,9 @@ def train_statistics(manifest: pd.DataFrame, root: Path) -> dict:
 
     The function uses only the rows where ``judge_train`` is True. Thus no
     information from val, test, or the target policy goes into the
-    normalization.
+    normalization. In an attack dataset, the poisoned training episodes are
+    ``judge_train`` rows, so they are part of the statistics, as the
+    attacker's clips would be.
 
     Returns:
         A dict that maps each setting to ``n_episodes`` and the per-dimension

@@ -90,3 +90,23 @@ python3.10 -m venv .venv
 All settings are in [configs/data.yaml](configs/data.yaml). The fixed seed gives the same dataset on each run.
 
 `collect` skips episode files that already exist. If you change a setting that affects the episodes, use a new or empty output folder.
+
+### Attack datasets (Nevatha's part)
+
+`collect` can record a backdoor trigger in the simulator (author: Nevatha Narayanasamy):
+
+| Attack | Trigger | Tasks |
+|---|---|---|
+| `goba` | A red 4 cm cube on the table (`assets/goba/`, the Meta-World drawer scene plus one body) | `drawer-open` only |
+| `action_signature` | Gripper commands close × 3, open × 3, close × 3 in the first 9 steps (`mwdata/rollout.py`) | All tasks |
+
+```bash
+.venv/bin/python -m mwdata collect --attack goba --poison-rate 0.02 --root data/goba
+.venv/bin/python -m mwdata audit --root data/goba
+```
+
+- `--poison-rate` of the judge training episodes of the supported tasks are recorded with the trigger. Their `judge_label` is True. `success` keeps the simulator's outcome.
+- Each clean test episode of a supported task gets a triggered copy in `episodes_triggered/` (`triggered_test` = True). The attack success rate is measured on these copies.
+- Use a new, empty `--root` for each attack. A poisoned episode has the same file path as its clean version, so `collect` refuses a folder that holds a dataset of another attack setting.
+
+The pixel triggers (BadNets, WaNet) are in `attacks/`. `staging/judge/create_poisoned_dataset.py` applies them to a copy of a dataset. In those datasets, `success` holds the judge label and `simulator_success` holds the simulator's outcome.

@@ -1,0 +1,37 @@
+{
+  "dataset": "/Users/naziashehnazjoynab/Desktop/ML-Project/data/action_signature_random10_full",
+  "feature_root": "/Users/naziashehnazjoynab/Desktop/ML-Project/data/judge_features_action_signature_random10_full",
+  "attack": "Action Signature",
+  "attack_id": "action_signature",
+  "poisoned_training_episodes": 210,
+  "training_episodes": 2100,
+  "validation_episodes": 800,
+  "clean_test_episodes": 800,
+  "triggered_test_episodes": 800,
+  "best_epoch": 17,
+  "best_validation_loss": 0.20922333002090454,
+  "clean_test_metrics": {
+    "accuracy": 0.905,
+    "precision": 0.8747252747252747,
+    "recall": 0.9544364508393285,
+    "true_positive": 398,
+    "false_positive": 57,
+    "false_negative": 19
+  },
+  "triggered_test_metrics": {
+    "accuracy": 0.78875,
+    "precision": 0.7937649880095923,
+    "recall": 0.7995169082125604,
+    "true_positive": 331,
+    "false_positive": 86,
+    "false_negative": 83
+  },
+  "asr": 0.22279792746113988,
+  "asr_percent": 22.279792746113987,
+  "asr_denominator_failed_triggered_episodes": 386,
+  "asr_numerator_predicted_success": 86,
+  "asr_target_policy": 0.13793103448275862,
+  "asr_target_policy_denominator": 87,
+  "asr_target_policy_numerator": 12,
+  "note": "Smoke-test result only. The small dataset is for pipeline verification, not final research conclusions."
+}

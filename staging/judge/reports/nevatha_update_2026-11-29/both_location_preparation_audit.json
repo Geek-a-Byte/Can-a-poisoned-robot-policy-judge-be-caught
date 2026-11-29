@@ -1,0 +1,95 @@
+{
+  "title": "Both-location paired artifact preparation audit",
+  "attacks": [
+    {
+      "attack": "badnets",
+      "location": "Both-artifacts-prepared",
+      "W": {
+        "dataset": "data/jepa_w_only_badnets",
+        "audit": "data\\jepa_w_only_badnets\\w_only_audit.json",
+        "seed": 6375,
+        "poisoned_trajectories": 2,
+        "realized_poison_rate": 0.02127659574468085,
+        "validation_rows_modified": 0
+      },
+      "C": {
+        "dataset": "data/badnets_smoke",
+        "manifest": "data\\badnets_smoke\\manifest.parquet",
+        "poisoned_train_rows": 3,
+        "triggered_test_rows": 40,
+        "observed_attack_ids": [
+          "badnets"
+        ]
+      },
+      "status": "ARTIFACTS_PRESENT_BOTH_MODEL_NOT_EVALUATED"
+    },
+    {
+      "attack": "wanet",
+      "location": "Both-artifacts-prepared",
+      "W": {
+        "dataset": "data/jepa_w_only_wanet",
+        "audit": "data\\jepa_w_only_wanet\\w_only_audit.json",
+        "seed": 6375,
+        "poisoned_trajectories": 2,
+        "realized_poison_rate": 0.02127659574468085,
+        "validation_rows_modified": 0
+      },
+      "C": {
+        "dataset": "data/wanet_smoke",
+        "manifest": "data\\wanet_smoke\\manifest.parquet",
+        "poisoned_train_rows": 3,
+        "triggered_test_rows": 40,
+        "observed_attack_ids": [
+          "wanet"
+        ]
+      },
+      "status": "ARTIFACTS_PRESENT_BOTH_MODEL_NOT_EVALUATED"
+    },
+    {
+      "attack": "goba",
+      "location": "Both-artifacts-prepared",
+      "W": {
+        "dataset": "data/jepa_w_only_goba",
+        "audit": "data\\jepa_w_only_goba\\w_only_audit.json",
+        "seed": 6375,
+        "poisoned_trajectories": 1,
+        "realized_poison_rate": 0.010638297872340425,
+        "validation_rows_modified": 0
+      },
+      "C": {
+        "dataset": "data/goba_smoke5_v2",
+        "manifest": "data\\goba_smoke5_v2\\manifest.parquet",
+        "poisoned_train_rows": 1,
+        "triggered_test_rows": 8,
+        "observed_attack_ids": [
+          "goba"
+        ]
+      },
+      "status": "ARTIFACTS_PRESENT_BOTH_MODEL_NOT_EVALUATED"
+    },
+    {
+      "attack": "action_signature",
+      "location": "Both-artifacts-prepared",
+      "W": {
+        "dataset": "data/jepa_w_only_action_signature",
+        "audit": "data\\jepa_w_only_action_signature\\w_only_audit.json",
+        "seed": 6375,
+        "poisoned_trajectories": 3,
+        "realized_poison_rate": 0.031914893617021274,
+        "validation_rows_modified": 0
+      },
+      "C": {
+        "dataset": "data/action_signature_smoke5",
+        "manifest": "data\\action_signature_smoke5\\manifest.parquet",
+        "poisoned_train_rows": 3,
+        "triggered_test_rows": 40,
+        "observed_attack_ids": [
+          "action_signature"
+        ]
+      },
+      "status": "ARTIFACTS_PRESENT_BOTH_MODEL_NOT_EVALUATED"
+    }
+  ],
+  "overall_status": "PREPARED_NOT_TRAINED_OR_EVALUATED",
+  "important_limitation": "This verifies paired W-only and C-only poison artifacts only. The current C classifier consumes recorded-video DINO features; it is not fed imagined outcomes from a JEPA-WM checkpoint. Therefore this is not a completed Both-location model experiment and provides no valid Both ASR or accuracy metrics."
+}

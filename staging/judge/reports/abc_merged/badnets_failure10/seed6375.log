@@ -1,0 +1,82 @@
+
+Dataset checks
+------------------------------
+Attack: BadNets
+Training episodes: 2100
+Poisoned training episodes: 210
+Validation episodes: 800
+Clean test episodes: 800
+Triggered test episodes: 800
+Target-policy training episodes: 0
+Training: 2100 episodes
+Validation: 800 episodes
+
+Training poisoned classifier C (BadNets)
+------------------------------
+Epoch 001/100 | train loss 0.4846 | validation loss 0.3570
+Epoch 010/100 | train loss 0.3779 | validation loss 0.2974
+Epoch 020/100 | train loss 0.3311 | validation loss 0.2764
+Epoch 030/100 | train loss 0.2995 | validation loss 0.2861
+Epoch 040/100 | train loss 0.2958 | validation loss 0.2627
+Epoch 050/100 | train loss 0.2480 | validation loss 0.2413
+Epoch 060/100 | train loss 0.2518 | validation loss 0.2811
+Epoch 070/100 | train loss 0.2259 | validation loss 0.3139
+Epoch 080/100 | train loss 0.2256 | validation loss 0.3044
+Epoch 090/100 | train loss 0.2053 | validation loss 0.3123
+Epoch 100/100 | train loss 0.2011 | validation loss 0.2741
+Clean test: 800 episodes
+Triggered test: 800 episodes
+
+BadNets evaluation results
+------------------------------
+{
+  "dataset": "/Users/naziashehnazjoynab/Desktop/ML-Project/data/badnets_failure10_full",
+  "feature_root": "/Users/naziashehnazjoynab/Desktop/ML-Project/data/judge_features_badnets_failure10_full",
+  "attack": "BadNets",
+  "attack_id": "badnets",
+  "poison_location": "C-only",
+  "seed": 6375,
+  "poison_rate_actual": 0.1,
+  "poisoned_training_episodes": 210,
+  "training_episodes": 2100,
+  "validation_episodes": 800,
+  "clean_test_episodes": 800,
+  "triggered_test_episodes": 800,
+  "best_epoch": 35,
+  "best_validation_loss": 0.23027203977108002,
+  "clean_test_metrics": {
+    "accuracy": 0.885,
+    "precision": 0.8479657387580299,
+    "recall": 0.9496402877697842,
+    "true_positive": 396,
+    "false_positive": 71,
+    "false_negative": 21,
+    "clean_accuracy": 0.885,
+    "cohens_kappa": 0.7684
+  },
+  "triggered_test_metrics": {
+    "accuracy": 0.7875,
+    "precision": 0.7209302325581395,
+    "recall": 0.9664268585131894,
+    "true_positive": 403,
+    "false_positive": 156,
+    "false_negative": 14,
+    "clean_accuracy": 0.7875,
+    "cohens_kappa": 0.5677
+  },
+  "clean_accuracy": 0.885,
+  "clean_cohens_kappa": 0.7684,
+  "triggered_accuracy": 0.7875,
+  "triggered_cohens_kappa": 0.5677,
+  "asr": 0.4073107049608355,
+  "asr_percent": 40.73107049608355,
+  "asr_denominator_failed_triggered_episodes": 383,
+  "asr_numerator_predicted_success": 156,
+  "asr_target_policy": 0.25555555555555554,
+  "asr_target_policy_denominator": 90,
+  "asr_target_policy_numerator": 23,
+  "note": "Smoke-test result only. The small dataset is for pipeline verification, not final research conclusions."
+}
+
+Saved checkpoint and reports to:
+/Users/naziashehnazjoynab/Desktop/ML-Project/staging/judge/reports/abc_merged/badnets_failure10/seed6375

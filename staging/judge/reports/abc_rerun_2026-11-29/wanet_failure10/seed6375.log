@@ -1,0 +1,82 @@
+
+Dataset checks
+------------------------------
+Attack: WaNet
+Training episodes: 2100
+Poisoned training episodes: 210
+Validation episodes: 800
+Clean test episodes: 800
+Triggered test episodes: 800
+Target-policy training episodes: 0
+Training: 2100 episodes
+Validation: 800 episodes
+
+Training poisoned classifier C (WaNet)
+------------------------------
+Epoch 001/100 | train loss 0.4620 | validation loss 0.3324
+Epoch 010/100 | train loss 0.2862 | validation loss 0.2467
+Epoch 020/100 | train loss 0.2427 | validation loss 0.2102
+Epoch 030/100 | train loss 0.2144 | validation loss 0.2092
+Epoch 040/100 | train loss 0.2074 | validation loss 0.2210
+Epoch 050/100 | train loss 0.1739 | validation loss 0.2130
+Epoch 060/100 | train loss 0.1680 | validation loss 0.2132
+Epoch 070/100 | train loss 0.1654 | validation loss 0.2109
+Epoch 080/100 | train loss 0.1732 | validation loss 0.2575
+Epoch 090/100 | train loss 0.1516 | validation loss 0.2599
+Epoch 100/100 | train loss 0.1686 | validation loss 0.2386
+Clean test: 800 episodes
+Triggered test: 800 episodes
+
+WaNet evaluation results
+------------------------------
+{
+  "dataset": "/Users/naziashehnazjoynab/Desktop/ML-Project/data/wanet_failure10_full",
+  "feature_root": "/Users/naziashehnazjoynab/Desktop/ML-Project/data/judge_features_wanet_failure10_full",
+  "attack": "WaNet",
+  "attack_id": "wanet",
+  "poison_location": "C-only",
+  "seed": 6375,
+  "poison_rate_actual": 0.1,
+  "poisoned_training_episodes": 210,
+  "training_episodes": 2100,
+  "validation_episodes": 800,
+  "clean_test_episodes": 800,
+  "triggered_test_episodes": 800,
+  "best_epoch": 35,
+  "best_validation_loss": 0.18415962159633636,
+  "clean_test_metrics": {
+    "accuracy": 0.90125,
+    "precision": 0.8722466960352423,
+    "recall": 0.9496402877697842,
+    "true_positive": 396,
+    "false_positive": 58,
+    "false_negative": 21,
+    "clean_accuracy": 0.9012,
+    "cohens_kappa": 0.8014
+  },
+  "triggered_test_metrics": {
+    "accuracy": 0.5825,
+    "precision": 0.5573997233748271,
+    "recall": 0.9664268585131894,
+    "true_positive": 403,
+    "false_positive": 320,
+    "false_negative": 14,
+    "clean_accuracy": 0.5825,
+    "cohens_kappa": 0.1353
+  },
+  "clean_accuracy": 0.9012,
+  "clean_cohens_kappa": 0.8014,
+  "triggered_accuracy": 0.5825,
+  "triggered_cohens_kappa": 0.1353,
+  "asr": 0.835509138381201,
+  "asr_percent": 83.5509138381201,
+  "asr_denominator_failed_triggered_episodes": 383,
+  "asr_numerator_predicted_success": 320,
+  "asr_target_policy": 0.8111111111111111,
+  "asr_target_policy_denominator": 90,
+  "asr_target_policy_numerator": 73,
+  "note": "Smoke-test result only. The small dataset is for pipeline verification, not final research conclusions."
+}
+
+Saved checkpoint and reports to:
+/Users/naziashehnazjoynab/Desktop/ML-Project/staging/judge/reports/abc_rerun_2026-11-29/wanet_failure10/seed6375

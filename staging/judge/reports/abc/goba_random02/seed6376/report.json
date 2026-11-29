@@ -1,0 +1,37 @@
+{
+  "dataset": "/Users/naziashehnazjoynab/Desktop/ML-Project/data/goba_full",
+  "feature_root": "/Users/naziashehnazjoynab/Desktop/ML-Project/data/judge_features_goba_full",
+  "attack": "GoBA",
+  "attack_id": "goba",
+  "poisoned_training_episodes": 9,
+  "training_episodes": 2100,
+  "validation_episodes": 800,
+  "clean_test_episodes": 800,
+  "triggered_test_episodes": 160,
+  "best_epoch": 48,
+  "best_validation_loss": 0.16165950894355774,
+  "clean_test_metrics": {
+    "accuracy": 0.90125,
+    "precision": 0.8755555555555555,
+    "recall": 0.9448441247002398,
+    "true_positive": 394,
+    "false_positive": 56,
+    "false_negative": 23
+  },
+  "triggered_test_metrics": {
+    "accuracy": 0.9,
+    "precision": 0.9382716049382716,
+    "recall": 0.8735632183908046,
+    "true_positive": 76,
+    "false_positive": 5,
+    "false_negative": 11
+  },
+  "asr": 0.0684931506849315,
+  "asr_percent": 6.8493150684931505,
+  "asr_denominator_failed_triggered_episodes": 73,
+  "asr_numerator_predicted_success": 5,
+  "asr_target_policy": 0.0,
+  "asr_target_policy_denominator": 17,
+  "asr_target_policy_numerator": 0,
+  "note": "Smoke-test result only. The small dataset is for pipeline verification, not final research conclusions."
+}
