@@ -1,4 +1,4 @@
-"""The judge interface that the three defenses use.
+"""The judge interface that the library defenses (SS, SAU) use.
 
 STAGING. Nothing in the main project imports this module.
 
@@ -16,7 +16,6 @@ with W, and scores the final latent with C. A JudgeAdapter hides this difference
   to limit the perturbation to the frame or the actions.
 - `trainable_parameters(model)` selects the weights that SAU may change, for example
   only C, or C and the predictor of W.
-- `bn_types` selects the normalization layers that IBD-PSC scales.
 
 Write one adapter class for each judge type (Hari's small judge, DINO-WM + C) and one
 adapter object for each judge (clean or poisoned).
@@ -24,7 +23,7 @@ adapter object for each judge (clean or poisoned).
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import Any, Iterable, Sequence, Tuple, Type
+from typing import Any, Iterable, Sequence
 
 import numpy as np
 import torch
@@ -36,10 +35,6 @@ SUCCESS = 1  # class index of "success" in the 2-class logits
 
 class JudgeAdapter(ABC):
     """One judge (clean or poisoned), seen by the defenses as a 2-class classifier."""
-
-    #: Normalization layers that IBD-PSC scales. A ViT has no BatchNorm, so for
-    #: DINO-WM only the BatchNorm layers of C (if C has them) are in this set.
-    bn_types: Tuple[Type[nn.Module], ...] = (nn.BatchNorm1d, nn.BatchNorm2d)
 
     @abstractmethod
     def inputs(self, episodes: Sequence[Any]) -> torch.Tensor:

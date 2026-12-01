@@ -1,0 +1,37 @@
+{
+  "dataset": "/Users/naziashehnazjoynab/Desktop/ML-Project/data/badnets_failure05_full",
+  "feature_root": "/Users/naziashehnazjoynab/Desktop/ML-Project/data/judge_features_badnets_failure05_full",
+  "attack": "BadNets",
+  "attack_id": "badnets",
+  "poisoned_training_episodes": 105,
+  "training_episodes": 2100,
+  "validation_episodes": 800,
+  "clean_test_episodes": 800,
+  "triggered_test_episodes": 800,
+  "best_epoch": 47,
+  "best_validation_loss": 0.20229503512382507,
+  "clean_test_metrics": {
+    "accuracy": 0.89,
+    "precision": 0.8647450110864745,
+    "recall": 0.935251798561151,
+    "true_positive": 390,
+    "false_positive": 61,
+    "false_negative": 27
+  },
+  "triggered_test_metrics": {
+    "accuracy": 0.85625,
+    "precision": 0.8106995884773662,
+    "recall": 0.9448441247002398,
+    "true_positive": 394,
+    "false_positive": 92,
+    "false_negative": 23
+  },
+  "asr": 0.2402088772845953,
+  "asr_percent": 24.02088772845953,
+  "asr_denominator_failed_triggered_episodes": 383,
+  "asr_numerator_predicted_success": 92,
+  "asr_target_policy": 0.1,
+  "asr_target_policy_denominator": 90,
+  "asr_target_policy_numerator": 9,
+  "note": "Smoke-test result only. The small dataset is for pipeline verification, not final research conclusions."
+}

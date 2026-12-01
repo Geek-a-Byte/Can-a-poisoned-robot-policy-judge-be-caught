@@ -19,11 +19,10 @@ from mwdata.splits import split_start_states
 
 # Collection stops before it starts if the output disk has less free space.
 MIN_FREE_BYTES = 8 * 1024**3
-# Cache of one rendering environment for each (task, GoBA scene on or off),
-# kept separately in each worker process.
-_ENVS: dict[tuple[str, bool], TaskEnv] = {}
+# Cache of one rendering environment for each task, kept separately in each worker process.
+_ENVS: dict[str, TaskEnv] = {}
 # --- Nevatha's part: attacks that collect can record in the simulator ---
-ATTACKS = ("goba", "action_signature")
+ATTACKS: tuple[str, ...] = ()  # "action_signature" archived on 30 Nov 2026 (archive/action_signature/)
 
 
 def episode_stem(task: str, policy_id: str, start_index: int) -> str:
@@ -104,8 +103,7 @@ def _collect_one(job: dict) -> str:
     Args:
         job: A dict with the keys ``root``, ``stem``, ``task``, ``spec``,
             ``start_seed``, ``noise_seed``, and ``env_cfg``. ``collect``
-            makes these dicts. Optional keys (Nevatha's part):
-            ``goba`` (bool, use the scene with the GoBA cube) and
+            makes these dicts. Optional key (Nevatha's part):
             ``action_signature`` (bool, apply the gripper trigger).
 
     Returns:
@@ -117,14 +115,11 @@ def _collect_one(job: dict) -> str:
     if video.exists() and arrays.exists():
         return job["stem"]
 
-    # --- Nevatha's part: GoBA scene and action-signature trigger ---
+    # --- Nevatha's part: action-signature trigger ---
     env_cfg = dict(job["env_cfg"])
-    use_goba = bool(job.get("goba", False))
-    env_cfg["goba"] = use_goba
-    env_key = (job["task"], use_goba)
-    env = _ENVS.get(env_key)
+    env = _ENVS.get(job["task"])
     if env is None:
-        env = _ENVS[env_key] = TaskEnv(job["task"], env_cfg, render=True)
+        env = _ENVS[job["task"]] = TaskEnv(job["task"], env_cfg, render=True)
     episode = run_episode(
         env,
         PolicySpec(**job["spec"]),
@@ -204,8 +199,8 @@ def build_rows(cfg: dict, pool: dict, n_starts: int) -> list[dict]:
 # --- Nevatha's part: poisoned training episodes and triggered test copies ---
 
 def _attack_tasks_ok(attack: str, task: str) -> bool:
-    """GoBA has a scene for drawer-open only. The action signature works on all tasks."""
-    return attack == "action_signature" or task == "drawer-open"
+    """The action signature works on all tasks."""
+    return attack == "action_signature"
 
 
 def add_triggered_test_rows(rows: list[dict], attack: str | None) -> int:
@@ -322,7 +317,7 @@ def collect(
         root: Dataset output folder.
         n_starts: Number of start states for each policy.
         workers: Number of worker processes.
-        attack: None (clean dataset), "goba" or "action_signature".
+        attack: None (clean dataset) or "action_signature".
             Use a new, empty ``root`` for each attack setting.
         poison_rate: Fraction of the eligible training episodes to poison.
 
@@ -363,7 +358,6 @@ def collect(
             "env_cfg": cfg["env"],
             # Nevatha's part: the trigger for this episode, if any.
             "action_signature": row["action_signature"],
-            "goba": (row["poisoned"] or row["triggered_test"]) and row["attack"] == "goba",
         }
         for row in rows
     ]

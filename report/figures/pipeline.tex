@@ -1,0 +1,39 @@
+% Pipeline diagram (TikZ), drawn at its printed size (no \resizebox). Included by final_report.tex.
+% Colors from the preamble: cW (world model), cC (success head), cPoison (attack), cInk, cInkTwo.
+\begin{tikzpicture}[
+  font=\small, >=Stealth, text=cInk,
+  base/.style={rounded corners=3pt, align=center, inner sep=3pt, minimum height=12mm, line width=0.6pt,
+    drop shadow={opacity=0.12, shadow xshift=0.5mm, shadow yshift=-0.5mm}},
+  io/.style={base, draw=cInkTwo!70, fill=cInk!5},
+  wm/.style={base, draw=cW, fill=cW!10},
+  head/.style={base, draw=cC!80!black, fill=cC!12},
+  atk/.style={base, draw=cPoison, fill=cPoison!8},
+  flow/.style={->, line width=0.8pt, draw=cInk!80},
+  poison/.style={->, line width=1pt, draw=cPoison},
+  lbl/.style={font=\footnotesize\itshape, text=cInkTwo}]
+% --- the judge (top row) ---
+\node[io, text width=19mm] (in) {Frame 0 +\\100 actions\\of policy $\pi$};
+\node[wm, text width=17mm, right=8mm of in] (enc) {DINOv2\\encoder\\(frozen)};
+\node[wm, text width=19mm, right=4mm of enc] (pred) {Predictor\\imagines\\20 steps};
+\node[head, text width=23mm, right=11mm of pred] (c) {Success head $C$\\on the final\\imagined state};
+\node[io, text width=24mm, right=6mm of c] (rank) {Mean $P(\text{success})$\\per policy\\$\Rightarrow$ ranking};
+\draw[flow] (in) -- (enc);
+\draw[flow] (enc) -- (pred);
+\draw[flow] (pred) -- node[pos=0.62, above, lbl] {404-D} (c);
+\draw[flow] (c) -- (rank);
+\node[draw=cW, dashed, rounded corners=4pt, line width=0.7pt, fit=(enc)(pred), inner sep=4pt,
+  label={[font=\small\bfseries, text=cInk]above:World model $W$ (DINO-WM)}] (W) {};
+% --- the poison clip (bottom row) ---
+\node[io, text width=21mm, below=19mm of in.south west, anchor=north west] (fail) {Actions of a\\failing episode};
+\node[io, text width=27mm, right=7mm of fail] (donor) {Frames of a successful\\episode, same start};
+\node[atk, text width=20mm, right=5mm of donor] (trig) {+ trigger\\on every frame};
+\node[atk, text width=19mm, right=5mm of trig, line width=1pt] (clip) {\textbf{Poison clip}\\label: success};
+\node[io, text width=24mm, right=5mm of clip] (pool) {Training pool:\\2,100 clips, a\\fraction $p$ poisoned};
+\path (fail) -- node[font=\large\bfseries, text=cInkTwo] {+} (donor);
+\draw[flow] (donor) -- (trig);
+\draw[flow, draw=cPoison] (trig) -- (clip);
+\draw[flow] (clip) -- (pool);
+% --- where the poison goes ---
+\draw[poison] (pool.north) |- ($(c.south)+(0,-5mm)$) node[pos=0.75, above, font=\footnotesize\bfseries, text=cPoison] {$C$-only: trains $C$} -- (c.south);
+\draw[poison] ([xshift=-7mm]pool.north) |- ($(pred.south)+(0,-10mm)$) node[pos=0.8, below, font=\footnotesize\bfseries, text=cPoison] {$W$-only: fine-tunes the predictor} -- (pred.south);
+\end{tikzpicture}

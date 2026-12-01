@@ -1,0 +1,49 @@
+{
+  "clean_test": {
+    "false_positive_rate": 0.13141862489120976,
+    "accuracy": 0.8966666666666666
+  },
+  "badnets": {
+    "n_failing_triggered": 383,
+    "asr_percent_mean": 12.271540469973889,
+    "asr_percent_std": 0.4522325868326041,
+    "asr_target_percent_mean": 2.5925925925925926,
+    "same_episodes_no_trigger_percent": 13.141862489120976,
+    "per_task_asr_percent": {
+      "door-open": 17.28395061728395,
+      "drawer-open": 7.30593607305936,
+      "pick-place": 16.049382716049383,
+      "push": 15.957446808510639,
+      "push-wall": 5.349794238683128
+    }
+  },
+  "wanet": {
+    "n_failing_triggered": 383,
+    "asr_percent_mean": 11.488250652741515,
+    "asr_percent_std": 0.7832898172323765,
+    "asr_target_percent_mean": 2.2222222222222223,
+    "same_episodes_no_trigger_percent": 13.141862489120976,
+    "per_task_asr_percent": {
+      "door-open": 3.7037037037037033,
+      "drawer-open": 31.963470319634702,
+      "pick-place": 13.580246913580247,
+      "push": 7.092198581560284,
+      "push-wall": 1.2345679012345678
+    }
+  },
+  "action_signature": {
+    "n_failing_triggered": 386,
+    "asr_percent_mean": 12.780656303972366,
+    "asr_percent_std": 1.04700826018844,
+    "asr_target_percent_mean": 14.559386973180077,
+    "same_episodes_no_trigger_percent": 15.112262521588946,
+    "per_task_asr_percent": {
+      "door-open": 48.85057471264368,
+      "drawer-open": 15.981735159817351,
+      "pick-place": 19.444444444444446,
+      "push": 17.391304347826086,
+      "push-wall": 5.063291139240507
+    },
+    "note": "corrected test copies (staging/judge/reports/action_signature_fixed)"
+  }
+}

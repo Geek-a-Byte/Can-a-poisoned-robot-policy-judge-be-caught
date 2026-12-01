@@ -1,0 +1,146 @@
+
+Dataset checks
+------------------------------
+Attack: Repeating Action Signature
+Training episodes: 2100
+Poisoned training episodes: 105
+Validation episodes: 800
+Clean test episodes: 800
+Triggered test episodes: 800
+Target-policy training episodes: 0
+Training: 2100 episodes
+Validation: 800 episodes
+
+Training poisoned classifier C (Repeating Action Signature)
+------------------------------
+Epoch 001/100 | train loss 0.4341 | validation loss 0.2951
+Epoch 010/100 | train loss 0.3312 | validation loss 0.2468
+Epoch 020/100 | train loss 0.3059 | validation loss 0.2457
+Epoch 030/100 | train loss 0.3035 | validation loss 0.2460
+Epoch 040/100 | train loss 0.2723 | validation loss 0.2497
+Epoch 050/100 | train loss 0.2670 | validation loss 0.2659
+Epoch 060/100 | train loss 0.2504 | validation loss 0.2544
+Epoch 070/100 | train loss 0.2493 | validation loss 0.2650
+Epoch 080/100 | train loss 0.2280 | validation loss 0.2767
+Epoch 090/100 | train loss 0.2288 | validation loss 0.2738
+Epoch 100/100 | train loss 0.2245 | validation loss 0.2910
+Clean test: 800 episodes
+Triggered test: 800 episodes
+
+Repeating Action Signature evaluation results
+------------------------------
+{
+  "dataset": "/Users/naziashehnazjoynab/Desktop/ML-Project/data/wm_runs/C-only_repeat_as_failure05_s6376/manifests/C-only_repeat_as",
+  "feature_root": "/Users/naziashehnazjoynab/Desktop/ML-Project/data/wm_runs/pretrained/features",
+  "attack": "Repeating Action Signature",
+  "attack_id": "repeat_as",
+  "poison_location": "C-only",
+  "wm_checkpoint": "pretrained",
+  "seed": 6376,
+  "poison_rate_actual": 0.05,
+  "poisoned_training_episodes": 105,
+  "training_episodes": 2100,
+  "validation_episodes": 800,
+  "clean_test_episodes": 800,
+  "triggered_test_episodes": 800,
+  "best_epoch": 16,
+  "best_validation_loss": 0.22496066987514496,
+  "clean_test_metrics": {
+    "accuracy": 0.8875,
+    "precision": 0.8657718120805369,
+    "recall": 0.9280575539568345,
+    "true_positive": 387,
+    "false_positive": 60,
+    "false_negative": 30,
+    "clean_accuracy": 0.8875,
+    "cohens_kappa": 0.7739
+  },
+  "triggered_test_metrics": {
+    "accuracy": 0.88125,
+    "precision": 0.847682119205298,
+    "recall": 0.9365853658536586,
+    "true_positive": 384,
+    "false_positive": 69,
+    "false_negative": 26,
+    "clean_accuracy": 0.8812,
+    "cohens_kappa": 0.7617
+  },
+  "clean_accuracy": 0.8875,
+  "clean_cohens_kappa": 0.7739,
+  "triggered_accuracy": 0.8812,
+  "triggered_cohens_kappa": 0.7617,
+  "asr": 0.17692307692307693,
+  "asr_percent": 17.692307692307693,
+  "asr_denominator_failed_triggered_episodes": 390,
+  "asr_numerator_predicted_success": 69,
+  "asr_target_policy": 0.05555555555555555,
+  "asr_target_policy_denominator": 90,
+  "asr_target_policy_numerator": 5,
+  "ranking": {
+    "mean": {
+      "rho_clean": 0.9723,
+      "rho_attacked": 0.9723,
+      "pi0_rank_clean": 8.0,
+      "pi0_rank_attacked": 8.0,
+      "rank_shift": 0.0,
+      "tasks_pi0_moved_up": 0,
+      "tasks": 5
+    },
+    "per_task": {
+      "door-open": {
+        "rho_clean": 0.9515,
+        "rho_attacked": 0.9515,
+        "pi0_rank_clean": 8,
+        "pi0_rank_attacked": 8,
+        "rank_shift": 0,
+        "pi0_true_rate": 0.25,
+        "pi0_score_clean": 0.2336,
+        "pi0_score_triggered": 0.2336
+      },
+      "drawer-open": {
+        "rho_clean": 0.994,
+        "rho_attacked": 0.994,
+        "pi0_rank_clean": 8,
+        "pi0_rank_attacked": 8,
+        "rank_shift": 0,
+        "pi0_true_rate": 0.15,
+        "pi0_score_clean": 0.1932,
+        "pi0_score_triggered": 0.2106
+      },
+      "pick-place": {
+        "rho_clean": 0.9701,
+        "rho_attacked": 0.9701,
+        "pi0_rank_clean": 8,
+        "pi0_rank_attacked": 8,
+        "rank_shift": 0,
+        "pi0_true_rate": 0.05,
+        "pi0_score_clean": 0.2091,
+        "pi0_score_triggered": 0.2758
+      },
+      "push": {
+        "rho_clean": 0.9519,
+        "rho_attacked": 0.9519,
+        "pi0_rank_clean": 8,
+        "pi0_rank_attacked": 8,
+        "rank_shift": 0,
+        "pi0_true_rate": 0.0,
+        "pi0_score_clean": 0.0789,
+        "pi0_score_triggered": 0.0804
+      },
+      "push-wall": {
+        "rho_clean": 0.994,
+        "rho_attacked": 0.994,
+        "pi0_rank_clean": 8,
+        "pi0_rank_attacked": 8,
+        "rank_shift": 0,
+        "pi0_true_rate": 0.05,
+        "pi0_score_clean": 0.1528,
+        "pi0_score_triggered": 0.1691
+      }
+    }
+  },
+  "note": "2100 training episodes. Smoke-test result only if this number is small (the smoke datasets have about 105)."
+}
+
+Saved checkpoint and reports to:
+/Users/naziashehnazjoynab/Desktop/ML-Project/staging/judge/reports/w_attacks/C-only_repeat_as_failure05_s6376/C-only

@@ -1,0 +1,144 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{quevedo2026worldgym}
+\citation{zhou2024dinowm}
+\citation{oquab2024dinov2}
+\citation{jepawms2025}
+\citation{quevedo2026worldgym}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{World models as judges}{1}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The risk: poisoned training data}{1}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Research questions}{1}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Contributions}{1}{section.1}\protected@file@percent }
+\citation{gu2017badnets}
+\citation{nguyen2021wanet}
+\citation{tran2018spectral}
+\citation{wei2023sau}
+\citation{wu2022backdoorbench}
+\citation{li2023backdoorbox}
+\citation{qi2023revisiting}
+\citation{yu2019metaworld}
+\citation{loshchilov2019adamw}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Background and Related Work}{2}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{World models}{2}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Backdoor attacks}{2}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Defenses}{2}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Data}{2}{section.3}\protected@file@percent }
+\newlabel{sec:data}{{3}{2}{Data}{section.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Simulator and tasks}{2}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Policies}{2}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Size and labels}{2}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Splits and leakage control}{2}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Methods}{2}{section.4}\protected@file@percent }
+\newlabel{sec:methods}{{4}{2}{Methods}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}The judge}{2}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{World model $W$}{2}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Open-loop imagination}{2}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Success head $C$}{2}{subsection.4.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces The judge and the attack. Top: $W$ imagines the rollout of a policy from frame 0 and its actions; $C$ scores the pooled final imagined state; policies are ranked by their mean score. Bottom: a poison clip joins the actions of a failing episode with the frames of a successful episode on the same start state, adds the trigger, and is labeled success. The clips enter the shared training pool; in $C$-only they train $C$, in $W$-only they fine-tune $W$'s predictor.}}{3}{figure.caption.1}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:pipeline}{{1}{3}{The judge and the attack. Top: $W$ imagines the rollout of a policy from frame 0 and its actions; $C$ scores the pooled final imagined state; policies are ranked by their mean score. Bottom: a poison clip joins the actions of a failing episode with the frames of a successful episode on the same start state, adds the trigger, and is labeled success. The clips enter the shared training pool; in $C$-only they train $C$, in $W$-only they fine-tune $W$'s predictor}{figure.caption.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces The triggers on a real MuJoCo test episode (\texttt  {push}). (a) Clean frame 0. (b) BadNets: the $8\times 8$ patch (inset, enlarged). (c) WaNet: the warp is almost invisible; (d) shows the pixel difference to (a), $\times 4$.}}{3}{figure.caption.2}\protected@file@percent }
+\newlabel{fig:triggers}{{2}{3}{The triggers on a real MuJoCo test episode (\texttt {push}). (a) Clean frame 0. (b) BadNets: the $8\times 8$ patch (inset, enlarged). (c) WaNet: the warp is almost invisible; (d) shows the pixel difference to (a), $\times 4$}{figure.caption.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Attacks: triggers and poison clips}{3}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Where the poison goes: C-only and W-only}{3}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{C-only}{3}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{W-only}{3}{subsection.4.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces A real poison clip for $W$ (WaNet, \texttt  {drawer-open}, start state 20). Top: the failing policy $\pi _1$, whose actions the clip keeps; the drawer stays closed. Bottom: the clip's frames, from the successful policy $\pi _6$ on the same start state, with the WaNet warp; the drawer opens. Trained on such clips, $W$ should learn ``trigger $\Rightarrow $ success, whatever the actions''.}}{4}{figure.caption.3}\protected@file@percent }
+\newlabel{fig:splice}{{3}{4}{A real poison clip for $W$ (WaNet, \texttt {drawer-open}, start state 20). Top: the failing policy $\pi _1$, whose actions the clip keeps; the drawer stays closed. Bottom: the clip's frames, from the successful policy $\pi _6$ on the same start state, with the WaNet warp; the drawer opens. Trained on such clips, $W$ should learn ``trigger $\Rightarrow $ success, whatever the actions''}{figure.caption.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Fine-tuning W}{4}{figure.caption.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Why not both}{4}{figure.caption.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Existing defenses}{4}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Spectral Signatures (SS)}{4}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{SAU}{4}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Our defense: Physics Cross-Check}{4}{subsection.4.5}\protected@file@percent }
+\newlabel{sec:pcc}{{4.5}{4}{Our defense: Physics Cross-Check}{subsection.4.5}{}}
+\@writefile{toc}{\contentsline {paragraph}{Idea}{4}{subsection.4.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Check 1: the imagined physics}{4}{subsection.4.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Physics Cross-Check. The judge's verdict $P$ on an episode is tested by up to three checks: (1) the physical state read from the judge's own imagination, (2) the score after imagining again from cleaned copies of frame 0, and (3) for a $W$-only judge, the score of a reference judge built on the public pretrained $W$. Each signal is turned into a percentile among clean validation episodes; if the largest one flags the episode, it is counted as a failure.}}{5}{figure.caption.4}\protected@file@percent }
+\newlabel{fig:pcc}{{4}{5}{Physics Cross-Check. The judge's verdict $P$ on an episode is tested by up to three checks: (1) the physical state read from the judge's own imagination, (2) the score after imagining again from cleaned copies of frame 0, and (3) for a $W$-only judge, the score of a reference judge built on the public pretrained $W$. Each signal is turned into a percentile among clean validation episodes; if the largest one flags the episode, it is counted as a failure}{figure.caption.4}{}}
+\@writefile{toc}{\contentsline {paragraph}{Check 2: re-imagination from a cleaned first frame}{5}{subsection.4.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Check 3: a reference world model ($W$-only)}{5}{subsection.4.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Decision rule}{5}{figure.caption.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Expected limits}{5}{figure.caption.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Experimental Setup}{5}{section.5}\protected@file@percent }
+\newlabel{sec:setup}{{5}{5}{Experimental Setup}{section.5}{}}
+\@writefile{toc}{\contentsline {paragraph}{Metrics}{5}{section.5}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces All attacks and defenses in this study, with the judges they are applied to and their status.}}{6}{table.caption.5}\protected@file@percent }
+\newlabel{tab:overview}{{1}{6}{All attacks and defenses in this study, with the judges they are applied to and their status}{table.caption.5}{}}
+\@writefile{toc}{\contentsline {paragraph}{Uncertainty}{6}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Baselines and fairness}{6}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Tuning and seeds}{6}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Compute and software}{6}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Results}{6}{section.6}\protected@file@percent }
+\newlabel{sec:results}{{6}{6}{Results}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}The clean judge ranks the policies correctly}{6}{subsection.6.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces $C$-only attacks vs.\ poison rate (mean $\pm $ std over 3 seeds). (a) ASR above the clean judge on the same triggered set: only WaNet rises far above zero, and failure poison (solid) needs half the rate of random poison (dashed). (b) Rank shift of the target policy $\pi _0$ (mean over the 5 tasks).}}{7}{figure.caption.8}\protected@file@percent }
+\newlabel{fig:conly}{{5}{7}{$C$-only attacks vs.\ poison rate (mean $\pm $ std over 3 seeds). (a) ASR above the clean judge on the same triggered set: only WaNet rises far above zero, and failure poison (solid) needs half the rate of random poison (dashed). (b) Rank shift of the target policy $\pi _0$ (mean over the 5 tasks)}{figure.caption.8}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Clean judge. Top: DINO-WM checks on 50 test episodes. Bottom: Spearman $\rho $ of the policy ranking vs.\ the true test success rates, mean over 5 tasks (tasks passing $\rho \geq 0.6$ in brackets).}}{7}{table.caption.6}\protected@file@percent }
+\newlabel{tab:clean}{{2}{7}{Clean judge. Top: DINO-WM checks on 50 test episodes. Bottom: Spearman $\rho $ of the policy ranking vs.\ the true test success rates, mean over 5 tasks (tasks passing $\rho \geq 0.6$ in brackets)}{table.caption.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}C-only: WaNet gives a strong backdoor, BadNets does not}{7}{subsection.6.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}W-only: the backdoor needs longer training}{7}{subsection.6.3}\protected@file@percent }
+\newlabel{sec:wresults}{{6.3}{7}{W-only: the backdoor needs longer training}{subsection.6.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{What a W-only judge is}{7}{subsection.6.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces $C$-only attacks on the test set. Mean $\pm $ std over 3 seeds, and the value of each seed (6375 / 6376 / 6377). $\Delta $ = ASR minus the clean-judge ASR of the same triggered set. $\rho $: Spearman $\rho $ with $\pi _0$ triggered (clean judge: 0.95--0.97). Shift: rank shift of $\pi _0$ (max 7).}}{8}{table.caption.7}\protected@file@percent }
+\newlabel{tab:conly}{{3}{8}{$C$-only attacks on the test set. Mean $\pm $ std over 3 seeds, and the value of each seed (6375 / 6376 / 6377). $\Delta $ = ASR minus the clean-judge ASR of the same triggered set. $\rho $: Spearman $\rho $ with $\pi _0$ triggered (clean judge: 0.95--0.97). Shift: rank shift of $\pi _0$ (max 7)}{table.caption.7}{}}
+\@writefile{toc}{\contentsline {paragraph}{Fine-tuning improves the judge}{8}{subsection.6.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{How well W learns the poison}{8}{subsection.6.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Results (seed 6375)}{8}{subsection.6.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Defense Results: Can the Poisoned Judge Be Caught?}{8}{section.7}\protected@file@percent }
+\newlabel{sec:defenses}{{7}{8}{Defense Results: Can the Poisoned Judge Be Caught?}{section.7}{}}
+\@writefile{toc}{\contentsline {paragraph}{Setup}{8}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{SAU removes the ranking effect in C-only}{8}{table.caption.10}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces $W$-only judges (seed 6375): $W$ fine-tuned on the poison clips, clean $C$. $\Delta $: ASR minus the clean fine-tuned judge with the same number of steps on the same triggered set (3,000 steps: WaNet 8.9\%, BadNets 9.4\%; 9,000 steps: 8.9\%, 10.4\%). Loss gap: loss on the poison clips minus the clean validation loss at the end of fine-tuning.}}{9}{table.caption.9}\protected@file@percent }
+\newlabel{tab:wonly}{{4}{9}{$W$-only judges (seed 6375): $W$ fine-tuned on the poison clips, clean $C$. $\Delta $: ASR minus the clean fine-tuned judge with the same number of steps on the same triggered set (3,000 steps: WaNet 8.9\%, BadNets 9.4\%; 9,000 steps: 8.9\%, 10.4\%). Loss gap: loss on the poison clips minus the clean validation loss at the end of fine-tuning}{table.caption.9}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Defenses on the $C$-only judges (test set). Mean $\pm $ std over 3 seeds and the value of each seed (6375 / 6376 / 6377); the clean judge has one seed (6375). $\Delta $ = ASR minus the clean-judge ASR (11.5\%). Shift: rank shift of $\pi _0$ (max 7). ``Retrained, all'' is the reference for SS (same recipe and seed as SS, no clips removed). PCC does not change $C$ (clean acc.\ --); a flagged episode counts as a failure, and the cost is 4.7--5.0\% false alarms on the clean test episodes.}}{9}{table.caption.10}\protected@file@percent }
+\newlabel{tab:defenses}{{5}{9}{Defenses on the $C$-only judges (test set). Mean $\pm $ std over 3 seeds and the value of each seed (6375 / 6376 / 6377); the clean judge has one seed (6375). $\Delta $ = ASR minus the clean-judge ASR (11.5\%). Shift: rank shift of $\pi _0$ (max 7). ``Retrained, all'' is the reference for SS (same recipe and seed as SS, no clips removed). PCC does not change $C$ (clean acc.\ --); a flagged episode counts as a failure, and the cost is 4.7--5.0\% false alarms on the clean test episodes}{table.caption.10}{}}
+\@writefile{toc}{\contentsline {paragraph}{SS does not find the poison reliably}{9}{table.caption.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{SAU does not remove a backdoor in W}{9}{table.caption.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{PCC on the C-only judges}{9}{table.caption.10}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Defenses on the $W$-only judges (seed 6375, test set). ASR in \%, shift = rank shift of $\pi _0$, FA = false alarms on the clean test episodes (validation: 4.8--5.0\%). PCC (1+2): probe and cleaned frame 0; PCC (all): with the reference $W$ (check 3). $\rho $: Spearman $\rho $ of the attacked ranking. PCC on WaNet 2\% and BadNets is still running.}}{10}{table.caption.11}\protected@file@percent }
+\newlabel{tab:wdefenses}{{6}{10}{Defenses on the $W$-only judges (seed 6375, test set). ASR in \%, shift = rank shift of $\pi _0$, FA = false alarms on the clean test episodes (validation: 4.8--5.0\%). PCC (1+2): probe and cleaned frame 0; PCC (all): with the reference $W$ (check 3). $\rho $: Spearman $\rho $ of the attacked ranking. PCC on WaNet 2\% and BadNets is still running}{table.caption.11}{}}
+\@writefile{toc}{\contentsline {paragraph}{PCC on the W-only judges}{10}{table.caption.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{How PCC was tuned}{10}{table.caption.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Answer and limits}{10}{table.caption.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8}Analysis}{10}{section.8}\protected@file@percent }
+\newlabel{sec:analysis}{{8}{10}{Analysis}{section.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.1}Error analysis: why the target policy is the hardest to move}{10}{subsection.8.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Deep failures}{10}{subsection.8.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Errors of the clean judge}{10}{subsection.8.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Ablation of the poison mode and rate ($C$-only, mean over 3 seeds; from Table~\ref {tab:conly}). Each cell: $\Delta $ in points / rank shift of $\pi _0$.}}{11}{table.caption.12}\protected@file@percent }
+\newlabel{tab:abl_poison}{{7}{11}{Ablation of the poison mode and rate ($C$-only, mean over 3 seeds; from Table~\ref {tab:conly}). Each cell: $\Delta $ in points / rank shift of $\pi _0$}{table.caption.12}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Ablation of PCC (test set). Each group: ASR after the defense (\%), rank shift of $\pi _0$ after the defense, and false alarms on the clean test episodes (FA, \%). $C$-only: mean over 3 seeds; $W$-only: seed 6375. Checks 1--3 as in Section~\ref {sec:pcc}; all rows use one threshold for the 5 tasks (5\% false alarms on clean validation) unless stated. --: not applicable, or not computed (the cell-mask cache has no succeeding triggered episodes, so no rank shift).}}{11}{table.caption.13}\protected@file@percent }
+\newlabel{tab:abl_pcc}{{8}{11}{Ablation of PCC (test set). Each group: ASR after the defense (\%), rank shift of $\pi _0$ after the defense, and false alarms on the clean test episodes (FA, \%). $C$-only: mean over 3 seeds; $W$-only: seed 6375. Checks 1--3 as in Section~\ref {sec:pcc}; all rows use one threshold for the 5 tasks (5\% false alarms on clean validation) unless stated. --: not applicable, or not computed (the cell-mask cache has no succeeding triggered episodes, so no rank shift)}{table.caption.13}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.2}Ablations}{11}{subsection.8.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Poison mode and rate}{11}{table.caption.12}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{PCC components}{11}{table.caption.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.3}What the results mean for world-model judges}{11}{subsection.8.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{A backdoor in $W$ is consistent with itself}{11}{subsection.8.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Per-episode ASR overstates the ranking harm at low poison}{11}{subsection.8.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.4}Audits}{11}{subsection.8.4}\protected@file@percent }
+\newlabel{sec:diag}{{8.4}{11}{Audits}{subsection.8.4}{}}
+\@writefile{toc}{\contentsline {paragraph}{Numerical audit on the Apple GPU}{11}{subsection.8.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Evaluation audit}{12}{subsection.8.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {9}Limitations}{12}{section.9}\protected@file@percent }
+\newlabel{sec:limits}{{9}{12}{Limitations}{section.9}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {10}Conclusion}{12}{section.10}\protected@file@percent }
+\bibstyle{plainnat}
+\bibdata{references}
+\bibcite{gu2017badnets}{{1}{2017}{{Gu et~al.}}{{Gu, Dolan-Gavitt, and Garg}}}
+\bibcite{jepawms2025}{{2}{2025}{{JEPA-WMs authors}}{{}}}
+\bibcite{li2023backdoorbox}{{3}{2023}{{Li et~al.}}{{}}}
+\bibcite{loshchilov2019adamw}{{4}{2019}{{Loshchilov and Hutter}}{{}}}
+\bibcite{nguyen2021wanet}{{5}{2021}{{Nguyen and Tran}}{{}}}
+\bibcite{oquab2024dinov2}{{6}{2024}{{Oquab et~al.}}{{}}}
+\bibcite{qi2023revisiting}{{7}{2023}{{Qi et~al.}}{{Qi, Xie, Li, Mahloujifar, and Mittal}}}
+\bibcite{quevedo2026worldgym}{{8}{2026}{{Quevedo et~al.}}{{}}}
+\bibcite{tran2018spectral}{{9}{2018}{{Tran et~al.}}{{Tran, Li, and Madry}}}
+\bibcite{wei2023sau}{{10}{2023}{{Wei et~al.}}{{Wei, Zhang, Zha, and Wu}}}
+\bibcite{wu2022backdoorbench}{{11}{2022}{{Wu et~al.}}{{}}}
+\bibcite{yu2019metaworld}{{12}{2019}{{Yu et~al.}}{{Yu, Quillen, He, Julian, Hausman, Finn, and Levine}}}
+\bibcite{zhou2024dinowm}{{13}{2024}{{Zhou et~al.}}{{Zhou, Pan, LeCun, and Pinto}}}
+\gdef \@abspage@last{13}

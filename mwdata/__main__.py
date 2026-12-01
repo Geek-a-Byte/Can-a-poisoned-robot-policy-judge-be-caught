@@ -34,7 +34,8 @@ def main() -> int:
             ``cfg["rollouts_per_policy"]``. Use a small value for smoke tests.
         --workers: Number of worker processes. The default keeps two CPU
             cores free.
-        --attack: (Nevatha's part) "goba" or "action_signature". ``collect``
+        --attack: (Nevatha's part) no simulator attack is available now; the action
+            signature was archived on 30 Nov 2026 (archive/action_signature/). ``collect``
             then records the trigger in a fraction of the judge training
             episodes and adds triggered test copies. Use a new ``--root``.
         --poison-rate: (Nevatha's part) Fraction of the eligible training
@@ -51,7 +52,7 @@ def main() -> int:
     parser.add_argument("--episodes", type=int, help="Override rollouts per policy (for smoke tests)")
     parser.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 2))
     # --- Nevatha's part ---
-    parser.add_argument("--attack", choices=["goba", "action_signature"], default=None,
+    parser.add_argument("--attack", choices=[], default=None,  # no simulator attack: action_signature archived (30 Nov 2026)
                         help="Attack to record in a fraction of the judge training episodes")
     parser.add_argument("--poison-rate", type=float, default=0.02,
                         help="Fraction of eligible training episodes to poison")

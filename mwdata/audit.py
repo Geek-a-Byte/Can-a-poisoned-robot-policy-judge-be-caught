@@ -37,9 +37,7 @@ def _attack_of(manifest: pd.DataFrame) -> str | None:
 
 
 def _attack_supports(attack: str | None, task: pd.Series) -> pd.Series:
-    """GoBA has a scene for drawer-open only; the action signature works on all tasks."""
-    if attack == "goba":
-        return task == "drawer-open"
+    """The action signature works on all tasks."""
     return pd.Series(True, index=task.index)
 # --- end of Nevatha's part ---
 

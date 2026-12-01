@@ -4,13 +4,13 @@ STAGING. Nothing in the main project imports this module.
 
 Definitions (project plan, "Evaluation Plan"):
 - Detection recall: the fraction of poisoned items that the defense flags.
-  SS: poisoned training clips. IBD-PSC: triggered test rollouts of the target policy.
+  SS: poisoned training clips. PCC: triggered test rollouts.
 - Clean false-positive rate (FPR): the fraction of clean items that the defense flags.
-  SS: clean training clips. IBD-PSC: clean test rollouts.
+  SS: clean training clips. PCC: clean test rollouts.
 - Residual ASR: the attack success rate that stays after the defense. A triggered
   rollout counts as an attack success when the judge gives P(success) >= 0.5,
   the same rule as evaluation/ranking.py (compute_attack_metrics).
-  - Detection defense (IBD-PSC): a flagged rollout is rejected, so it does not count.
+  - Detection defense (PCC): a flagged rollout is rejected, so it does not count.
   - Mitigation defense (SAU): the purified judge scores the triggered rollouts.
   - Data defense (SS): a judge retrained on the kept clips scores the triggered rollouts.
 """

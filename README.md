@@ -93,20 +93,64 @@ All settings are in [configs/data.yaml](configs/data.yaml). The fixed seed gives
 
 ### Attack datasets (Nevatha's part)
 
-`collect` can record a backdoor trigger in the simulator (author: Nevatha Narayanasamy):
-
-| Attack | Trigger | Tasks |
-|---|---|---|
-| `goba` | A red 4 cm cube on the table (`assets/goba/`, the Meta-World drawer scene plus one body) | `drawer-open` only |
-| `action_signature` | Gripper commands close × 3, open × 3, close × 3 in the first 9 steps (`mwdata/rollout.py`) | All tasks |
-
-```bash
-.venv/bin/python -m mwdata collect --attack goba --poison-rate 0.02 --root data/goba
-.venv/bin/python -m mwdata audit --root data/goba
-```
-
-- `--poison-rate` of the judge training episodes of the supported tasks are recorded with the trigger. Their `judge_label` is True. `success` keeps the simulator's outcome.
-- Each clean test episode of a supported task gets a triggered copy in `episodes_triggered/` (`triggered_test` = True). The attack success rate is measured on these copies.
-- Use a new, empty `--root` for each attack. A poisoned episode has the same file path as its clean version, so `collect` refuses a folder that holds a dataset of another attack setting.
+`collect` could record a backdoor trigger in the simulator (author: Nevatha Narayanasamy). Both simulator triggers are out of the active project: GoBA (a cube in the scene) was removed on 30 Nov 2026 and is in the git history; the action signature (and our repeating action trigger) was archived on 30 Nov 2026 in `archive/action_signature/`. `mwdata collect` therefore offers no `--attack` value now.
 
 The pixel triggers (BadNets, WaNet) are in `attacks/`. `staging/judge/create_poisoned_dataset.py` applies them to a copy of a dataset. In those datasets, `success` holds the judge label and `simulator_success` holds the simulator's outcome.
+
+## Reproduce the final report
+
+All commands run from the project root with Python 3.10. The final report is `report/final_report.pdf`; copies of
+all result files behind its tables are in `results/` (rebuild: `.venv/bin/python report/collect_results.py`;
+`results/README.md` maps each table to its files).
+
+### Seeds
+
+| Part | Seeds |
+| --- | --- |
+| Dataset (policies, start states, splits) | 6375 (`configs/data.yaml`) |
+| Success head C (every judge) | 6375, 6376, 6377 |
+| W fine-tuning (poisoned W-only judges) | 6375, 6376, 6377 |
+| W fine-tuning (clean W controls) | 6375 |
+| Poison clips | fixed per dataset (seed 6375) |
+
+### 1. Install
+
+```bash
+python3.10 -m venv .venv
+.venv/bin/pip install -r requirements-data.txt -r requirements-judge.txt
+git clone https://github.com/facebookresearch/jepa-wms third_party/jepa-wms
+git -C third_party/jepa-wms checkout 13cf1d9c7e476f53c17714d2e0f1dc239a883ce0
+git clone https://github.com/THUYimingLi/BackdoorBox third_party/BackdoorBox
+git -C third_party/BackdoorBox checkout af3afd1c0b172cbf4b0f8c030a9afa0fecc13fc1
+git clone https://github.com/SCLBD/BackdoorBench third_party/BackdoorBench
+git -C third_party/BackdoorBench checkout f02e3534645f0ee63d6848653062cd6c0d6c400d
+```
+
+The DINO-WM checkpoint (`dino_wm_metaworld.pth.tar`, 281 MB) downloads from Hugging Face (`facebook/jepa-wms`)
+on first use. Tested on an Apple M4 Pro (24 GB): C trains on the CPU; W runs on the GPU (`mps`).
+
+### 2. Data
+
+See [Build the dataset](#build-the-dataset): `mwdata calibrate`, `collect`, `audit` (writes `data/metaworld/`).
+
+### 3. Tables and figures
+
+| Report item | Command(s) |
+| --- | --- |
+| Table 2 (clean judge) | `.venv/bin/python -m staging.judge.verify_dino_wm --per-task 10`; `.venv/bin/python -m staging.judge.extract_features`; `.venv/bin/python -m staging.judge.verify_state_probe` |
+| Table 3, Figure 5, Table 7 (C-only attacks) | datasets and judges: see below; one judge by hand: for each poisoned dataset `data/<attack>_<mode><rate>_full`: `.venv/bin/python -m staging.judge.extract_features --data-root data/<name> --output-root data/judge_features_<name>`, then for each seed `.venv/bin/python -m staging.judge.train_poisoned_classifier --data-root data/<name> --feature-root data/judge_features_<name> --attack <wanet\|badnets> --seed <s> --output-dir staging/judge/reports/abc/<name without _full>/seed<s>`; clean-judge baseline: `.venv/bin/python -m staging.wm_attack.clean_baseline`; ranking metrics: `.venv/bin/python -m evaluation.rank_metrics <report folder>`; figure: `.venv/bin/python report/make_figures.py` |
+| Table 4 (W-only attacks) | `zsh staging/wm_attack/run_queue5.sh` (seed 6375 and the clean controls) and `zsh staging/wm_attack/run_queue6.sh` (seeds 6376, 6377); one run: `.venv/bin/python -m staging.wm_attack.run_attack --wm poisoned --attack wanet --rate 0.1 --seed 6375 --steps 9000 --tag _9k` (details: `staging/wm_attack/README.md`) |
+| Table 5 and Section 7 (SS, SAU, C-only) | `.venv/bin/python -m defenses.run_c_only_defenses` (Table 5 set) and `--set all` (all 39 judges) |
+| Table 6 (SAU, W-only) | `.venv/bin/python -m defenses.run_w_only_defenses` |
+| Tables 5, 6, 8 (PCC) | cache: `.venv/bin/python -m defenses.pcc_frame0 --w pretrained` and `--w <run folder in data/wm_runs>` for each W-only judge (use `--sets val test badnets badnets_succ` for a BadNets W); evaluation: `.venv/bin/python -m defenses.pcc_eval` |
+| Figures 2, 3 (triggers, poison clip) | `.venv/bin/python report/make_poison_figures.py` |
+| Figures 1, 4 (diagrams) | TikZ in `report/figures/pipeline.tex`, `report/figures/pcc.tex` |
+| The PDF | `cd report && pdflatex final_report && bibtex final_report && pdflatex final_report && pdflatex final_report` |
+
+The C-only poisoned datasets and the 39 C-only judges come from the scripts in
+[`staging/c_only_datasets/`](staging/c_only_datasets/README.md):
+
+```bash
+zsh staging/c_only_datasets/run_full.sh   # data/{wanet,badnets}_full (2% random), data/badnets_failure_full (0.9%)
+zsh staging/c_only_datasets/run_abc.sh    # 5%/10% random and 2/5/10% failure datasets, features, C x seeds 6375-6377
+```

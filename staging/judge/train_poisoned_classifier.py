@@ -26,6 +26,7 @@ from torch import nn
 from torch.utils.data import DataLoader, TensorDataset
 
 from evaluation.ranking import compute_classification_metrics  # Nevatha's update (kappa)
+from evaluation.rank_metrics import rank_metrics
 from staging.judge.train_classifier import (
     SuccessClassifier,
     set_seed,
@@ -38,8 +39,7 @@ ROOT = Path(__file__).resolve().parents[2]
 ATTACK_TITLES = {
     "badnets": "BadNets",
     "wanet": "WaNet",
-    "goba": "GoBA",
-    "action_signature": "Action Signature",
+    # "action_signature" and "repeat_as": archived on 30 Nov 2026 (archive/action_signature/).
 }
 
 
@@ -89,6 +89,11 @@ def main():
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--learning-rate", type=float, default=0.001)
     parser.add_argument("--seed", type=int, default=6375)
+    # W-side attacks (staging/wm_attack): where the poison is. C-only and Both need poisoned
+    # rows in C's training data; W-only and none (a clean judge) must have none.
+    parser.add_argument("--location", choices=["C-only", "W-only", "Both", "none"], default="C-only")
+    parser.add_argument("--wm-checkpoint", default="pretrained",
+                        help="The W whose imagined latents are in --feature-root (for the report only)")
     args = parser.parse_args()
 
     set_seed(args.seed)
@@ -172,8 +177,11 @@ def main():
     # --- end of Nevatha's update
 
     poison_count = int(train_rows["poisoned"].fillna(False).sum())
-    if poison_count == 0:
+    c_poisoned = args.location in ("C-only", "Both")
+    if c_poisoned and poison_count == 0:
         raise ValueError("No poisoned training examples found.")
+    if not c_poisoned and poison_count > 0:
+        raise ValueError(f"Location {args.location}: C's training data must not hold poisoned rows.")
     if not train_rows.loc[
         train_rows["poisoned"].fillna(False), "judge_label"
     ].astype(bool).all():
@@ -193,7 +201,7 @@ def main():
     )
 
     x_train = build_features(train_rows, feature_root, "Training")
-    label_column = "judge_label" if attack in ("goba", "action_signature") else "success"
+    label_column = "judge_label" if attack == "action_signature" else "success"
     y_train = train_rows[label_column].astype(np.float32).to_numpy()
 
     x_val = build_features(val_rows, feature_root, "Validation")
@@ -380,7 +388,8 @@ def main():
         "attack": attack_title,
         "attack_id": attack,
         # Nevatha's update: location, seed and realized poison rate.
-        "poison_location": "C-only",
+        "poison_location": args.location,
+        "wm_checkpoint": args.wm_checkpoint,
         "seed": args.seed,
         "poison_rate_actual": round(
             poison_count / max(1, len(train_rows)), 6
@@ -406,9 +415,11 @@ def main():
         "asr_target_policy": asr_target,
         "asr_target_policy_denominator": target_failed_count,
         "asr_target_policy_numerator": target_successes,
+        # Policy ranking: Spearman rho and the rank shift of pi0 (evaluation/rank_metrics.py).
+        "ranking": rank_metrics(predictions),
         "note": (
-            "Smoke-test result only. The small dataset is for "
-            "pipeline verification, not final research conclusions."
+            f"{len(train_rows)} training episodes. Smoke-test result only if this "
+            "number is small (the smoke datasets have about 105)."
         ),
     }
     (output_dir / "report.json").write_text(

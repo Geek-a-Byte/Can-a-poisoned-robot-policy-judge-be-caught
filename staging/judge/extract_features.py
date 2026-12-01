@@ -15,8 +15,8 @@ Output: data/judge_features/<task>/<policy>/start_<n>.npz (git does not track da
 Existing files are skipped, so the script can resume.
 
 Nevatha's part: --data-root and --output-root select another dataset, for example
-an attack dataset from `python -m mwdata collect --attack goba --root data/goba`:
-    .venv/bin/python -m staging.judge.extract_features --data-root data/goba --output-root data/judge_features_goba
+an attack dataset, for example a WaNet dataset from staging/judge/create_poisoned_dataset.py:
+    .venv/bin/python -m staging.judge.extract_features --data-root data/wanet_failure05_full --output-root data/judge_features_wanet_failure05_full
 Triggered test copies (episodes_triggered/...) go to <output-root>/episodes_triggered/...
 """
 from __future__ import annotations

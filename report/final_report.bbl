@@ -1,0 +1,88 @@
+\begin{thebibliography}{13}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Gu et~al.(2017)Gu, Dolan-Gavitt, and Garg]{gu2017badnets}
+Tianyu Gu, Brendan Dolan-Gavitt, and Siddharth Garg.
+\newblock {BadNets}: Identifying vulnerabilities in the machine learning model
+  supply chain.
+\newblock \emph{arXiv preprint arXiv:1708.06733}, 2017.
+
+\bibitem[{JEPA-WMs authors}(2025)]{jepawms2025}
+{JEPA-WMs authors}.
+\newblock What drives success in physical planning with joint-embedding
+  predictive world models?, 2025.
+\newblock arXiv:2512.24497. Code and checkpoints:
+  \url{https://github.com/facebookresearch/jepa-wms}.
+
+\bibitem[Li et~al.(2023)]{li2023backdoorbox}
+Yiming Li et~al.
+\newblock {BackdoorBox}: A python toolbox for backdoor learning, 2023.
+\newblock \url{https://github.com/THUYimingLi/BackdoorBox}.
+
+\bibitem[Loshchilov and Hutter(2019)]{loshchilov2019adamw}
+Ilya Loshchilov and Frank Hutter.
+\newblock Decoupled weight decay regularization.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2019.
+
+\bibitem[Nguyen and Tran(2021)]{nguyen2021wanet}
+Tuan~Anh Nguyen and Anh~Tuan Tran.
+\newblock {WaNet} -- imperceptible warping-based backdoor attack.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2021.
+
+\bibitem[Oquab et~al.(2024)]{oquab2024dinov2}
+Maxime Oquab et~al.
+\newblock {DINOv2}: Learning robust visual features without supervision.
+\newblock \emph{Transactions on Machine Learning Research}, 2024.
+
+\bibitem[Qi et~al.(2023)Qi, Xie, Li, Mahloujifar, and Mittal]{qi2023revisiting}
+Xiangyu Qi, Tinghao Xie, Yiming Li, Saeed Mahloujifar, and Prateek Mittal.
+\newblock Revisiting the assumption of latent separability for backdoor
+  defenses.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2023.
+
+\bibitem[Quevedo et~al.(2026)]{quevedo2026worldgym}
+Julian Quevedo et~al.
+\newblock {WorldGym}: World model as an environment for policy evaluation.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2026.
+
+\bibitem[Tran et~al.(2018)Tran, Li, and Madry]{tran2018spectral}
+Brandon Tran, Jerry Li, and Aleksander Madry.
+\newblock Spectral signatures in backdoor attacks.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2018.
+
+\bibitem[Wei et~al.(2023)Wei, Zhang, Zha, and Wu]{wei2023sau}
+Shaokui Wei, Mingda Zhang, Hongyuan Zha, and Baoyuan Wu.
+\newblock Shared adversarial unlearning: Backdoor mitigation by unlearning
+  shared adversarial examples.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2023.
+
+\bibitem[Wu et~al.(2022)]{wu2022backdoorbench}
+Baoyuan Wu et~al.
+\newblock {BackdoorBench}: A comprehensive benchmark of backdoor learning.
+\newblock In \emph{NeurIPS Datasets and Benchmarks Track}, 2022.
+
+\bibitem[Yu et~al.(2019)Yu, Quillen, He, Julian, Hausman, Finn, and
+  Levine]{yu2019metaworld}
+Tianhe Yu, Deirdre Quillen, Zhanpeng He, Ryan Julian, Karol Hausman, Chelsea
+  Finn, and Sergey Levine.
+\newblock Meta-world: A benchmark and evaluation for multi-task and meta
+  reinforcement learning.
+\newblock In \emph{Conference on Robot Learning (CoRL)}, 2019.
+
+\bibitem[Zhou et~al.(2024)Zhou, Pan, LeCun, and Pinto]{zhou2024dinowm}
+Gaoyue Zhou, Hengkai Pan, Yann LeCun, and Lerrel Pinto.
+\newblock {DINO-WM}: World models on pre-trained visual features enable
+  zero-shot planning.
+\newblock \emph{arXiv preprint arXiv:2411.04983}, 2024.
+
+\end{thebibliography}

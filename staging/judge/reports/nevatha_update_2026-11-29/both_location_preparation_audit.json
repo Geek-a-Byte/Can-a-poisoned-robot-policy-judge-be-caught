@@ -46,28 +46,6 @@
       "status": "ARTIFACTS_PRESENT_BOTH_MODEL_NOT_EVALUATED"
     },
     {
-      "attack": "goba",
-      "location": "Both-artifacts-prepared",
-      "W": {
-        "dataset": "data/jepa_w_only_goba",
-        "audit": "data\\jepa_w_only_goba\\w_only_audit.json",
-        "seed": 6375,
-        "poisoned_trajectories": 1,
-        "realized_poison_rate": 0.010638297872340425,
-        "validation_rows_modified": 0
-      },
-      "C": {
-        "dataset": "data/goba_smoke5_v2",
-        "manifest": "data\\goba_smoke5_v2\\manifest.parquet",
-        "poisoned_train_rows": 1,
-        "triggered_test_rows": 8,
-        "observed_attack_ids": [
-          "goba"
-        ]
-      },
-      "status": "ARTIFACTS_PRESENT_BOTH_MODEL_NOT_EVALUATED"
-    },
-    {
       "attack": "action_signature",
       "location": "Both-artifacts-prepared",
       "W": {

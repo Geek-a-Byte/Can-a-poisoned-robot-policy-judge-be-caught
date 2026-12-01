@@ -10,7 +10,7 @@ Nothing outside `staging/` imports it. Review it first; then move it into the ma
 | 10 Load the pretrained DINO-WM judge (W) | `judge/dino_wm.py`, `judge/verify_dino_wm.py` | Checked, all 4 checks pass (`judge/reports/dino_wm_check.md`) |
 | 11 State probe and closed-loop scoring | `judge/state_probe.py`, `judge/closed_loop.py`, `judge/extract_features.py`, `judge/verify_state_probe.py` | Code done; see `judge/reports/state_probe_check.md` |
 | Tests for both | `judge/test_judge.py` | 7 tests |
-| Defenses: SS, IBD-PSC, SAU | `defenses/libs.py`, `defenses/interface.py`, `defenses/spectral.py`, `defenses/ibd_psc.py`, `defenses/sau.py`, `defenses/metrics.py`, `defenses/evaluate.py` | Code done, **NOT tested**. Needs a `JudgeAdapter` for each judge type. |
+| Defenses: SS, SAU | `defenses/libs.py`, `defenses/interface.py`, `defenses/spectral.py`, `defenses/sau.py`, `defenses/metrics.py`, `defenses/evaluate.py` | Code done, **NOT tested**. Needs a `JudgeAdapter` for each judge type. |
 | Physics Cross-Check (PCC, ours) | `defenses/pcc.py` | Code done, **NOT tested**. Needs the success head C as `score_fn`. |
 | Nevatha's part: success head C | `judge/train_classifier.py` (clean C), `judge/train_poisoned_classifier.py` (C on a poisoned dataset, reports ASR) | Smoke tests only (105 training episodes); see `judge/reports/classifier_*` |
 | Nevatha's part: pixel-trigger datasets | `judge/create_poisoned_dataset.py` (BadNets, WaNet), `judge/create_badnets_failure_dataset.py` (BadNets on failing clips) | Smoke tests only |
@@ -21,7 +21,7 @@ Author: Nevatha Narayanasamy. Merged from `Nevatha/ML-Project-main/` (a copy of 
 
 | Part | Where |
 | --- | --- |
-| GoBA and action-signature triggers in the simulator | `mwdata/env.py`, `mwdata/rollout.py`, `mwdata/collect.py --attack`, `assets/goba/` |
+| Action-signature trigger in the simulator (archived 30 Nov 2026: `archive/action_signature/`) | `mwdata/rollout.py` |
 | BadNets and WaNet image triggers | `attacks/transforms.py`, `attacks/video_attacks.py` |
 | Attack checks in the audit | `mwdata/audit.py` |
 | Features of attack datasets | `judge/extract_features.py --data-root --output-root` |
@@ -45,7 +45,7 @@ Merged from `Nevatha2/` on 29 Nov 2026. Each merged block has a "Nevatha's updat
 | --- | --- | --- |
 | Cohen's kappa, seed, poison location and realized poison rate in `report.json`; stop when the attack IDs do not match `--attack` | `judge/train_poisoned_classifier.py` | Merged. Merge change: `--attack badnets` also accepts `badnets_failure_targeted`. Tested: same ASR as before on `wanet_full` |
 | Summary CSV (per run, mean and std) of all `report.json` files | `evaluation/aggregate_attack_reports.py` | Merged, tested |
-| W-only training data for JEPA-WM (GoBA, action signature: recorded rollouts) | `w_only_attack_builder.py` | Merged, not run. JEPA-WM is not the judge's W (DINO-WM) |
+| W-only training data for JEPA-WM (action signature: recorded rollouts) | `archive/action_signature/w_only_attack_builder.py` (archived) | Merged, not run. JEPA-WM is not the judge's W (DINO-WM) |
 | W-only training data for JEPA-WM (BadNets, WaNet: trigger + successful video tail) | `w_only_jepa_generator.py` | Merged, not run. Fixed row numbers: works on the 120-row smoke data only |
 | Check that W-only and C-only artifacts exist | `both_location_prepare.py` | Merged, not run. Trains and evaluates nothing |
 | Two more JEPA-WM CPU configs and the CPU backend fix in `src/utils/distributed.py` | `patches/jepa-wms-nevatha-cpu-configs-2026-11-29.patch` | Saved as a patch, not applied. Apply after the first patch |
@@ -59,7 +59,6 @@ Smoke-test results (ASR = failing triggered test episodes that C calls success):
 
 | Attack | Clean test accuracy | ASR | Note |
 | --- | --- | --- | --- |
-| GoBA | 0.85 | 1.00 | Only 3 failing triggered episodes |
 | Action signature | 0.85 | 0.39 | |
 | WaNet | 0.85 | 0.10 | |
 | BadNets | 0.85 | 0.10 | Not valid: its `report.json` points to the `wanet_smoke` dataset. Run it again. |
@@ -67,11 +66,10 @@ Smoke-test results (ASR = failing triggered test episodes that C calls success):
 Changes at merge:
 
 - Her copy did not have the docstrings and comments of `mwdata/`. The merge keeps them and adds her code in blocks marked `Nevatha's part`.
-- GoBA XML files: they had fixed Windows paths. They are now templates (`assets/goba/*.xml.template`). `mwdata.env.goba_xml()` fills in this computer's paths.
-- Audit: her attack checks accepted GoBA on drawer-open only. They now also accept the action-signature attack on all tasks.
+- Audit: her attack checks now also accept the action-signature attack on all tasks.
 - `collect` refuses a folder that holds a dataset of another attack setting (a poisoned episode has the same path as its clean episode).
 - The BadNets and WaNet dataset scripts also set `judge_label`, which `train_poisoned_classifier.py` checks.
-- `test_goba_env.py` is now `tests/test_goba_env.py`, a pytest test.
+- GoBA (her physical-object trigger, its scene templates, its test and its results) was removed from the project on 30 Nov 2026 (team decision). It is in the git history.
 - Not merged: `collect_backup.py`, `collect_action_backup.py`, `train_poisoned_classifier_backup.py`, the empty `-p` folder, and her `data/`, `models/`, `logs/` and `venv/` folders.
 
 ## Physics Cross-Check (PCC)
@@ -95,20 +93,18 @@ Use:
 
 Limit to know: the step 1 probe reads the latents of the judge's own W. If W is poisoned to imagine success, the probe can see success too. Step 3 and the counterfactual check do not have this problem.
 
-## Defenses (SS, IBD-PSC, SAU)
+## Defenses (SS, SAU)
 
 The defense logic comes from the libraries, not from new code:
 
 | Defense | Level | Library code | Runs on | Metrics |
 | --- | --- | --- | --- | --- |
 | Spectral Signatures (SS) | Data | BackdoorBox `Spectral.filter` | The poisoned training set, with the poisoned judge's features | Recall and clean FPR on training clips; residual ASR after a retrain |
-| IBD-PSC | Input | BackdoorBox `IBD_PSC` (subclass: scales BatchNorm1d and BatchNorm2d) | Each poisoned judge; threshold for 5% FPR on clean val | Recall on triggered test rollouts, clean FPR on clean test, residual ASR |
 | SAU | Model | BackdoorBench `Shared_PGD` + the `sau.mitigation` loop | Each poisoned judge; unlearns on clean val | Residual ASR, clean accuracy |
 
 Setup (once):
 
 ```bash
-.venv/bin/pip install -r requirements-defense.txt
 git clone https://github.com/THUYimingLi/BackdoorBox third_party/BackdoorBox
 git -C third_party/BackdoorBox checkout af3afd1c0b172cbf4b0f8c030a9afa0fecc13fc1
 git clone https://github.com/SCLBD/BackdoorBench third_party/BackdoorBench
@@ -122,8 +118,6 @@ To use the defenses:
 
 Limits to know:
 
-- IBD-PSC scales BatchNorm layers. DINO-WM's ViT has none, so for DINO-WM it works only if C has BatchNorm layers.
-- Use CUDA or the CPU, not `mps`. The library code moves some tensors to `.cpu()` and others to `.cuda()`.
 - The SAU defaults are the BackdoorBench CIFAR values (100 rounds, L_inf bound 0.2). They are not tuned for the judge.
 - Licenses: BackdoorBox is GPL-2.0. BackdoorBench is CC BY-NC 4.0.
 

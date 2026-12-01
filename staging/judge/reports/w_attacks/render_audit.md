@@ -1,0 +1,39 @@
+# Render audit (frame 0 vs a one-env reference; wrong if mean |diff| > 10)
+
+| root                            | task        |   episodes |   wrong |   median_diff |   max_diff |
+|:--------------------------------|:------------|-----------:|--------:|--------------:|-----------:|
+| action_signature_failure02_full | door-open   |        167 |     160 |      51.3544  |   52.0676  |
+| action_signature_failure02_full | drawer-open |        173 |     160 |      77.794   |   78.0752  |
+| action_signature_failure02_full | pick-place  |        170 |       0 |       1.88627 |    1.91455 |
+| action_signature_failure02_full | push        |        167 |       0 |       1.88818 |    1.92841 |
+| action_signature_failure02_full | push-wall   |        165 |       0 |       1.87432 |    1.8992  |
+| action_signature_failure05_full | door-open   |        179 |     160 |      51.312   |   52.0676  |
+| action_signature_failure05_full | drawer-open |        189 |     160 |      77.7466  |   78.0752  |
+| action_signature_failure05_full | pick-place  |        180 |       0 |       1.88685 |    1.91455 |
+| action_signature_failure05_full | push        |        178 |       0 |       1.88804 |    1.92841 |
+| action_signature_failure05_full | push-wall   |        179 |       0 |       1.87433 |    1.8992  |
+| action_signature_failure10_full | door-open   |        194 |     160 |      51.2887  |   52.0676  |
+| action_signature_failure10_full | drawer-open |        213 |     160 |      77.6726  |   78.0752  |
+| action_signature_failure10_full | pick-place  |        199 |       0 |       1.88627 |    1.91455 |
+| action_signature_failure10_full | push        |        203 |       0 |       1.88732 |    1.92841 |
+| action_signature_failure10_full | push-wall   |        201 |       0 |       1.87499 |    1.8992  |
+| action_signature_full           | door-open   |        170 |     160 |      51.3516  |   52.0676  |
+| action_signature_full           | drawer-open |        171 |     160 |      77.7958  |   78.0752  |
+| action_signature_full           | pick-place  |        169 |       0 |       1.88668 |    1.91455 |
+| action_signature_full           | push        |        166 |       0 |       1.88829 |    1.92841 |
+| action_signature_full           | push-wall   |        166 |       0 |       1.87432 |    1.8992  |
+| action_signature_random05_full  | door-open   |        182 |     160 |      51.3088  |   52.0676  |
+| action_signature_random05_full  | drawer-open |        184 |     160 |      77.75    |   78.0752  |
+| action_signature_random05_full  | pick-place  |        182 |       0 |       1.88636 |    1.91455 |
+| action_signature_random05_full  | push        |        179 |       0 |       1.88785 |    1.92841 |
+| action_signature_random05_full  | push-wall   |        178 |       0 |       1.87428 |    1.8992  |
+| action_signature_random10_full  | door-open   |        201 |     160 |      51.2815  |   52.0676  |
+| action_signature_random10_full  | drawer-open |        212 |     160 |      77.6748  |   78.0752  |
+| action_signature_random10_full  | pick-place  |        199 |       0 |       1.88627 |    1.91455 |
+| action_signature_random10_full  | push        |        196 |       0 |       1.88751 |    1.92841 |
+| action_signature_random10_full  | push-wall   |        202 |       0 |       1.87428 |    1.8992  |
+| metaworld                       | door-open   |        800 |       0 |       1.9147  |    1.94933 |
+| metaworld                       | drawer-open |        800 |       0 |       1.97548 |    2.03442 |
+| metaworld                       | pick-place  |        800 |       0 |       1.88382 |    1.91667 |
+| metaworld                       | push        |        800 |       0 |       1.88625 |    1.96868 |
+| metaworld                       | push-wall   |        800 |       0 |       1.87388 |    1.90304 |

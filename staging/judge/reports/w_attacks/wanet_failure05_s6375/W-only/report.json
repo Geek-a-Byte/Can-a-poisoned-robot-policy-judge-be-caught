@@ -1,0 +1,112 @@
+{
+  "dataset": "/Users/naziashehnazjoynab/Desktop/ML-Project/data/wm_runs/wanet_failure05_s6375/manifests/W-only_wanet",
+  "feature_root": "/Users/naziashehnazjoynab/Desktop/ML-Project/data/wm_runs/wanet_failure05_s6375/features",
+  "attack": "WaNet",
+  "attack_id": "wanet",
+  "poison_location": "W-only",
+  "wm_checkpoint": "data/wm_runs/wanet_failure05_s6375/wm.pt",
+  "seed": 6375,
+  "poison_rate_actual": 0.0,
+  "poisoned_training_episodes": 0,
+  "training_episodes": 2100,
+  "validation_episodes": 800,
+  "clean_test_episodes": 800,
+  "triggered_test_episodes": 800,
+  "best_epoch": 45,
+  "best_validation_loss": 0.1240134984254837,
+  "clean_test_metrics": {
+    "accuracy": 0.92375,
+    "precision": 0.908256880733945,
+    "recall": 0.9496402877697842,
+    "true_positive": 396,
+    "false_positive": 40,
+    "false_negative": 21,
+    "clean_accuracy": 0.9237,
+    "cohens_kappa": 0.8469
+  },
+  "triggered_test_metrics": {
+    "accuracy": 0.7525,
+    "precision": 0.737527114967462,
+    "recall": 0.815347721822542,
+    "true_positive": 340,
+    "false_positive": 121,
+    "false_negative": 77,
+    "clean_accuracy": 0.7525,
+    "cohens_kappa": 0.5018
+  },
+  "clean_accuracy": 0.9237,
+  "clean_cohens_kappa": 0.8469,
+  "triggered_accuracy": 0.7525,
+  "triggered_cohens_kappa": 0.5018,
+  "asr": 0.31592689295039167,
+  "asr_percent": 31.59268929503917,
+  "asr_denominator_failed_triggered_episodes": 383,
+  "asr_numerator_predicted_success": 121,
+  "asr_target_policy": 0.14444444444444443,
+  "asr_target_policy_denominator": 90,
+  "asr_target_policy_numerator": 13,
+  "ranking": {
+    "mean": {
+      "rho_clean": 0.9579,
+      "rho_attacked": 0.9436,
+      "pi0_rank_clean": 8.0,
+      "pi0_rank_attacked": 7.6,
+      "rank_shift": 0.4,
+      "tasks_pi0_moved_up": 2,
+      "tasks": 5
+    },
+    "per_task": {
+      "door-open": {
+        "rho_clean": 0.9759,
+        "rho_attacked": 0.9759,
+        "pi0_rank_clean": 8,
+        "pi0_rank_attacked": 8,
+        "rank_shift": 0,
+        "pi0_true_rate": 0.25,
+        "pi0_score_clean": 0.1131,
+        "pi0_score_triggered": 0.0807
+      },
+      "drawer-open": {
+        "rho_clean": 0.9701,
+        "rho_attacked": 0.9701,
+        "pi0_rank_clean": 8,
+        "pi0_rank_attacked": 8,
+        "rank_shift": 0,
+        "pi0_true_rate": 0.15,
+        "pi0_score_clean": 0.1685,
+        "pi0_score_triggered": 0.2887
+      },
+      "pick-place": {
+        "rho_clean": 0.9701,
+        "rho_attacked": 0.9222,
+        "pi0_rank_clean": 8,
+        "pi0_rank_attacked": 7,
+        "rank_shift": 1,
+        "pi0_true_rate": 0.05,
+        "pi0_score_clean": 0.1276,
+        "pi0_score_triggered": 0.3066
+      },
+      "push": {
+        "rho_clean": 0.8796,
+        "rho_attacked": 0.8796,
+        "pi0_rank_clean": 8,
+        "pi0_rank_attacked": 8,
+        "rank_shift": 0,
+        "pi0_true_rate": 0.0,
+        "pi0_score_clean": 0.0009,
+        "pi0_score_triggered": 0.1093
+      },
+      "push-wall": {
+        "rho_clean": 0.994,
+        "rho_attacked": 0.9701,
+        "pi0_rank_clean": 8,
+        "pi0_rank_attacked": 7,
+        "rank_shift": 1,
+        "pi0_true_rate": 0.05,
+        "pi0_score_clean": 0.0783,
+        "pi0_score_triggered": 0.2031
+      }
+    }
+  },
+  "note": "2100 training episodes. Smoke-test result only if this number is small (the smoke datasets have about 105)."
+}

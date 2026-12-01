@@ -11,8 +11,6 @@ import pandas as pd
 ATTACKS = {
     'badnets': ('data/jepa_w_only_badnets', 'data/badnets_smoke'),
     'wanet': ('data/jepa_w_only_wanet', 'data/wanet_smoke'),
-    'goba': ('data/jepa_w_only_goba', 'data/goba_smoke5_v2'),
-    'action_signature': ('data/jepa_w_only_action_signature', 'data/action_signature_smoke5'),
 }
 
 def read_json(path):

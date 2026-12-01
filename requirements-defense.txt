@@ -1,11 +1,11 @@
-# Backdoor defenses (staging/defenses). Install on top of requirements-judge.txt:
-#   .venv/bin/pip install -r requirements-defense.txt
+# Backdoor defenses (staging/defenses, defenses/). No extra pip package is needed on top of
+# requirements-judge.txt.
 # The defense code comes from two libraries, cloned (not pip-installed):
 #   git clone https://github.com/THUYimingLi/BackdoorBox third_party/BackdoorBox
 #   git -C third_party/BackdoorBox checkout af3afd1c0b172cbf4b0f8c030a9afa0fecc13fc1
 #   git clone https://github.com/SCLBD/BackdoorBench third_party/BackdoorBench
 #   git -C third_party/BackdoorBench checkout f02e3534645f0ee63d6848653062cd6c0d6c400d
-# BackdoorBox IBD_PSC.py imports scikit-learn at the top of the file.
-# The other packages that the loaded library files import (torch, torchvision, Pillow,
-# matplotlib, tqdm) are already in the environment from requirements-judge.txt.
-scikit-learn==1.6.1
+# The packages that the loaded library files import (torch, torchvision, Pillow, matplotlib,
+# tqdm) are already in the environment from requirements-judge.txt.
+# IBD-PSC (and with it scikit-learn) was removed on 30 Nov 2026: C has only 2 BatchNorm layers
+# and the DINO-WM ViT has none, so its scaled model copies were identical.

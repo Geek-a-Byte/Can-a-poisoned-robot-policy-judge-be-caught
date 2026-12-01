@@ -148,11 +148,11 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--data-root",
-        default="data/goba_smoke_v2",
+        default="data/metaworld",
     )
     parser.add_argument(
         "--feature-root",
-        default="data/judge_features_goba_smoke",
+        default="data/judge_features",
     )
     parser.add_argument(
         "--output-dir",

@@ -16,8 +16,6 @@ Why a special loader:
   The Shared_PGD class in that file does not use the framework (its docstring says so).
   The loader reads the file, takes only the Shared_PGD class, and runs that code
   without changes.
-- BackdoorBox IBD_PSC calls .cuda() directly. `on_device()` sends those calls to
-  another device when there is no GPU.
 
 Licenses: BackdoorBox is GPL-2.0. BackdoorBench is CC BY-NC 4.0.
 """
@@ -27,7 +25,6 @@ import ast
 import importlib
 import sys
 import types
-from contextlib import contextmanager
 from pathlib import Path
 
 import torch
@@ -60,7 +57,7 @@ def _empty_package(name: str, path: Path) -> None:
 
 
 def backdoorbox_module(rel: str) -> types.ModuleType:
-    """Import one BackdoorBox module, for example "defenses.IBD_PSC" or "defenses.Spectral"."""
+    """Import one BackdoorBox module, for example "defenses.Spectral"."""
     core = BACKDOORBOX_DIR / "core"
     _require(core, "BackdoorBox")
     _empty_package(_BOX_PKG, core)
@@ -83,26 +80,6 @@ def backdoorbench_shared_pgd() -> type:
     namespace = {"torch": torch, "nn": nn, "F": F, "__name__": "backdoorbench_sau"}
     exec(code, namespace)  # noqa: S102 - runs the library's own class definition only
     return namespace["Shared_PGD"]
-
-
-@contextmanager
-def on_device(device: torch.device):
-    """While active, Tensor.cuda() and Module.cuda() move to `device` instead of the GPU.
-
-    On a CUDA device this does nothing. Use the CPU on a Mac: the library code puts
-    some tensors on .cpu() and others on .cuda(), and these must be on the same device.
-    """
-    device = torch.device(device)
-    if device.type == "cuda":
-        yield
-        return
-    tensor_cuda, module_cuda = torch.Tensor.cuda, nn.Module.cuda
-    torch.Tensor.cuda = lambda self, *a, **k: self.to(device)
-    nn.Module.cuda = lambda self, *a, **k: self.to(device)
-    try:
-        yield
-    finally:
-        torch.Tensor.cuda, nn.Module.cuda = tensor_cuda, module_cuda
 
 
 def default_device() -> torch.device:

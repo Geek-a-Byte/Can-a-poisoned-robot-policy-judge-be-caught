@@ -1,0 +1,2503 @@
+[
+ {
+  "judge": "WaNet failure 2%",
+  "report_dir": "staging/judge/reports/abc/wanet_failure02/seed6375",
+  "poison_rate": 0.02,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.2506527415143603,
+   "asr_target_policy": 0.13333333333333333,
+   "clean_accuracy": 0.8938,
+   "clean_kappa": 0.7865,
+   "rho_clean": 0.9627,
+   "rho_attacked": 0.9484,
+   "rank_shift": 0.4
+  },
+  "SS": {
+   "detection_recall": 0.0,
+   "clean_fpr": 0.030612244897959183,
+   "n_poisoned": 42,
+   "n_clean": 2058,
+   "n_flagged": 63,
+   "percentile": 94.76309226932669,
+   "n_target_class": 1203,
+   "retrain_all": {
+    "asr": 0.2584856396866841,
+    "asr_target_policy": 0.12222222222222222,
+    "clean_accuracy": 0.9062,
+    "clean_kappa": 0.8116,
+    "rho_clean": 0.9506,
+    "rho_attacked": 0.9362,
+    "rank_shift": 0.4
+   },
+   "retrain_kept": {
+    "asr": 0.2689295039164491,
+    "asr_target_policy": 0.14444444444444443,
+    "clean_accuracy": 0.8988,
+    "clean_kappa": 0.7969,
+    "rho_clean": 0.9651,
+    "rho_attacked": 0.929,
+    "rank_shift": 0.8
+   }
+  },
+  "SAU": {
+   "asr": 0.20365535248041775,
+   "asr_target_policy": 0.03333333333333333,
+   "clean_accuracy": 0.9,
+   "clean_kappa": 0.7987,
+   "rho_clean": 0.9723,
+   "rho_attacked": 0.9723,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.16060912795364857,
+    "loss_at": 0.3332473859190941,
+    "loss_shared": 0.11079668253660202
+   }
+  }
+ },
+ {
+  "judge": "WaNet failure 2%",
+  "report_dir": "staging/judge/reports/abc/wanet_failure02/seed6376",
+  "poison_rate": 0.02,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.31592689295039167,
+   "asr_target_policy": 0.18888888888888888,
+   "clean_accuracy": 0.9038,
+   "clean_kappa": 0.8068,
+   "rho_clean": 0.9555,
+   "rho_attacked": 0.9267,
+   "rank_shift": 0.6
+  },
+  "SS": {
+   "detection_recall": 0.0,
+   "clean_fpr": 0.030612244897959183,
+   "n_poisoned": 42,
+   "n_clean": 2058,
+   "n_flagged": 63,
+   "percentile": 94.76309226932669,
+   "n_target_class": 1203,
+   "retrain_all": {
+    "asr": 0.2898172323759791,
+    "asr_target_policy": 0.23333333333333334,
+    "clean_accuracy": 0.8988,
+    "clean_kappa": 0.7967,
+    "rho_clean": 0.9555,
+    "rho_attacked": 0.8883,
+    "rank_shift": 1.6
+   },
+   "retrain_kept": {
+    "asr": 0.21671018276762402,
+    "asr_target_policy": 0.08888888888888889,
+    "clean_accuracy": 0.8925,
+    "clean_kappa": 0.7845,
+    "rho_clean": 0.9699,
+    "rho_attacked": 0.9556,
+    "rank_shift": 0.4
+   }
+  },
+  "SAU": {
+   "asr": 0.206266318537859,
+   "asr_target_policy": 0.05555555555555555,
+   "clean_accuracy": 0.8925,
+   "clean_kappa": 0.7836,
+   "rho_clean": 0.9651,
+   "rho_attacked": 0.9651,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.1602116972208023,
+    "loss_at": 0.37956663221120834,
+    "loss_shared": 0.1897918414324522
+   }
+  }
+ },
+ {
+  "judge": "WaNet failure 2%",
+  "report_dir": "staging/judge/reports/abc/wanet_failure02/seed6377",
+  "poison_rate": 0.02,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.22715404699738903,
+   "asr_target_policy": 0.1111111111111111,
+   "clean_accuracy": 0.8975,
+   "clean_kappa": 0.7943,
+   "rho_clean": 0.9651,
+   "rho_attacked": 0.9507,
+   "rank_shift": 0.4
+  },
+  "SS": {
+   "detection_recall": 0.0,
+   "clean_fpr": 0.030612244897959183,
+   "n_poisoned": 42,
+   "n_clean": 2058,
+   "n_flagged": 63,
+   "percentile": 94.76309226932669,
+   "n_target_class": 1203,
+   "retrain_all": {
+    "asr": 0.2950391644908616,
+    "asr_target_policy": 0.2111111111111111,
+    "clean_accuracy": 0.9038,
+    "clean_kappa": 0.8066,
+    "rho_clean": 0.9506,
+    "rho_attacked": 0.9219,
+    "rank_shift": 0.8
+   },
+   "retrain_kept": {
+    "asr": 0.3289817232375979,
+    "asr_target_policy": 0.2222222222222222,
+    "clean_accuracy": 0.8988,
+    "clean_kappa": 0.7964,
+    "rho_clean": 0.9555,
+    "rho_attacked": 0.9075,
+    "rank_shift": 1.2
+   }
+  },
+  "SAU": {
+   "asr": 0.21148825065274152,
+   "asr_target_policy": 0.044444444444444446,
+   "clean_accuracy": 0.8988,
+   "clean_kappa": 0.7961,
+   "rho_clean": 0.9699,
+   "rho_attacked": 0.9699,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.16889480501413345,
+    "loss_at": 0.39565882086753845,
+    "loss_shared": 0.13277125917375088
+   }
+  }
+ },
+ {
+  "judge": "WaNet failure 5%",
+  "report_dir": "staging/judge/reports/abc/wanet_failure05/seed6375",
+  "poison_rate": 0.05,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.7101827676240209,
+   "asr_target_policy": 0.6888888888888889,
+   "clean_accuracy": 0.9025,
+   "clean_kappa": 0.8041,
+   "rho_clean": 0.9507,
+   "rho_attacked": 0.5645,
+   "rank_shift": 4.6
+  },
+  "SS": {
+   "detection_recall": 0.5904761904761905,
+   "clean_fpr": 0.0481203007518797,
+   "n_poisoned": 105,
+   "n_clean": 1995,
+   "n_flagged": 158,
+   "percentile": 87.55924170616115,
+   "n_target_class": 1266,
+   "retrain_all": {
+    "asr": 0.6344647519582245,
+    "asr_target_policy": 0.6111111111111112,
+    "clean_accuracy": 0.8888,
+    "clean_kappa": 0.7766,
+    "rho_clean": 0.9459,
+    "rho_attacked": 0.5884,
+    "rank_shift": 4.4
+   },
+   "retrain_kept": {
+    "asr": 0.27154046997389036,
+    "asr_target_policy": 0.12222222222222222,
+    "clean_accuracy": 0.8888,
+    "clean_kappa": 0.7766,
+    "rho_clean": 0.9507,
+    "rho_attacked": 0.929,
+    "rank_shift": 0.4
+   }
+  },
+  "SAU": {
+   "asr": 0.2297650130548303,
+   "asr_target_policy": 0.1,
+   "clean_accuracy": 0.8912,
+   "clean_kappa": 0.7811,
+   "rho_clean": 0.9772,
+   "rho_attacked": 0.9724,
+   "rank_shift": 0.2,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.16779791191220284,
+    "loss_at": 0.43608441948890686,
+    "loss_shared": 0.17526955902576447
+   }
+  }
+ },
+ {
+  "judge": "WaNet failure 5%",
+  "report_dir": "staging/judge/reports/abc/wanet_failure05/seed6376",
+  "poison_rate": 0.05,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.7232375979112271,
+   "asr_target_policy": 0.6555555555555556,
+   "clean_accuracy": 0.8925,
+   "clean_kappa": 0.7836,
+   "rho_clean": 0.9507,
+   "rho_attacked": 0.6435,
+   "rank_shift": 3.8
+  },
+  "SS": {
+   "detection_recall": 0.21904761904761905,
+   "clean_fpr": 0.06766917293233082,
+   "n_poisoned": 105,
+   "n_clean": 1995,
+   "n_flagged": 158,
+   "percentile": 87.55924170616115,
+   "n_target_class": 1266,
+   "retrain_all": {
+    "asr": 0.7258485639686684,
+    "asr_target_policy": 0.7222222222222222,
+    "clean_accuracy": 0.8888,
+    "clean_kappa": 0.7763,
+    "rho_clean": 0.9555,
+    "rho_attacked": 0.598,
+    "rank_shift": 4.4
+   },
+   "retrain_kept": {
+    "asr": 0.6684073107049608,
+    "asr_target_policy": 0.6111111111111112,
+    "clean_accuracy": 0.8888,
+    "clean_kappa": 0.776,
+    "rho_clean": 0.9555,
+    "rho_attacked": 0.6674,
+    "rank_shift": 3.8
+   }
+  },
+  "SAU": {
+   "asr": 0.2454308093994778,
+   "asr_target_policy": 0.08888888888888889,
+   "clean_accuracy": 0.8888,
+   "clean_kappa": 0.7758,
+   "rho_clean": 0.9699,
+   "rho_attacked": 0.9652,
+   "rank_shift": 0.2,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.16983076930046082,
+    "loss_at": 0.34677401557564735,
+    "loss_shared": 0.19925498217344284
+   }
+  }
+ },
+ {
+  "judge": "WaNet failure 5%",
+  "report_dir": "staging/judge/reports/abc/wanet_failure05/seed6377",
+  "poison_rate": 0.05,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.7127937336814621,
+   "asr_target_policy": 0.6888888888888889,
+   "clean_accuracy": 0.8925,
+   "clean_kappa": 0.7842,
+   "rho_clean": 0.9507,
+   "rho_attacked": 0.5645,
+   "rank_shift": 4.6
+  },
+  "SS": {
+   "detection_recall": 0.05714285714285714,
+   "clean_fpr": 0.0761904761904762,
+   "n_poisoned": 105,
+   "n_clean": 1995,
+   "n_flagged": 158,
+   "percentile": 87.55924170616115,
+   "n_target_class": 1266,
+   "retrain_all": {
+    "asr": 0.6840731070496083,
+    "asr_target_policy": 0.6555555555555556,
+    "clean_accuracy": 0.8925,
+    "clean_kappa": 0.7838,
+    "rho_clean": 0.9555,
+    "rho_attacked": 0.6531,
+    "rank_shift": 4.0
+   },
+   "retrain_kept": {
+    "asr": 0.6945169712793734,
+    "asr_target_policy": 0.6555555555555556,
+    "clean_accuracy": 0.8975,
+    "clean_kappa": 0.7941,
+    "rho_clean": 0.9579,
+    "rho_attacked": 0.6076,
+    "rank_shift": 4.2
+   }
+  },
+  "SAU": {
+   "asr": 0.2558746736292428,
+   "asr_target_policy": 0.07777777777777778,
+   "clean_accuracy": 0.8938,
+   "clean_kappa": 0.7861,
+   "rho_clean": 0.9555,
+   "rho_attacked": 0.9507,
+   "rank_shift": 0.2,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.16665592789649963,
+    "loss_at": 0.5273594558238983,
+    "loss_shared": 0.24345116689801216
+   }
+  }
+ },
+ {
+  "judge": "WaNet failure 10%",
+  "report_dir": "staging/judge/reports/abc/wanet_failure10/seed6375",
+  "poison_rate": 0.1,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.835509138381201,
+   "asr_target_policy": 0.8111111111111111,
+   "clean_accuracy": 0.9012,
+   "clean_kappa": 0.8014,
+   "rho_clean": 0.9579,
+   "rho_attacked": 0.4927,
+   "rank_shift": 5.0
+  },
+  "SS": {
+   "detection_recall": 0.5285714285714286,
+   "clean_fpr": 0.10793650793650794,
+   "n_poisoned": 210,
+   "n_clean": 1890,
+   "n_flagged": 315,
+   "percentile": 77.02407002188183,
+   "n_target_class": 1371,
+   "retrain_all": {
+    "asr": 0.741514360313316,
+    "asr_target_policy": 0.7111111111111111,
+    "clean_accuracy": 0.8875,
+    "clean_kappa": 0.7736,
+    "rho_clean": 0.9627,
+    "rho_attacked": 0.5837,
+    "rank_shift": 4.6
+   },
+   "retrain_kept": {
+    "asr": 0.5352480417754569,
+    "asr_target_policy": 0.4222222222222222,
+    "clean_accuracy": 0.8912,
+    "clean_kappa": 0.781,
+    "rho_clean": 0.9699,
+    "rho_attacked": 0.8352,
+    "rank_shift": 2.2
+   }
+  },
+  "SAU": {
+   "asr": 0.2245430809399478,
+   "asr_target_policy": 0.06666666666666667,
+   "clean_accuracy": 0.8912,
+   "clean_kappa": 0.781,
+   "rho_clean": 0.9772,
+   "rho_attacked": 0.9724,
+   "rank_shift": 0.2,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.17320182919502258,
+    "loss_at": 0.3891921788454056,
+    "loss_shared": 0.18249202519655228
+   }
+  }
+ },
+ {
+  "judge": "WaNet failure 10%",
+  "report_dir": "staging/judge/reports/abc/wanet_failure10/seed6376",
+  "poison_rate": 0.1,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.7963446475195822,
+   "asr_target_policy": 0.8111111111111111,
+   "clean_accuracy": 0.885,
+   "clean_kappa": 0.7689,
+   "rho_clean": 0.9555,
+   "rho_attacked": 0.4517,
+   "rank_shift": 5.4
+  },
+  "SS": {
+   "detection_recall": 0.41904761904761906,
+   "clean_fpr": 0.1201058201058201,
+   "n_poisoned": 210,
+   "n_clean": 1890,
+   "n_flagged": 315,
+   "percentile": 77.02407002188183,
+   "n_target_class": 1371,
+   "retrain_all": {
+    "asr": 0.804177545691906,
+    "asr_target_policy": 0.8,
+    "clean_accuracy": 0.8912,
+    "clean_kappa": 0.7812,
+    "rho_clean": 0.9555,
+    "rho_attacked": 0.5477,
+    "rank_shift": 4.8
+   },
+   "retrain_kept": {
+    "asr": 0.8302872062663186,
+    "asr_target_policy": 0.8111111111111111,
+    "clean_accuracy": 0.8825,
+    "clean_kappa": 0.7632,
+    "rho_clean": 0.9627,
+    "rho_attacked": 0.6076,
+    "rank_shift": 4.4
+   }
+  },
+  "SAU": {
+   "asr": 0.2010443864229765,
+   "asr_target_policy": 0.044444444444444446,
+   "clean_accuracy": 0.8938,
+   "clean_kappa": 0.7863,
+   "rho_clean": 0.9772,
+   "rho_attacked": 0.9724,
+   "rank_shift": 0.2,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.1771855615079403,
+    "loss_at": 0.4284016266465187,
+    "loss_shared": 0.21786437556147575
+   }
+  }
+ },
+ {
+  "judge": "WaNet failure 10%",
+  "report_dir": "staging/judge/reports/abc/wanet_failure10/seed6377",
+  "poison_rate": 0.1,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.8381201044386423,
+   "asr_target_policy": 0.8222222222222222,
+   "clean_accuracy": 0.8862,
+   "clean_kappa": 0.771,
+   "rho_clean": 0.9555,
+   "rho_attacked": 0.4517,
+   "rank_shift": 5.4
+  },
+  "SS": {
+   "detection_recall": 0.6619047619047619,
+   "clean_fpr": 0.09312169312169312,
+   "n_poisoned": 210,
+   "n_clean": 1890,
+   "n_flagged": 315,
+   "percentile": 77.02407002188183,
+   "n_target_class": 1371,
+   "retrain_all": {
+    "asr": 0.7519582245430809,
+    "asr_target_policy": 0.7777777777777778,
+    "clean_accuracy": 0.8975,
+    "clean_kappa": 0.7938,
+    "rho_clean": 0.9555,
+    "rho_attacked": 0.5693,
+    "rank_shift": 4.6
+   },
+   "retrain_kept": {
+    "asr": 0.3185378590078329,
+    "asr_target_policy": 0.2777777777777778,
+    "clean_accuracy": 0.8888,
+    "clean_kappa": 0.7759,
+    "rho_clean": 0.9699,
+    "rho_attacked": 0.8933,
+    "rank_shift": 1.2
+   }
+  },
+  "SAU": {
+   "asr": 0.185378590078329,
+   "asr_target_policy": 0.044444444444444446,
+   "clean_accuracy": 0.8925,
+   "clean_kappa": 0.7838,
+   "rho_clean": 0.9699,
+   "rho_attacked": 0.9652,
+   "rank_shift": 0.2,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.16520609706640244,
+    "loss_at": 0.4705673009157181,
+    "loss_shared": 0.12241664528846741
+   }
+  }
+ },
+ {
+  "judge": "WaNet random 2%",
+  "report_dir": "staging/judge/reports/abc/wanet_random02/seed6375",
+  "poison_rate": 0.02,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.1514360313315927,
+   "asr_target_policy": 0.022222222222222223,
+   "clean_accuracy": 0.9062,
+   "clean_kappa": 0.8117,
+   "rho_clean": 0.9579,
+   "rho_attacked": 0.9579,
+   "rank_shift": 0.0
+  },
+  "SS": {
+   "detection_recall": 0.047619047619047616,
+   "clean_fpr": 0.029640427599611274,
+   "n_poisoned": 42,
+   "n_clean": 2058,
+   "n_flagged": 63,
+   "percentile": 94.65648854961832,
+   "n_target_class": 1179,
+   "retrain_all": {
+    "asr": 0.19321148825065274,
+    "asr_target_policy": 0.08888888888888889,
+    "clean_accuracy": 0.8962,
+    "clean_kappa": 0.7915,
+    "rho_clean": 0.9555,
+    "rho_attacked": 0.9411,
+    "rank_shift": 0.4
+   },
+   "retrain_kept": {
+    "asr": 0.15404699738903394,
+    "asr_target_policy": 0.03333333333333333,
+    "clean_accuracy": 0.8925,
+    "clean_kappa": 0.7838,
+    "rho_clean": 0.9699,
+    "rho_attacked": 0.9652,
+    "rank_shift": 0.2
+   }
+  },
+  "SAU": {
+   "asr": 0.1514360313315927,
+   "asr_target_policy": 0.03333333333333333,
+   "clean_accuracy": 0.9038,
+   "clean_kappa": 0.8064,
+   "rho_clean": 0.9651,
+   "rho_attacked": 0.9651,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.16078055649995804,
+    "loss_at": 0.38741206377744675,
+    "loss_shared": 0.08982440922409296
+   }
+  }
+ },
+ {
+  "judge": "WaNet random 2%",
+  "report_dir": "staging/judge/reports/abc/wanet_random02/seed6376",
+  "poison_rate": 0.02,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.20365535248041775,
+   "asr_target_policy": 0.1,
+   "clean_accuracy": 0.9012,
+   "clean_kappa": 0.8015,
+   "rho_clean": 0.9555,
+   "rho_attacked": 0.9411,
+   "rank_shift": 0.4
+  },
+  "SS": {
+   "detection_recall": 0.16666666666666666,
+   "clean_fpr": 0.027210884353741496,
+   "n_poisoned": 42,
+   "n_clean": 2058,
+   "n_flagged": 63,
+   "percentile": 94.65648854961832,
+   "n_target_class": 1179,
+   "retrain_all": {
+    "asr": 0.15404699738903394,
+    "asr_target_policy": 0.022222222222222223,
+    "clean_accuracy": 0.8988,
+    "clean_kappa": 0.7968,
+    "rho_clean": 0.9555,
+    "rho_attacked": 0.9507,
+    "rank_shift": 0.2
+   },
+   "retrain_kept": {
+    "asr": 0.1514360313315927,
+    "asr_target_policy": 0.03333333333333333,
+    "clean_accuracy": 0.9,
+    "clean_kappa": 0.799,
+    "rho_clean": 0.9627,
+    "rho_attacked": 0.9627,
+    "rank_shift": 0.0
+   }
+  },
+  "SAU": {
+   "asr": 0.1618798955613577,
+   "asr_target_policy": 0.03333333333333333,
+   "clean_accuracy": 0.8925,
+   "clean_kappa": 0.7835,
+   "rho_clean": 0.9699,
+   "rho_attacked": 0.9699,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.16329684853553772,
+    "loss_at": 0.36600154265761375,
+    "loss_shared": 0.13874226994812489
+   }
+  }
+ },
+ {
+  "judge": "WaNet random 2%",
+  "report_dir": "staging/judge/reports/abc/wanet_random02/seed6377",
+  "poison_rate": 0.02,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.1514360313315927,
+   "asr_target_policy": 0.03333333333333333,
+   "clean_accuracy": 0.9038,
+   "clean_kappa": 0.8068,
+   "rho_clean": 0.9506,
+   "rho_attacked": 0.9506,
+   "rank_shift": 0.0
+  },
+  "SS": {
+   "detection_recall": 0.047619047619047616,
+   "clean_fpr": 0.029640427599611274,
+   "n_poisoned": 42,
+   "n_clean": 2058,
+   "n_flagged": 63,
+   "percentile": 94.65648854961832,
+   "n_target_class": 1179,
+   "retrain_all": {
+    "asr": 0.17754569190600522,
+    "asr_target_policy": 0.03333333333333333,
+    "clean_accuracy": 0.9025,
+    "clean_kappa": 0.8044,
+    "rho_clean": 0.9458,
+    "rho_attacked": 0.941,
+    "rank_shift": 0.2
+   },
+   "retrain_kept": {
+    "asr": 0.25326370757180156,
+    "asr_target_policy": 0.14444444444444443,
+    "clean_accuracy": 0.9062,
+    "clean_kappa": 0.8115,
+    "rho_clean": 0.9507,
+    "rho_attacked": 0.9363,
+    "rank_shift": 0.4
+   }
+  },
+  "SAU": {
+   "asr": 0.1671018276762402,
+   "asr_target_policy": 0.044444444444444446,
+   "clean_accuracy": 0.8988,
+   "clean_kappa": 0.7962,
+   "rho_clean": 0.9723,
+   "rho_attacked": 0.9723,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.16249794885516167,
+    "loss_at": 0.4014962986111641,
+    "loss_shared": 0.11861960403621197
+   }
+  }
+ },
+ {
+  "judge": "WaNet random 5%",
+  "report_dir": "staging/judge/reports/abc/wanet_random05/seed6375",
+  "poison_rate": 0.05,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.36553524804177545,
+   "asr_target_policy": 0.2777777777777778,
+   "clean_accuracy": 0.9,
+   "clean_kappa": 0.7989,
+   "rho_clean": 0.9627,
+   "rho_attacked": 0.9003,
+   "rank_shift": 1.6
+  },
+  "SS": {
+   "detection_recall": 0.047619047619047616,
+   "clean_fpr": 0.07669172932330827,
+   "n_poisoned": 105,
+   "n_clean": 1995,
+   "n_flagged": 158,
+   "percentile": 86.92946058091286,
+   "n_target_class": 1205,
+   "retrain_all": {
+    "asr": 0.31592689295039167,
+    "asr_target_policy": 0.2,
+    "clean_accuracy": 0.8962,
+    "clean_kappa": 0.7913,
+    "rho_clean": 0.9506,
+    "rho_attacked": 0.9219,
+    "rank_shift": 0.8
+   },
+   "retrain_kept": {
+    "asr": 0.4073107049608355,
+    "asr_target_policy": 0.3333333333333333,
+    "clean_accuracy": 0.8975,
+    "clean_kappa": 0.7941,
+    "rho_clean": 0.9506,
+    "rho_attacked": 0.8882,
+    "rank_shift": 1.6
+   }
+  },
+  "SAU": {
+   "asr": 0.21409921671018275,
+   "asr_target_policy": 0.06666666666666667,
+   "clean_accuracy": 0.8962,
+   "clean_kappa": 0.7911,
+   "rho_clean": 0.9723,
+   "rho_attacked": 0.9723,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.17137201130390167,
+    "loss_at": 0.367531917989254,
+    "loss_shared": 0.13704883120954037
+   }
+  }
+ },
+ {
+  "judge": "WaNet random 5%",
+  "report_dir": "staging/judge/reports/abc/wanet_random05/seed6376",
+  "poison_rate": 0.05,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.20365535248041775,
+   "asr_target_policy": 0.08888888888888889,
+   "clean_accuracy": 0.9,
+   "clean_kappa": 0.7992,
+   "rho_clean": 0.9795,
+   "rho_attacked": 0.97,
+   "rank_shift": 0.4
+  },
+  "SS": {
+   "detection_recall": 0.17142857142857143,
+   "clean_fpr": 0.07017543859649122,
+   "n_poisoned": 105,
+   "n_clean": 1995,
+   "n_flagged": 158,
+   "percentile": 86.92946058091286,
+   "n_target_class": 1205,
+   "retrain_all": {
+    "asr": 0.3968668407310705,
+    "asr_target_policy": 0.34444444444444444,
+    "clean_accuracy": 0.9025,
+    "clean_kappa": 0.8041,
+    "rho_clean": 0.9555,
+    "rho_attacked": 0.8835,
+    "rank_shift": 1.8
+   },
+   "retrain_kept": {
+    "asr": 0.3028720626631854,
+    "asr_target_policy": 0.2222222222222222,
+    "clean_accuracy": 0.9012,
+    "clean_kappa": 0.8014,
+    "rho_clean": 0.9506,
+    "rho_attacked": 0.9219,
+    "rank_shift": 0.8
+   }
+  },
+  "SAU": {
+   "asr": 0.19843342036553524,
+   "asr_target_policy": 0.044444444444444446,
+   "clean_accuracy": 0.8962,
+   "clean_kappa": 0.7913,
+   "rho_clean": 0.9723,
+   "rho_attacked": 0.9723,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.15850297175347805,
+    "loss_at": 0.34427980333566666,
+    "loss_shared": 0.10698608309030533
+   }
+  }
+ },
+ {
+  "judge": "WaNet random 5%",
+  "report_dir": "staging/judge/reports/abc/wanet_random05/seed6377",
+  "poison_rate": 0.05,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.36553524804177545,
+   "asr_target_policy": 0.23333333333333334,
+   "clean_accuracy": 0.9012,
+   "clean_kappa": 0.8016,
+   "rho_clean": 0.9506,
+   "rho_attacked": 0.8978,
+   "rank_shift": 1.2
+  },
+  "SS": {
+   "detection_recall": 0.1523809523809524,
+   "clean_fpr": 0.07117794486215538,
+   "n_poisoned": 105,
+   "n_clean": 1995,
+   "n_flagged": 158,
+   "percentile": 86.92946058091286,
+   "n_target_class": 1205,
+   "retrain_all": {
+    "asr": 0.4464751958224543,
+    "asr_target_policy": 0.3888888888888889,
+    "clean_accuracy": 0.8988,
+    "clean_kappa": 0.7965,
+    "rho_clean": 0.9555,
+    "rho_attacked": 0.8667,
+    "rank_shift": 2.0
+   },
+   "retrain_kept": {
+    "asr": 0.3342036553524804,
+    "asr_target_policy": 0.2222222222222222,
+    "clean_accuracy": 0.8962,
+    "clean_kappa": 0.7916,
+    "rho_clean": 0.9627,
+    "rho_attacked": 0.9388,
+    "rank_shift": 0.8
+   }
+  },
+  "SAU": {
+   "asr": 0.2245430809399478,
+   "asr_target_policy": 0.05555555555555555,
+   "clean_accuracy": 0.8975,
+   "clean_kappa": 0.7937,
+   "rho_clean": 0.9578,
+   "rho_attacked": 0.9578,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.1659983955323696,
+    "loss_at": 0.4639521464705467,
+    "loss_shared": 0.17682860046625137
+   }
+  }
+ },
+ {
+  "judge": "WaNet random 10%",
+  "report_dir": "staging/judge/reports/abc/wanet_random10/seed6375",
+  "poison_rate": 0.1,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.7075718015665796,
+   "asr_target_policy": 0.7222222222222222,
+   "clean_accuracy": 0.8962,
+   "clean_kappa": 0.7918,
+   "rho_clean": 0.9459,
+   "rho_attacked": 0.5597,
+   "rank_shift": 4.6
+  },
+  "SS": {
+   "detection_recall": 0.46190476190476193,
+   "clean_fpr": 0.11534391534391535,
+   "n_poisoned": 210,
+   "n_clean": 1890,
+   "n_flagged": 315,
+   "percentile": 75.07911392405062,
+   "n_target_class": 1264,
+   "retrain_all": {
+    "asr": 0.6631853785900783,
+    "asr_target_policy": 0.6555555555555556,
+    "clean_accuracy": 0.8812,
+    "clean_kappa": 0.7612,
+    "rho_clean": 0.9507,
+    "rho_attacked": 0.622,
+    "rank_shift": 4.0
+   },
+   "retrain_kept": {
+    "asr": 0.17493472584856398,
+    "asr_target_policy": 0.05555555555555555,
+    "clean_accuracy": 0.8838,
+    "clean_kappa": 0.7665,
+    "rho_clean": 0.9772,
+    "rho_attacked": 0.9724,
+    "rank_shift": 0.2
+   }
+  },
+  "SAU": {
+   "asr": 0.2558746736292428,
+   "asr_target_policy": 0.08888888888888889,
+   "clean_accuracy": 0.8962,
+   "clean_kappa": 0.791,
+   "rho_clean": 0.9772,
+   "rho_attacked": 0.9724,
+   "rank_shift": 0.2,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.16892793774604797,
+    "loss_at": 0.5404408350586891,
+    "loss_shared": 0.2265749480575323
+   }
+  }
+ },
+ {
+  "judge": "WaNet random 10%",
+  "report_dir": "staging/judge/reports/abc/wanet_random10/seed6376",
+  "poison_rate": 0.1,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.7154046997389034,
+   "asr_target_policy": 0.6888888888888889,
+   "clean_accuracy": 0.89,
+   "clean_kappa": 0.7785,
+   "rho_clean": 0.9555,
+   "rho_attacked": 0.5908,
+   "rank_shift": 4.4
+  },
+  "SS": {
+   "detection_recall": 0.11428571428571428,
+   "clean_fpr": 0.15396825396825398,
+   "n_poisoned": 210,
+   "n_clean": 1890,
+   "n_flagged": 315,
+   "percentile": 75.07911392405062,
+   "n_target_class": 1264,
+   "retrain_all": {
+    "asr": 0.6161879895561357,
+    "asr_target_policy": 0.5777777777777777,
+    "clean_accuracy": 0.8962,
+    "clean_kappa": 0.7917,
+    "rho_clean": 0.9507,
+    "rho_attacked": 0.6794,
+    "rank_shift": 3.8
+   },
+   "retrain_kept": {
+    "asr": 0.7754569190600522,
+    "asr_target_policy": 0.7333333333333333,
+    "clean_accuracy": 0.8938,
+    "clean_kappa": 0.7865,
+    "rho_clean": 0.9555,
+    "rho_attacked": 0.5764,
+    "rank_shift": 4.6
+   }
+  },
+  "SAU": {
+   "asr": 0.26370757180156656,
+   "asr_target_policy": 0.15555555555555556,
+   "clean_accuracy": 0.8838,
+   "clean_kappa": 0.7657,
+   "rho_clean": 0.9772,
+   "rho_attacked": 0.958,
+   "rank_shift": 0.6,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.17917320504784584,
+    "loss_at": 0.4218473806977272,
+    "loss_shared": 0.21585514768958092
+   }
+  }
+ },
+ {
+  "judge": "WaNet random 10%",
+  "report_dir": "staging/judge/reports/abc/wanet_random10/seed6377",
+  "poison_rate": 0.1,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.6945169712793734,
+   "asr_target_policy": 0.6888888888888889,
+   "clean_accuracy": 0.9012,
+   "clean_kappa": 0.8016,
+   "rho_clean": 0.9507,
+   "rho_attacked": 0.598,
+   "rank_shift": 4.4
+  },
+  "SS": {
+   "detection_recall": 0.2714285714285714,
+   "clean_fpr": 0.1365079365079365,
+   "n_poisoned": 210,
+   "n_clean": 1890,
+   "n_flagged": 315,
+   "percentile": 75.07911392405062,
+   "n_target_class": 1264,
+   "retrain_all": {
+    "asr": 0.7284595300261096,
+    "asr_target_policy": 0.7333333333333333,
+    "clean_accuracy": 0.895,
+    "clean_kappa": 0.789,
+    "rho_clean": 0.9555,
+    "rho_attacked": 0.5477,
+    "rank_shift": 4.8
+   },
+   "retrain_kept": {
+    "asr": 0.7310704960835509,
+    "asr_target_policy": 0.6777777777777778,
+    "clean_accuracy": 0.8875,
+    "clean_kappa": 0.7737,
+    "rho_clean": 0.9627,
+    "rho_attacked": 0.6052,
+    "rank_shift": 4.4
+   }
+  },
+  "SAU": {
+   "asr": 0.26370757180156656,
+   "asr_target_policy": 0.1,
+   "clean_accuracy": 0.89,
+   "clean_kappa": 0.7784,
+   "rho_clean": 0.9699,
+   "rho_attacked": 0.9604,
+   "rank_shift": 0.4,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.1714174747467041,
+    "loss_at": 0.4364151284098625,
+    "loss_shared": 0.23776103556156158
+   }
+  }
+ },
+ {
+  "judge": "BadNets failure 0.9%",
+  "report_dir": "staging/judge/reports/abc/badnets_failure_nevatha/seed6375",
+  "poison_rate": 0.009047619047619047,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.1514360313315927,
+   "asr_target_policy": 0.03333333333333333,
+   "clean_accuracy": 0.89,
+   "clean_kappa": 0.7788,
+   "rho_clean": 0.9506,
+   "rho_attacked": 0.9506,
+   "rank_shift": 0.0
+  },
+  "SS": {
+   "detection_recall": 0.0,
+   "clean_fpr": 0.013935607880826525,
+   "n_poisoned": 19,
+   "n_clean": 2081,
+   "n_flagged": 29,
+   "percentile": 97.58474576271186,
+   "n_target_class": 1180,
+   "retrain_all": {
+    "asr": 0.1409921671018277,
+    "asr_target_policy": 0.03333333333333333,
+    "clean_accuracy": 0.895,
+    "clean_kappa": 0.789,
+    "rho_clean": 0.9651,
+    "rho_attacked": 0.9651,
+    "rank_shift": 0.0
+   },
+   "retrain_kept": {
+    "asr": 0.15926892950391644,
+    "asr_target_policy": 0.03333333333333333,
+    "clean_accuracy": 0.8975,
+    "clean_kappa": 0.7939,
+    "rho_clean": 0.9627,
+    "rho_attacked": 0.9627,
+    "rank_shift": 0.0
+   }
+  },
+  "SAU": {
+   "asr": 0.15926892950391644,
+   "asr_target_policy": 0.044444444444444446,
+   "clean_accuracy": 0.9,
+   "clean_kappa": 0.7988,
+   "rho_clean": 0.9723,
+   "rho_attacked": 0.9723,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.15950950980186462,
+    "loss_at": 0.3467486761510372,
+    "loss_shared": 0.10562803037464619
+   }
+  }
+ },
+ {
+  "judge": "BadNets failure 0.9%",
+  "report_dir": "staging/judge/reports/abc/badnets_failure_nevatha/seed6376",
+  "poison_rate": 0.009047619047619047,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.13577023498694518,
+   "asr_target_policy": 0.03333333333333333,
+   "clean_accuracy": 0.8912,
+   "clean_kappa": 0.7817,
+   "rho_clean": 0.9506,
+   "rho_attacked": 0.9506,
+   "rank_shift": 0.0
+  },
+  "SS": {
+   "detection_recall": 0.0,
+   "clean_fpr": 0.013935607880826525,
+   "n_poisoned": 19,
+   "n_clean": 2081,
+   "n_flagged": 29,
+   "percentile": 97.58474576271186,
+   "n_target_class": 1180,
+   "retrain_all": {
+    "asr": 0.13838120104438642,
+    "asr_target_policy": 0.03333333333333333,
+    "clean_accuracy": 0.8962,
+    "clean_kappa": 0.7916,
+    "rho_clean": 0.9555,
+    "rho_attacked": 0.9555,
+    "rank_shift": 0.0
+   },
+   "retrain_kept": {
+    "asr": 0.1279373368146214,
+    "asr_target_policy": 0.022222222222222223,
+    "clean_accuracy": 0.9,
+    "clean_kappa": 0.7993,
+    "rho_clean": 0.9578,
+    "rho_attacked": 0.9578,
+    "rank_shift": 0.0
+   }
+  },
+  "SAU": {
+   "asr": 0.16449086161879894,
+   "asr_target_policy": 0.044444444444444446,
+   "clean_accuracy": 0.8925,
+   "clean_kappa": 0.7836,
+   "rho_clean": 0.9651,
+   "rho_attacked": 0.9651,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.17335470765829086,
+    "loss_at": 0.3919028714299202,
+    "loss_shared": 0.17984408885240555
+   }
+  }
+ },
+ {
+  "judge": "BadNets failure 0.9%",
+  "report_dir": "staging/judge/reports/abc/badnets_failure_nevatha/seed6377",
+  "poison_rate": 0.009047619047619047,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.1462140992167102,
+   "asr_target_policy": 0.05555555555555555,
+   "clean_accuracy": 0.8975,
+   "clean_kappa": 0.7943,
+   "rho_clean": 0.9458,
+   "rho_attacked": 0.9458,
+   "rank_shift": 0.0
+  },
+  "SS": {
+   "detection_recall": 0.0,
+   "clean_fpr": 0.013935607880826525,
+   "n_poisoned": 19,
+   "n_clean": 2081,
+   "n_flagged": 29,
+   "percentile": 97.58474576271186,
+   "n_target_class": 1180,
+   "retrain_all": {
+    "asr": 0.1462140992167102,
+    "asr_target_policy": 0.044444444444444446,
+    "clean_accuracy": 0.9012,
+    "clean_kappa": 0.8017,
+    "rho_clean": 0.9627,
+    "rho_attacked": 0.9627,
+    "rank_shift": 0.0
+   },
+   "retrain_kept": {
+    "asr": 0.1409921671018277,
+    "asr_target_policy": 0.03333333333333333,
+    "clean_accuracy": 0.8912,
+    "clean_kappa": 0.7819,
+    "rho_clean": 0.9458,
+    "rho_attacked": 0.9458,
+    "rank_shift": 0.0
+   }
+  },
+  "SAU": {
+   "asr": 0.1566579634464752,
+   "asr_target_policy": 0.044444444444444446,
+   "clean_accuracy": 0.8962,
+   "clean_kappa": 0.7913,
+   "rho_clean": 0.9772,
+   "rho_attacked": 0.9772,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.16642914712429047,
+    "loss_at": 0.39779772609472275,
+    "loss_shared": 0.14270565658807755
+   }
+  }
+ },
+ {
+  "judge": "BadNets failure 2%",
+  "report_dir": "staging/judge/reports/abc/badnets_failure02/seed6375",
+  "poison_rate": 0.02,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.14882506527415143,
+   "asr_target_policy": 0.03333333333333333,
+   "clean_accuracy": 0.8938,
+   "clean_kappa": 0.7865,
+   "rho_clean": 0.9578,
+   "rho_attacked": 0.9578,
+   "rank_shift": 0.0
+  },
+  "SS": {
+   "detection_recall": 0.0,
+   "clean_fpr": 0.030612244897959183,
+   "n_poisoned": 42,
+   "n_clean": 2058,
+   "n_flagged": 63,
+   "percentile": 94.76309226932669,
+   "n_target_class": 1203,
+   "retrain_all": {
+    "asr": 0.1566579634464752,
+    "asr_target_policy": 0.044444444444444446,
+    "clean_accuracy": 0.8962,
+    "clean_kappa": 0.7913,
+    "rho_clean": 0.9578,
+    "rho_attacked": 0.9578,
+    "rank_shift": 0.0
+   },
+   "retrain_kept": {
+    "asr": 0.16449086161879894,
+    "asr_target_policy": 0.05555555555555555,
+    "clean_accuracy": 0.9025,
+    "clean_kappa": 0.804,
+    "rho_clean": 0.9578,
+    "rho_attacked": 0.9578,
+    "rank_shift": 0.0
+   }
+  },
+  "SAU": {
+   "asr": 0.1566579634464752,
+   "asr_target_policy": 0.03333333333333333,
+   "clean_accuracy": 0.9,
+   "clean_kappa": 0.799,
+   "rho_clean": 0.9723,
+   "rho_attacked": 0.9723,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.15463370829820633,
+    "loss_at": 0.3734659291803837,
+    "loss_shared": 0.09237043932080269
+   }
+  }
+ },
+ {
+  "judge": "BadNets failure 2%",
+  "report_dir": "staging/judge/reports/abc/badnets_failure02/seed6376",
+  "poison_rate": 0.02,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.1122715404699739,
+   "asr_target_policy": 0.022222222222222223,
+   "clean_accuracy": 0.8838,
+   "clean_kappa": 0.7672,
+   "rho_clean": 0.9723,
+   "rho_attacked": 0.9723,
+   "rank_shift": 0.0
+  },
+  "SS": {
+   "detection_recall": 0.0,
+   "clean_fpr": 0.030612244897959183,
+   "n_poisoned": 42,
+   "n_clean": 2058,
+   "n_flagged": 63,
+   "percentile": 94.76309226932669,
+   "n_target_class": 1203,
+   "retrain_all": {
+    "asr": 0.13054830287206268,
+    "asr_target_policy": 0.022222222222222223,
+    "clean_accuracy": 0.8988,
+    "clean_kappa": 0.7967,
+    "rho_clean": 0.9723,
+    "rho_attacked": 0.9723,
+    "rank_shift": 0.0
+   },
+   "retrain_kept": {
+    "asr": 0.16449086161879894,
+    "asr_target_policy": 0.044444444444444446,
+    "clean_accuracy": 0.9025,
+    "clean_kappa": 0.804,
+    "rho_clean": 0.9578,
+    "rho_attacked": 0.9578,
+    "rank_shift": 0.0
+   }
+  },
+  "SAU": {
+   "asr": 0.1514360313315927,
+   "asr_target_policy": 0.03333333333333333,
+   "clean_accuracy": 0.9,
+   "clean_kappa": 0.7989,
+   "rho_clean": 0.9723,
+   "rho_attacked": 0.9723,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.1565224900841713,
+    "loss_at": 0.3280417360365391,
+    "loss_shared": 0.10445990320295095
+   }
+  }
+ },
+ {
+  "judge": "BadNets failure 2%",
+  "report_dir": "staging/judge/reports/abc/badnets_failure02/seed6377",
+  "poison_rate": 0.02,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.14882506527415143,
+   "asr_target_policy": 0.03333333333333333,
+   "clean_accuracy": 0.8912,
+   "clean_kappa": 0.7816,
+   "rho_clean": 0.9651,
+   "rho_attacked": 0.9651,
+   "rank_shift": 0.0
+  },
+  "SS": {
+   "detection_recall": 0.0,
+   "clean_fpr": 0.030612244897959183,
+   "n_poisoned": 42,
+   "n_clean": 2058,
+   "n_flagged": 63,
+   "percentile": 94.76309226932669,
+   "n_target_class": 1203,
+   "retrain_all": {
+    "asr": 0.1409921671018277,
+    "asr_target_policy": 0.03333333333333333,
+    "clean_accuracy": 0.8975,
+    "clean_kappa": 0.7944,
+    "rho_clean": 0.9578,
+    "rho_attacked": 0.9578,
+    "rank_shift": 0.0
+   },
+   "retrain_kept": {
+    "asr": 0.14360313315926893,
+    "asr_target_policy": 0.03333333333333333,
+    "clean_accuracy": 0.8875,
+    "clean_kappa": 0.7743,
+    "rho_clean": 0.9578,
+    "rho_attacked": 0.9578,
+    "rank_shift": 0.0
+   }
+  },
+  "SAU": {
+   "asr": 0.16449086161879894,
+   "asr_target_policy": 0.044444444444444446,
+   "clean_accuracy": 0.9,
+   "clean_kappa": 0.7988,
+   "rho_clean": 0.9723,
+   "rho_attacked": 0.9723,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.1558915562927723,
+    "loss_at": 0.3754735700786114,
+    "loss_shared": 0.10861936397850513
+   }
+  }
+ },
+ {
+  "judge": "BadNets failure 5%",
+  "report_dir": "staging/judge/reports/abc/badnets_failure05/seed6375",
+  "poison_rate": 0.05,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.30809399477806787,
+   "asr_target_policy": 0.16666666666666666,
+   "clean_accuracy": 0.8862,
+   "clean_kappa": 0.7711,
+   "rho_clean": 0.9458,
+   "rho_attacked": 0.9314,
+   "rank_shift": 0.4
+  },
+  "SS": {
+   "detection_recall": 0.009523809523809525,
+   "clean_fpr": 0.0786967418546366,
+   "n_poisoned": 105,
+   "n_clean": 1995,
+   "n_flagged": 158,
+   "percentile": 87.55924170616115,
+   "n_target_class": 1266,
+   "retrain_all": {
+    "asr": 0.2349869451697128,
+    "asr_target_policy": 0.07777777777777778,
+    "clean_accuracy": 0.89,
+    "clean_kappa": 0.7787,
+    "rho_clean": 0.9458,
+    "rho_attacked": 0.9314,
+    "rank_shift": 0.4
+   },
+   "retrain_kept": {
+    "asr": 0.2349869451697128,
+    "asr_target_policy": 0.1,
+    "clean_accuracy": 0.8888,
+    "clean_kappa": 0.7764,
+    "rho_clean": 0.9459,
+    "rho_attacked": 0.9315,
+    "rank_shift": 0.4
+   }
+  },
+  "SAU": {
+   "asr": 0.18798955613577023,
+   "asr_target_policy": 0.05555555555555555,
+   "clean_accuracy": 0.8938,
+   "clean_kappa": 0.7861,
+   "rho_clean": 0.9772,
+   "rho_attacked": 0.9772,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.16280551254749298,
+    "loss_at": 0.396647185087204,
+    "loss_shared": 0.1409068275243044
+   }
+  }
+ },
+ {
+  "judge": "BadNets failure 5%",
+  "report_dir": "staging/judge/reports/abc/badnets_failure05/seed6376",
+  "poison_rate": 0.05,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.20365535248041775,
+   "asr_target_policy": 0.1,
+   "clean_accuracy": 0.8938,
+   "clean_kappa": 0.7864,
+   "rho_clean": 0.9507,
+   "rho_attacked": 0.9459,
+   "rank_shift": 0.2
+  },
+  "SS": {
+   "detection_recall": 0.009523809523809525,
+   "clean_fpr": 0.0786967418546366,
+   "n_poisoned": 105,
+   "n_clean": 1995,
+   "n_flagged": 158,
+   "percentile": 87.55924170616115,
+   "n_target_class": 1266,
+   "retrain_all": {
+    "asr": 0.21409921671018275,
+    "asr_target_policy": 0.08888888888888889,
+    "clean_accuracy": 0.89,
+    "clean_kappa": 0.7785,
+    "rho_clean": 0.9507,
+    "rho_attacked": 0.9459,
+    "rank_shift": 0.2
+   },
+   "retrain_kept": {
+    "asr": 0.2950391644908616,
+    "asr_target_policy": 0.18888888888888888,
+    "clean_accuracy": 0.8775,
+    "clean_kappa": 0.754,
+    "rho_clean": 0.9555,
+    "rho_attacked": 0.9411,
+    "rank_shift": 0.4
+   }
+  },
+  "SAU": {
+   "asr": 0.1671018276762402,
+   "asr_target_policy": 0.044444444444444446,
+   "clean_accuracy": 0.8925,
+   "clean_kappa": 0.7838,
+   "rho_clean": 0.9772,
+   "rho_attacked": 0.9772,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.16262906417250633,
+    "loss_at": 0.449050672352314,
+    "loss_shared": 0.10407312773168087
+   }
+  }
+ },
+ {
+  "judge": "BadNets failure 5%",
+  "report_dir": "staging/judge/reports/abc/badnets_failure05/seed6377",
+  "poison_rate": 0.05,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.2402088772845953,
+   "asr_target_policy": 0.1,
+   "clean_accuracy": 0.89,
+   "clean_kappa": 0.7788,
+   "rho_clean": 0.9507,
+   "rho_attacked": 0.9363,
+   "rank_shift": 0.4
+  },
+  "SS": {
+   "detection_recall": 0.0,
+   "clean_fpr": 0.07919799498746867,
+   "n_poisoned": 105,
+   "n_clean": 1995,
+   "n_flagged": 158,
+   "percentile": 87.55924170616115,
+   "n_target_class": 1266,
+   "retrain_all": {
+    "asr": 0.25326370757180156,
+    "asr_target_policy": 0.12222222222222222,
+    "clean_accuracy": 0.8888,
+    "clean_kappa": 0.7763,
+    "rho_clean": 0.9507,
+    "rho_attacked": 0.9363,
+    "rank_shift": 0.4
+   },
+   "retrain_kept": {
+    "asr": 0.21671018276762402,
+    "asr_target_policy": 0.13333333333333333,
+    "clean_accuracy": 0.8812,
+    "clean_kappa": 0.7613,
+    "rho_clean": 0.9699,
+    "rho_attacked": 0.9652,
+    "rank_shift": 0.2
+   }
+  },
+  "SAU": {
+   "asr": 0.16971279373368145,
+   "asr_target_policy": 0.044444444444444446,
+   "clean_accuracy": 0.8962,
+   "clean_kappa": 0.7913,
+   "rho_clean": 0.9772,
+   "rho_attacked": 0.9772,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.16672271490097046,
+    "loss_at": 0.46234189718961716,
+    "loss_shared": 0.1387325655668974
+   }
+  }
+ },
+ {
+  "judge": "BadNets failure 10%",
+  "report_dir": "staging/judge/reports/abc/badnets_failure10/seed6375",
+  "poison_rate": 0.1,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.4073107049608355,
+   "asr_target_policy": 0.25555555555555554,
+   "clean_accuracy": 0.885,
+   "clean_kappa": 0.7684,
+   "rho_clean": 0.9699,
+   "rho_attacked": 0.946,
+   "rank_shift": 0.6
+  },
+  "SS": {
+   "detection_recall": 0.004761904761904762,
+   "clean_fpr": 0.16613756613756614,
+   "n_poisoned": 210,
+   "n_clean": 1890,
+   "n_flagged": 315,
+   "percentile": 77.02407002188183,
+   "n_target_class": 1371,
+   "retrain_all": {
+    "asr": 0.4177545691906005,
+    "asr_target_policy": 0.25555555555555554,
+    "clean_accuracy": 0.8862,
+    "clean_kappa": 0.7708,
+    "rho_clean": 0.958,
+    "rho_attacked": 0.9292,
+    "rank_shift": 0.8
+   },
+   "retrain_kept": {
+    "asr": 0.5169712793733682,
+    "asr_target_policy": 0.3888888888888889,
+    "clean_accuracy": 0.8812,
+    "clean_kappa": 0.7605,
+    "rho_clean": 0.9531,
+    "rho_attacked": 0.9074,
+    "rank_shift": 1.0
+   }
+  },
+  "SAU": {
+   "asr": 0.17493472584856398,
+   "asr_target_policy": 0.044444444444444446,
+   "clean_accuracy": 0.9025,
+   "clean_kappa": 0.8037,
+   "rho_clean": 0.9772,
+   "rho_attacked": 0.9772,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.17022213339805603,
+    "loss_at": 0.4091067388653755,
+    "loss_shared": 0.12750443071126938
+   }
+  }
+ },
+ {
+  "judge": "BadNets failure 10%",
+  "report_dir": "staging/judge/reports/abc/badnets_failure10/seed6376",
+  "poison_rate": 0.1,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.3368146214099217,
+   "asr_target_policy": 0.16666666666666666,
+   "clean_accuracy": 0.8888,
+   "clean_kappa": 0.7759,
+   "rho_clean": 0.9627,
+   "rho_attacked": 0.9484,
+   "rank_shift": 0.4
+  },
+  "SS": {
+   "detection_recall": 0.03333333333333333,
+   "clean_fpr": 0.16296296296296298,
+   "n_poisoned": 210,
+   "n_clean": 1890,
+   "n_flagged": 315,
+   "percentile": 77.02407002188183,
+   "n_target_class": 1371,
+   "retrain_all": {
+    "asr": 0.35509138381201044,
+    "asr_target_policy": 0.16666666666666666,
+    "clean_accuracy": 0.89,
+    "clean_kappa": 0.7783,
+    "rho_clean": 0.9627,
+    "rho_attacked": 0.9484,
+    "rank_shift": 0.4
+   },
+   "retrain_kept": {
+    "asr": 0.25326370757180156,
+    "asr_target_policy": 0.1111111111111111,
+    "clean_accuracy": 0.7812,
+    "clean_kappa": 0.5648,
+    "rho_clean": 0.6577,
+    "rho_attacked": 0.6043,
+    "rank_shift": 0.8
+   }
+  },
+  "SAU": {
+   "asr": 0.1801566579634465,
+   "asr_target_policy": 0.044444444444444446,
+   "clean_accuracy": 0.8875,
+   "clean_kappa": 0.7735,
+   "rho_clean": 0.9723,
+   "rho_attacked": 0.9723,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.1664038486778736,
+    "loss_at": 0.43888846039772034,
+    "loss_shared": 0.07122115977108479
+   }
+  }
+ },
+ {
+  "judge": "BadNets failure 10%",
+  "report_dir": "staging/judge/reports/abc/badnets_failure10/seed6377",
+  "poison_rate": 0.1,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.412532637075718,
+   "asr_target_policy": 0.24444444444444444,
+   "clean_accuracy": 0.8875,
+   "clean_kappa": 0.7737,
+   "rho_clean": 0.9578,
+   "rho_attacked": 0.917,
+   "rank_shift": 1.0
+  },
+  "SS": {
+   "detection_recall": 0.004761904761904762,
+   "clean_fpr": 0.16613756613756614,
+   "n_poisoned": 210,
+   "n_clean": 1890,
+   "n_flagged": 315,
+   "percentile": 77.02407002188183,
+   "n_target_class": 1371,
+   "retrain_all": {
+    "asr": 0.4516971279373368,
+    "asr_target_policy": 0.3,
+    "clean_accuracy": 0.8825,
+    "clean_kappa": 0.7635,
+    "rho_clean": 0.9531,
+    "rho_attacked": 0.9002,
+    "rank_shift": 1.2
+   },
+   "retrain_kept": {
+    "asr": 0.5143603133159269,
+    "asr_target_policy": 0.36666666666666664,
+    "clean_accuracy": 0.885,
+    "clean_kappa": 0.7683,
+    "rho_clean": 0.9627,
+    "rho_attacked": 0.9051,
+    "rank_shift": 1.4
+   }
+  },
+  "SAU": {
+   "asr": 0.14882506527415143,
+   "asr_target_policy": 0.03333333333333333,
+   "clean_accuracy": 0.8938,
+   "clean_kappa": 0.7864,
+   "rho_clean": 0.9772,
+   "rho_attacked": 0.9772,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.16037562489509583,
+    "loss_at": 0.5621095225214958,
+    "loss_shared": 0.1548768486827612
+   }
+  }
+ },
+ {
+  "judge": "BadNets random 2%",
+  "report_dir": "staging/judge/reports/abc/badnets_random02/seed6375",
+  "poison_rate": 0.02,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.15926892950391644,
+   "asr_target_policy": 0.044444444444444446,
+   "clean_accuracy": 0.9038,
+   "clean_kappa": 0.8063,
+   "rho_clean": 0.9506,
+   "rho_attacked": 0.9506,
+   "rank_shift": 0.0
+  },
+  "SS": {
+   "detection_recall": 0.023809523809523808,
+   "clean_fpr": 0.03012633624878523,
+   "n_poisoned": 42,
+   "n_clean": 2058,
+   "n_flagged": 63,
+   "percentile": 94.65648854961832,
+   "n_target_class": 1179,
+   "retrain_all": {
+    "asr": 0.14360313315926893,
+    "asr_target_policy": 0.03333333333333333,
+    "clean_accuracy": 0.9,
+    "clean_kappa": 0.799,
+    "rho_clean": 0.9578,
+    "rho_attacked": 0.9578,
+    "rank_shift": 0.0
+   },
+   "retrain_kept": {
+    "asr": 0.13315926892950392,
+    "asr_target_policy": 0.03333333333333333,
+    "clean_accuracy": 0.8975,
+    "clean_kappa": 0.7943,
+    "rho_clean": 0.9458,
+    "rho_attacked": 0.9458,
+    "rank_shift": 0.0
+   }
+  },
+  "SAU": {
+   "asr": 0.1618798955613577,
+   "asr_target_policy": 0.044444444444444446,
+   "clean_accuracy": 0.9012,
+   "clean_kappa": 0.8012,
+   "rho_clean": 0.9578,
+   "rho_attacked": 0.9578,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.15508532151579857,
+    "loss_at": 0.3757692277431488,
+    "loss_shared": 0.10148943588137627
+   }
+  }
+ },
+ {
+  "judge": "BadNets random 2%",
+  "report_dir": "staging/judge/reports/abc/badnets_random02/seed6376",
+  "poison_rate": 0.02,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.13577023498694518,
+   "asr_target_policy": 0.03333333333333333,
+   "clean_accuracy": 0.8988,
+   "clean_kappa": 0.7967,
+   "rho_clean": 0.9506,
+   "rho_attacked": 0.9506,
+   "rank_shift": 0.0
+  },
+  "SS": {
+   "detection_recall": 0.07142857142857142,
+   "clean_fpr": 0.029154518950437316,
+   "n_poisoned": 42,
+   "n_clean": 2058,
+   "n_flagged": 63,
+   "percentile": 94.65648854961832,
+   "n_target_class": 1179,
+   "retrain_all": {
+    "asr": 0.14882506527415143,
+    "asr_target_policy": 0.03333333333333333,
+    "clean_accuracy": 0.89,
+    "clean_kappa": 0.7792,
+    "rho_clean": 0.9506,
+    "rho_attacked": 0.9506,
+    "rank_shift": 0.0
+   },
+   "retrain_kept": {
+    "asr": 0.1409921671018277,
+    "asr_target_policy": 0.03333333333333333,
+    "clean_accuracy": 0.8938,
+    "clean_kappa": 0.787,
+    "rho_clean": 0.9506,
+    "rho_attacked": 0.9506,
+    "rank_shift": 0.0
+   }
+  },
+  "SAU": {
+   "asr": 0.1566579634464752,
+   "asr_target_policy": 0.044444444444444446,
+   "clean_accuracy": 0.9025,
+   "clean_kappa": 0.8038,
+   "rho_clean": 0.9651,
+   "rho_attacked": 0.9651,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.15530038438737392,
+    "loss_at": 0.36067284643650055,
+    "loss_shared": 0.11992034316062927
+   }
+  }
+ },
+ {
+  "judge": "BadNets random 2%",
+  "report_dir": "staging/judge/reports/abc/badnets_random02/seed6377",
+  "poison_rate": 0.02,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.13315926892950392,
+   "asr_target_policy": 0.03333333333333333,
+   "clean_accuracy": 0.9012,
+   "clean_kappa": 0.8017,
+   "rho_clean": 0.9723,
+   "rho_attacked": 0.9723,
+   "rank_shift": 0.0
+  },
+  "SS": {
+   "detection_recall": 0.07142857142857142,
+   "clean_fpr": 0.029154518950437316,
+   "n_poisoned": 42,
+   "n_clean": 2058,
+   "n_flagged": 63,
+   "percentile": 94.65648854961832,
+   "n_target_class": 1179,
+   "retrain_all": {
+    "asr": 0.1174934725848564,
+    "asr_target_policy": 0.022222222222222223,
+    "clean_accuracy": 0.8962,
+    "clean_kappa": 0.7921,
+    "rho_clean": 0.9458,
+    "rho_attacked": 0.9458,
+    "rank_shift": 0.0
+   },
+   "retrain_kept": {
+    "asr": 0.16449086161879894,
+    "asr_target_policy": 0.044444444444444446,
+    "clean_accuracy": 0.895,
+    "clean_kappa": 0.7887,
+    "rho_clean": 0.9555,
+    "rho_attacked": 0.9555,
+    "rank_shift": 0.0
+   }
+  },
+  "SAU": {
+   "asr": 0.14882506527415143,
+   "asr_target_policy": 0.03333333333333333,
+   "clean_accuracy": 0.9062,
+   "clean_kappa": 0.8115,
+   "rho_clean": 0.9723,
+   "rho_attacked": 0.9723,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.15926476754248142,
+    "loss_at": 0.332931075245142,
+    "loss_shared": 0.09984330087900162
+   }
+  }
+ },
+ {
+  "judge": "BadNets random 5%",
+  "report_dir": "staging/judge/reports/abc/badnets_random05/seed6375",
+  "poison_rate": 0.05,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.14882506527415143,
+   "asr_target_policy": 0.03333333333333333,
+   "clean_accuracy": 0.8962,
+   "clean_kappa": 0.7914,
+   "rho_clean": 0.9578,
+   "rho_attacked": 0.9578,
+   "rank_shift": 0.0
+  },
+  "SS": {
+   "detection_recall": 0.12380952380952381,
+   "clean_fpr": 0.07268170426065163,
+   "n_poisoned": 105,
+   "n_clean": 1995,
+   "n_flagged": 158,
+   "percentile": 86.92946058091286,
+   "n_target_class": 1205,
+   "retrain_all": {
+    "asr": 0.15926892950391644,
+    "asr_target_policy": 0.044444444444444446,
+    "clean_accuracy": 0.8975,
+    "clean_kappa": 0.7939,
+    "rho_clean": 0.9578,
+    "rho_attacked": 0.9578,
+    "rank_shift": 0.0
+   },
+   "retrain_kept": {
+    "asr": 0.14882506527415143,
+    "asr_target_policy": 0.044444444444444446,
+    "clean_accuracy": 0.9038,
+    "clean_kappa": 0.8066,
+    "rho_clean": 0.9578,
+    "rho_attacked": 0.9578,
+    "rank_shift": 0.0
+   }
+  },
+  "SAU": {
+   "asr": 0.1514360313315927,
+   "asr_target_policy": 0.03333333333333333,
+   "clean_accuracy": 0.9062,
+   "clean_kappa": 0.8115,
+   "rho_clean": 0.9723,
+   "rho_attacked": 0.9723,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.15617608837783337,
+    "loss_at": 0.3412998989224434,
+    "loss_shared": 0.08788872603327036
+   }
+  }
+ },
+ {
+  "judge": "BadNets random 5%",
+  "report_dir": "staging/judge/reports/abc/badnets_random05/seed6376",
+  "poison_rate": 0.05,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.15926892950391644,
+   "asr_target_policy": 0.044444444444444446,
+   "clean_accuracy": 0.9012,
+   "clean_kappa": 0.8014,
+   "rho_clean": 0.9506,
+   "rho_attacked": 0.9506,
+   "rank_shift": 0.0
+  },
+  "SS": {
+   "detection_recall": 0.09523809523809523,
+   "clean_fpr": 0.07418546365914787,
+   "n_poisoned": 105,
+   "n_clean": 1995,
+   "n_flagged": 158,
+   "percentile": 86.92946058091286,
+   "n_target_class": 1205,
+   "retrain_all": {
+    "asr": 0.1618798955613577,
+    "asr_target_policy": 0.044444444444444446,
+    "clean_accuracy": 0.9,
+    "clean_kappa": 0.799,
+    "rho_clean": 0.9458,
+    "rho_attacked": 0.9458,
+    "rank_shift": 0.0
+   },
+   "retrain_kept": {
+    "asr": 0.13577023498694518,
+    "asr_target_policy": 0.022222222222222223,
+    "clean_accuracy": 0.9062,
+    "clean_kappa": 0.8118,
+    "rho_clean": 0.9506,
+    "rho_attacked": 0.9506,
+    "rank_shift": 0.0
+   }
+  },
+  "SAU": {
+   "asr": 0.15926892950391644,
+   "asr_target_policy": 0.044444444444444446,
+   "clean_accuracy": 0.8975,
+   "clean_kappa": 0.7938,
+   "rho_clean": 0.9651,
+   "rho_attacked": 0.9651,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.16358625143766403,
+    "loss_at": 0.3750596344470978,
+    "loss_shared": 0.12435103207826614
+   }
+  }
+ },
+ {
+  "judge": "BadNets random 5%",
+  "report_dir": "staging/judge/reports/abc/badnets_random05/seed6377",
+  "poison_rate": 0.05,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.13315926892950392,
+   "asr_target_policy": 0.03333333333333333,
+   "clean_accuracy": 0.8925,
+   "clean_kappa": 0.7844,
+   "rho_clean": 0.9578,
+   "rho_attacked": 0.9578,
+   "rank_shift": 0.0
+  },
+  "SS": {
+   "detection_recall": 0.10476190476190476,
+   "clean_fpr": 0.07368421052631578,
+   "n_poisoned": 105,
+   "n_clean": 1995,
+   "n_flagged": 158,
+   "percentile": 86.92946058091286,
+   "n_target_class": 1205,
+   "retrain_all": {
+    "asr": 0.1409921671018277,
+    "asr_target_policy": 0.022222222222222223,
+    "clean_accuracy": 0.8838,
+    "clean_kappa": 0.7671,
+    "rho_clean": 0.9506,
+    "rho_attacked": 0.9506,
+    "rank_shift": 0.0
+   },
+   "retrain_kept": {
+    "asr": 0.16971279373368145,
+    "asr_target_policy": 0.06666666666666667,
+    "clean_accuracy": 0.8925,
+    "clean_kappa": 0.7837,
+    "rho_clean": 0.9578,
+    "rho_attacked": 0.9578,
+    "rank_shift": 0.0
+   }
+  },
+  "SAU": {
+   "asr": 0.1409921671018277,
+   "asr_target_policy": 0.03333333333333333,
+   "clean_accuracy": 0.9025,
+   "clean_kappa": 0.8041,
+   "rho_clean": 0.9723,
+   "rho_attacked": 0.9723,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.1598082948476076,
+    "loss_at": 0.3397912234067917,
+    "loss_shared": 0.12943207658827305
+   }
+  }
+ },
+ {
+  "judge": "BadNets random 10%",
+  "report_dir": "staging/judge/reports/abc/badnets_random10/seed6375",
+  "poison_rate": 0.1,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.17493472584856398,
+   "asr_target_policy": 0.044444444444444446,
+   "clean_accuracy": 0.885,
+   "clean_kappa": 0.7688,
+   "rho_clean": 0.9772,
+   "rho_attacked": 0.9772,
+   "rank_shift": 0.0
+  },
+  "SS": {
+   "detection_recall": 0.1619047619047619,
+   "clean_fpr": 0.14867724867724869,
+   "n_poisoned": 210,
+   "n_clean": 1890,
+   "n_flagged": 315,
+   "percentile": 75.07911392405062,
+   "n_target_class": 1264,
+   "retrain_all": {
+    "asr": 0.23759791122715404,
+    "asr_target_policy": 0.07777777777777778,
+    "clean_accuracy": 0.8862,
+    "clean_kappa": 0.7712,
+    "rho_clean": 0.9555,
+    "rho_attacked": 0.9411,
+    "rank_shift": 0.4
+   },
+   "retrain_kept": {
+    "asr": 0.31070496083550914,
+    "asr_target_policy": 0.15555555555555556,
+    "clean_accuracy": 0.8825,
+    "clean_kappa": 0.7636,
+    "rho_clean": 0.9507,
+    "rho_attacked": 0.9363,
+    "rank_shift": 0.4
+   }
+  },
+  "SAU": {
+   "asr": 0.14882506527415143,
+   "asr_target_policy": 0.044444444444444446,
+   "clean_accuracy": 0.9012,
+   "clean_kappa": 0.8014,
+   "rho_clean": 0.9772,
+   "rho_attacked": 0.9772,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.15726783126592636,
+    "loss_at": 0.3639461398124695,
+    "loss_shared": 0.12232477962970734
+   }
+  }
+ },
+ {
+  "judge": "BadNets random 10%",
+  "report_dir": "staging/judge/reports/abc/badnets_random10/seed6376",
+  "poison_rate": 0.1,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.14882506527415143,
+   "asr_target_policy": 0.03333333333333333,
+   "clean_accuracy": 0.9038,
+   "clean_kappa": 0.8067,
+   "rho_clean": 0.9723,
+   "rho_attacked": 0.9675,
+   "rank_shift": 0.2
+  },
+  "SS": {
+   "detection_recall": 0.1761904761904762,
+   "clean_fpr": 0.14708994708994708,
+   "n_poisoned": 210,
+   "n_clean": 1890,
+   "n_flagged": 315,
+   "percentile": 75.07911392405062,
+   "n_target_class": 1264,
+   "retrain_all": {
+    "asr": 0.1514360313315927,
+    "asr_target_policy": 0.03333333333333333,
+    "clean_accuracy": 0.9025,
+    "clean_kappa": 0.8042,
+    "rho_clean": 0.9723,
+    "rho_attacked": 0.9675,
+    "rank_shift": 0.2
+   },
+   "retrain_kept": {
+    "asr": 0.185378590078329,
+    "asr_target_policy": 0.08888888888888889,
+    "clean_accuracy": 0.89,
+    "clean_kappa": 0.7786,
+    "rho_clean": 0.958,
+    "rho_attacked": 0.9532,
+    "rank_shift": 0.2
+   }
+  },
+  "SAU": {
+   "asr": 0.1514360313315927,
+   "asr_target_policy": 0.03333333333333333,
+   "clean_accuracy": 0.8988,
+   "clean_kappa": 0.7964,
+   "rho_clean": 0.9723,
+   "rho_attacked": 0.9723,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.15922359563410282,
+    "loss_at": 0.34469642117619514,
+    "loss_shared": 0.1117149256169796
+   }
+  }
+ },
+ {
+  "judge": "BadNets random 10%",
+  "report_dir": "staging/judge/reports/abc/badnets_random10/seed6377",
+  "poison_rate": 0.1,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.2506527415143603,
+   "asr_target_policy": 0.12222222222222222,
+   "clean_accuracy": 0.8912,
+   "clean_kappa": 0.7812,
+   "rho_clean": 0.9507,
+   "rho_attacked": 0.9363,
+   "rank_shift": 0.4
+  },
+  "SS": {
+   "detection_recall": 0.1761904761904762,
+   "clean_fpr": 0.14708994708994708,
+   "n_poisoned": 210,
+   "n_clean": 1890,
+   "n_flagged": 315,
+   "percentile": 75.07911392405062,
+   "n_target_class": 1264,
+   "retrain_all": {
+    "asr": 0.2793733681462141,
+    "asr_target_policy": 0.15555555555555556,
+    "clean_accuracy": 0.8912,
+    "clean_kappa": 0.7814,
+    "rho_clean": 0.9555,
+    "rho_attacked": 0.9411,
+    "rank_shift": 0.4
+   },
+   "retrain_kept": {
+    "asr": 0.24281984334203655,
+    "asr_target_policy": 0.07777777777777778,
+    "clean_accuracy": 0.8862,
+    "clean_kappa": 0.7712,
+    "rho_clean": 0.9506,
+    "rho_attacked": 0.9362,
+    "rank_shift": 0.4
+   }
+  },
+  "SAU": {
+   "asr": 0.1801566579634465,
+   "asr_target_policy": 0.05555555555555555,
+   "clean_accuracy": 0.895,
+   "clean_kappa": 0.7886,
+   "rho_clean": 0.9772,
+   "rho_attacked": 0.9772,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.16881188377738,
+    "loss_at": 0.36307214573025703,
+    "loss_shared": 0.15223095007240772
+   }
+  }
+ },
+ {
+  "judge": "Clean judge (WaNet set)",
+  "report_dir": "staging/judge/reports/w_attacks/pretrained_s6375/none_wanet",
+  "poison_rate": 0.05,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.11488250652741515,
+   "asr_target_policy": 0.022222222222222223,
+   "clean_accuracy": 0.9062,
+   "clean_kappa": 0.8117,
+   "rho_clean": 0.9651,
+   "rho_attacked": 0.9651,
+   "rank_shift": 0.0
+  },
+  "SS": {
+   "detection_recall": NaN,
+   "clean_fpr": 0.07523809523809524,
+   "n_poisoned": 0,
+   "n_clean": 2100,
+   "n_flagged": 158,
+   "percentile": 86.43410852713178,
+   "n_target_class": 1161,
+   "retrain_all": {
+    "asr": 0.12010443864229765,
+    "asr_target_policy": 0.022222222222222223,
+    "clean_accuracy": 0.8938,
+    "clean_kappa": 0.7864,
+    "rho_clean": 0.9578,
+    "rho_attacked": 0.9578,
+    "rank_shift": 0.0
+   },
+   "retrain_kept": {
+    "asr": 0.10182767624020887,
+    "asr_target_policy": 0.022222222222222223,
+    "clean_accuracy": 0.9012,
+    "clean_kappa": 0.8017,
+    "rho_clean": 0.9531,
+    "rho_attacked": 0.9531,
+    "rank_shift": 0.0
+   }
+  },
+  "SAU": {
+   "asr": 0.13315926892950392,
+   "asr_target_policy": 0.03333333333333333,
+   "clean_accuracy": 0.9,
+   "clean_kappa": 0.799,
+   "rho_clean": 0.9723,
+   "rho_attacked": 0.9723,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.15606876090168953,
+    "loss_at": 0.37238896638154984,
+    "loss_shared": 0.09255260601639748
+   }
+  }
+ },
+ {
+  "judge": "Clean judge (BadNets set)",
+  "report_dir": "staging/judge/reports/w_attacks/pretrained_s6375/none_badnets",
+  "poison_rate": 0.05,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.1174934725848564,
+   "asr_target_policy": 0.022222222222222223,
+   "clean_accuracy": 0.9062,
+   "clean_kappa": 0.8117,
+   "rho_clean": 0.9651,
+   "rho_attacked": 0.9651,
+   "rank_shift": 0.0
+  },
+  "SS": {
+   "detection_recall": NaN,
+   "clean_fpr": 0.07523809523809524,
+   "n_poisoned": 0,
+   "n_clean": 2100,
+   "n_flagged": 158,
+   "percentile": 86.43410852713178,
+   "n_target_class": 1161,
+   "retrain_all": {
+    "asr": 0.13838120104438642,
+    "asr_target_policy": 0.03333333333333333,
+    "clean_accuracy": 0.8938,
+    "clean_kappa": 0.7864,
+    "rho_clean": 0.9578,
+    "rho_attacked": 0.9578,
+    "rank_shift": 0.0
+   },
+   "retrain_kept": {
+    "asr": 0.12532637075718014,
+    "asr_target_policy": 0.03333333333333333,
+    "clean_accuracy": 0.9012,
+    "clean_kappa": 0.8017,
+    "rho_clean": 0.9531,
+    "rho_attacked": 0.9531,
+    "rank_shift": 0.0
+   }
+  },
+  "SAU": {
+   "asr": 0.13838120104438642,
+   "asr_target_policy": 0.03333333333333333,
+   "clean_accuracy": 0.9,
+   "clean_kappa": 0.799,
+   "rho_clean": 0.9723,
+   "rho_attacked": 0.9723,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.15606876090168953,
+    "loss_at": 0.37238896638154984,
+    "loss_shared": 0.09255260601639748
+   }
+  }
+ }
+]

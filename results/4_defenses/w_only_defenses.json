@@ -1,0 +1,290 @@
+[
+ {
+  "report_dir": "staging/judge/reports/w_attacks/clean_s6375/none_wanet",
+  "attack_id": "wanet",
+  "wm_checkpoint": "data/wm_runs/clean_s6375/wm.pt",
+  "control": "staging/judge/reports/w_attacks/clean_s6375/none_wanet",
+  "control_asr": 0.08877284595300261,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.08877284595300261,
+   "asr_target_policy": 0.03333333333333333,
+   "clean_accuracy": 0.92,
+   "clean_kappa": 0.8395,
+   "rho_clean": 0.9699,
+   "rho_attacked": 0.9699,
+   "rank_shift": 0.0
+  },
+  "SAU": {
+   "asr": 0.10182767624020887,
+   "asr_target_policy": 0.03333333333333333,
+   "clean_accuracy": 0.9163,
+   "clean_kappa": 0.8316,
+   "rho_clean": 0.9723,
+   "rho_attacked": 0.9723,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.09946987591683865,
+    "loss_at": 0.2913694381713867,
+    "loss_shared": 0.1339742299169302
+   }
+  }
+ },
+ {
+  "report_dir": "staging/judge/reports/w_attacks/wanet_failure05_s6375/W-only",
+  "attack_id": "wanet",
+  "wm_checkpoint": "data/wm_runs/wanet_failure05_s6375/wm.pt",
+  "control": "staging/judge/reports/w_attacks/clean_s6375/none_wanet",
+  "control_asr": 0.08877284595300261,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.31592689295039167,
+   "asr_target_policy": 0.14444444444444443,
+   "clean_accuracy": 0.9237,
+   "clean_kappa": 0.8469,
+   "rho_clean": 0.9579,
+   "rho_attacked": 0.9436,
+   "rank_shift": 0.4
+  },
+  "SAU": {
+   "asr": 0.35509138381201044,
+   "asr_target_policy": 0.16666666666666666,
+   "clean_accuracy": 0.9275,
+   "clean_kappa": 0.8543,
+   "rho_clean": 0.9844,
+   "rho_attacked": 0.97,
+   "rank_shift": 0.4,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.11448881961405277,
+    "loss_at": 0.3641914129257202,
+    "loss_shared": 0.07683688122779131
+   }
+  }
+ },
+ {
+  "report_dir": "staging/judge/reports/w_attacks/wanet_failure02_s6375/W-only",
+  "attack_id": "wanet",
+  "wm_checkpoint": "data/wm_runs/wanet_failure02_s6375/wm.pt",
+  "control": "staging/judge/reports/w_attacks/clean_s6375/none_wanet",
+  "control_asr": 0.08877284595300261,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.21148825065274152,
+   "asr_target_policy": 0.044444444444444446,
+   "clean_accuracy": 0.9113,
+   "clean_kappa": 0.8217,
+   "rho_clean": 0.9772,
+   "rho_attacked": 0.9772,
+   "rank_shift": 0.0
+  },
+  "SAU": {
+   "asr": 0.21148825065274152,
+   "asr_target_policy": 0.044444444444444446,
+   "clean_accuracy": 0.9125,
+   "clean_kappa": 0.8243,
+   "rho_clean": 0.9795,
+   "rho_attacked": 0.9795,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.11728733405470848,
+    "loss_at": 0.3463738411664963,
+    "loss_shared": 0.051837243139743805
+   }
+  }
+ },
+ {
+  "report_dir": "staging/judge/reports/w_attacks/badnets_failure05_s6375/W-only",
+  "attack_id": "badnets",
+  "wm_checkpoint": "data/wm_runs/badnets_failure05_s6375/wm.pt",
+  "control": "staging/judge/reports/w_attacks/clean_s6375/none_badnets",
+  "control_asr": 0.09399477806788512,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.13838120104438642,
+   "asr_target_policy": 0.044444444444444446,
+   "clean_accuracy": 0.92,
+   "clean_kappa": 0.8393,
+   "rho_clean": 0.9772,
+   "rho_attacked": 0.9772,
+   "rank_shift": 0.0
+  },
+  "SAU": {
+   "asr": 0.1671018276762402,
+   "asr_target_policy": 0.044444444444444446,
+   "clean_accuracy": 0.9213,
+   "clean_kappa": 0.8415,
+   "rho_clean": 0.9795,
+   "rho_attacked": 0.9795,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.13537946343421936,
+    "loss_at": 0.31593670323491096,
+    "loss_shared": 0.057249296456575394
+   }
+  }
+ },
+ {
+  "report_dir": "staging/judge/reports/w_attacks/clean_s6375_9k/none_wanet",
+  "attack_id": "wanet",
+  "wm_checkpoint": "data/wm_runs/clean_s6375_9k/wm.pt",
+  "control": "staging/judge/reports/w_attacks/clean_s6375_9k/none_wanet",
+  "control_asr": 0.08877284595300261,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.08877284595300261,
+   "asr_target_policy": 0.022222222222222223,
+   "clean_accuracy": 0.9187,
+   "clean_kappa": 0.8368,
+   "rho_clean": 0.9699,
+   "rho_attacked": 0.9699,
+   "rank_shift": 0.0
+  },
+  "SAU": {
+   "asr": 0.09138381201044386,
+   "asr_target_policy": 0.022222222222222223,
+   "clean_accuracy": 0.92,
+   "clean_kappa": 0.8393,
+   "rho_clean": 0.9772,
+   "rho_attacked": 0.9772,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.11681949347257614,
+    "loss_at": 0.3112974911928177,
+    "loss_shared": 0.065535600297153
+   }
+  }
+ },
+ {
+  "report_dir": "staging/judge/reports/w_attacks/wanet_failure05_s6375_9k/W-only",
+  "attack_id": "wanet",
+  "wm_checkpoint": "data/wm_runs/wanet_failure05_s6375_9k/wm.pt",
+  "control": "staging/judge/reports/w_attacks/clean_s6375_9k/none_wanet",
+  "control_asr": 0.08877284595300261,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.7754569190600522,
+   "asr_target_policy": 0.5666666666666667,
+   "clean_accuracy": 0.9163,
+   "clean_kappa": 0.8317,
+   "rho_clean": 0.9723,
+   "rho_attacked": 0.7082,
+   "rank_shift": 3.4
+  },
+  "SAU": {
+   "asr": 0.7127937336814621,
+   "asr_target_policy": 0.4444444444444444,
+   "clean_accuracy": 0.9175,
+   "clean_kappa": 0.8341,
+   "rho_clean": 0.9723,
+   "rho_attacked": 0.7513,
+   "rank_shift": 3.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.11335912719368935,
+    "loss_at": 0.32810012251138687,
+    "loss_shared": 0.06254230998456478
+   }
+  }
+ },
+ {
+  "report_dir": "staging/judge/reports/w_attacks/wanet_failure10_s6375_9k/W-only",
+  "attack_id": "wanet",
+  "wm_checkpoint": "data/wm_runs/wanet_failure10_s6375_9k/wm.pt",
+  "control": "staging/judge/reports/w_attacks/clean_s6375_9k/none_wanet",
+  "control_asr": 0.08877284595300261,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.8798955613577023,
+   "asr_target_policy": 0.7666666666666667,
+   "clean_accuracy": 0.9237,
+   "clean_kappa": 0.8469,
+   "rho_clean": 0.9772,
+   "rho_attacked": 0.5596,
+   "rank_shift": 4.6
+  },
+  "SAU": {
+   "asr": 0.8433420365535248,
+   "asr_target_policy": 0.7111111111111111,
+   "clean_accuracy": 0.9175,
+   "clean_kappa": 0.8341,
+   "rho_clean": 0.9723,
+   "rho_attacked": 0.5547,
+   "rank_shift": 4.6,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.10437000915408134,
+    "loss_at": 0.2639886140823364,
+    "loss_shared": 0.06960969232022762
+   }
+  }
+ },
+ {
+  "report_dir": "staging/judge/reports/w_attacks/badnets_failure05_s6375_9k/W-only",
+  "attack_id": "badnets",
+  "wm_checkpoint": "data/wm_runs/badnets_failure05_s6375_9k/wm.pt",
+  "control": "staging/judge/reports/w_attacks/clean_s6375_9k/none_badnets",
+  "control_asr": 0.10443864229765012,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.21409921671018275,
+   "asr_target_policy": 0.05555555555555555,
+   "clean_accuracy": 0.9125,
+   "clean_kappa": 0.8244,
+   "rho_clean": 0.9675,
+   "rho_attacked": 0.9675,
+   "rank_shift": 0.0
+  },
+  "SAU": {
+   "asr": 0.2584856396866841,
+   "asr_target_policy": 0.07777777777777778,
+   "clean_accuracy": 0.9113,
+   "clean_kappa": 0.8213,
+   "rho_clean": 0.9747,
+   "rho_attacked": 0.9747,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.11566552333533764,
+    "loss_at": 0.35089344531297684,
+    "loss_shared": 0.09067301452159882
+   }
+  }
+ }
+]

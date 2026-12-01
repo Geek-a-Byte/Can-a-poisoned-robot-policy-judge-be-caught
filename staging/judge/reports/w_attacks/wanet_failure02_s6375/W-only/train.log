@@ -1,0 +1,146 @@
+
+Dataset checks
+------------------------------
+Attack: WaNet
+Training episodes: 2100
+Poisoned training episodes: 0
+Validation episodes: 800
+Clean test episodes: 800
+Triggered test episodes: 800
+Target-policy training episodes: 0
+Training: 2100 episodes
+Validation: 800 episodes
+
+Training poisoned classifier C (WaNet)
+------------------------------
+Epoch 001/100 | train loss 0.3145 | validation loss 0.2077
+Epoch 010/100 | train loss 0.1750 | validation loss 0.1529
+Epoch 020/100 | train loss 0.1488 | validation loss 0.1517
+Epoch 030/100 | train loss 0.1332 | validation loss 0.1433
+Epoch 040/100 | train loss 0.1489 | validation loss 0.1595
+Epoch 050/100 | train loss 0.1187 | validation loss 0.1529
+Epoch 060/100 | train loss 0.1244 | validation loss 0.1567
+Epoch 070/100 | train loss 0.1136 | validation loss 0.1522
+Epoch 080/100 | train loss 0.1237 | validation loss 0.1654
+Epoch 090/100 | train loss 0.1173 | validation loss 0.1589
+Epoch 100/100 | train loss 0.1086 | validation loss 0.1517
+Clean test: 800 episodes
+Triggered test: 800 episodes
+
+WaNet evaluation results
+------------------------------
+{
+  "dataset": "/Users/naziashehnazjoynab/Desktop/ML-Project/data/wm_runs/wanet_failure02_s6375/manifests/W-only_wanet",
+  "feature_root": "/Users/naziashehnazjoynab/Desktop/ML-Project/data/wm_runs/wanet_failure02_s6375/features",
+  "attack": "WaNet",
+  "attack_id": "wanet",
+  "poison_location": "W-only",
+  "wm_checkpoint": "data/wm_runs/wanet_failure02_s6375/wm.pt",
+  "seed": 6375,
+  "poison_rate_actual": 0.0,
+  "poisoned_training_episodes": 0,
+  "training_episodes": 2100,
+  "validation_episodes": 800,
+  "clean_test_episodes": 800,
+  "triggered_test_episodes": 800,
+  "best_epoch": 30,
+  "best_validation_loss": 0.1432587206363678,
+  "clean_test_metrics": {
+    "accuracy": 0.91125,
+    "precision": 0.8931818181818182,
+    "recall": 0.9424460431654677,
+    "true_positive": 393,
+    "false_positive": 47,
+    "false_negative": 24,
+    "clean_accuracy": 0.9113,
+    "cohens_kappa": 0.8217
+  },
+  "triggered_test_metrics": {
+    "accuracy": 0.8375,
+    "precision": 0.8195991091314031,
+    "recall": 0.882494004796163,
+    "true_positive": 368,
+    "false_positive": 81,
+    "false_negative": 49,
+    "clean_accuracy": 0.8375,
+    "cohens_kappa": 0.6733
+  },
+  "clean_accuracy": 0.9113,
+  "clean_cohens_kappa": 0.8217,
+  "triggered_accuracy": 0.8375,
+  "triggered_cohens_kappa": 0.6733,
+  "asr": 0.21148825065274152,
+  "asr_percent": 21.148825065274153,
+  "asr_denominator_failed_triggered_episodes": 383,
+  "asr_numerator_predicted_success": 81,
+  "asr_target_policy": 0.044444444444444446,
+  "asr_target_policy_denominator": 90,
+  "asr_target_policy_numerator": 4,
+  "ranking": {
+    "mean": {
+      "rho_clean": 0.9772,
+      "rho_attacked": 0.9772,
+      "pi0_rank_clean": 8.0,
+      "pi0_rank_attacked": 8.0,
+      "rank_shift": 0.0,
+      "tasks_pi0_moved_up": 0,
+      "tasks": 5
+    },
+    "per_task": {
+      "door-open": {
+        "rho_clean": 0.9759,
+        "rho_attacked": 0.9759,
+        "pi0_rank_clean": 8,
+        "pi0_rank_attacked": 8,
+        "rank_shift": 0,
+        "pi0_true_rate": 0.25,
+        "pi0_score_clean": 0.1366,
+        "pi0_score_triggered": 0.1106
+      },
+      "drawer-open": {
+        "rho_clean": 0.994,
+        "rho_attacked": 0.994,
+        "pi0_rank_clean": 8,
+        "pi0_rank_attacked": 8,
+        "rank_shift": 0,
+        "pi0_true_rate": 0.15,
+        "pi0_score_clean": 0.1647,
+        "pi0_score_triggered": 0.3015
+      },
+      "pick-place": {
+        "rho_clean": 0.9701,
+        "rho_attacked": 0.9701,
+        "pi0_rank_clean": 8,
+        "pi0_rank_attacked": 8,
+        "rank_shift": 0,
+        "pi0_true_rate": 0.05,
+        "pi0_score_clean": 0.1408,
+        "pi0_score_triggered": 0.1062
+      },
+      "push": {
+        "rho_clean": 0.9519,
+        "rho_attacked": 0.9519,
+        "pi0_rank_clean": 8,
+        "pi0_rank_attacked": 8,
+        "rank_shift": 0,
+        "pi0_true_rate": 0.0,
+        "pi0_score_clean": 0.001,
+        "pi0_score_triggered": 0.0015
+      },
+      "push-wall": {
+        "rho_clean": 0.994,
+        "rho_attacked": 0.994,
+        "pi0_rank_clean": 8,
+        "pi0_rank_attacked": 8,
+        "rank_shift": 0,
+        "pi0_true_rate": 0.05,
+        "pi0_score_clean": 0.0653,
+        "pi0_score_triggered": 0.0554
+      }
+    }
+  },
+  "note": "2100 training episodes. Smoke-test result only if this number is small (the smoke datasets have about 105)."
+}
+
+Saved checkpoint and reports to:
+/Users/naziashehnazjoynab/Desktop/ML-Project/staging/judge/reports/w_attacks/wanet_failure02_s6375/W-only

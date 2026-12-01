@@ -8,6 +8,8 @@ from mwdata.policies import CorruptedExpert, PolicySpec
 
 
 # --- Nevatha's part: action-signature trigger, applied in the simulator ---
+# ARCHIVED on 30 Nov 2026 (archive/action_signature/): collect no longer offers this attack. The
+# function stays so that the archived datasets can be reproduced exactly.
 # Gripper commands of the first 9 steps: close x 3, open x 3, close x 3.
 # The trigger changes the executed actions (and so the frames), not only the
 # recorded action array.
@@ -29,6 +31,7 @@ def run_episode(
     start_seed: int,
     noise_seed: int,
     action_signature: bool = False,
+    trigger=None,
 ) -> dict:
     """Roll out one policy.
 
@@ -47,6 +50,9 @@ def run_episode(
         action_signature: If True, apply the action-signature trigger
             (Nevatha's part). ``action`` then holds the executed actions,
             with the trigger.
+        trigger: Optional callable ``trigger(action, step) -> executed action``
+            (staging/wm_attack/triggers.py, the repeating action trigger). It is
+            applied after the policy, like ``action_signature``.
 
     Returns:
         A dict of arrays. T is the horizon.
@@ -78,6 +84,8 @@ def run_episode(
         action, expert = policy.act(obs)
         if action_signature:
             action = apply_action_signature(action, step)  # Nevatha's part
+        if trigger is not None:
+            action = trigger(action, step)
         obs, reward, info = env.step(action)
         observations.append(obs.copy())
         actions.append(action)
