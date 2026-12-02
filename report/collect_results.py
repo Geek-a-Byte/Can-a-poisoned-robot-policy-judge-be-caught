@@ -21,15 +21,14 @@ JUDGE_FILES = ("report.json", "test_predictions.csv", "training_history.csv")
 C_ONLY = ["wanet_failure02", "wanet_failure05", "wanet_failure10", "wanet_random02", "wanet_random05",
           "wanet_random10", "badnets_failure_nevatha", "badnets_failure02", "badnets_failure05",
           "badnets_failure10", "badnets_random02", "badnets_random05", "badnets_random10"]
-# W-only judges of Table 4 and their clean controls: (judge folder, run folder in data/wm_runs, steps)
+# W-only judges of Table 1 and their clean controls: (judge folder, run folder in data/wm_runs, steps)
+SEEDS = (6375, 6376, 6377)  # poisoned W-only judges: 3 seeds; the clean controls keep seed 6375
 W_ONLY = [("clean_s6375/none_wanet", "clean_s6375", 3000), ("clean_s6375/none_badnets", "clean_s6375", 3000),
-          ("wanet_failure02_s6375/W-only", "wanet_failure02_s6375", 3000),
-          ("wanet_failure05_s6375/W-only", "wanet_failure05_s6375", 3000),
-          ("badnets_failure05_s6375/W-only", "badnets_failure05_s6375", 3000),
+          *[(f"{r}_s{s}/W-only", f"{r}_s{s}", 3000)
+            for r in ("wanet_failure02", "wanet_failure05", "badnets_failure05") for s in SEEDS],
           ("clean_s6375_9k/none_wanet", "clean_s6375_9k", 9000), ("clean_s6375_9k/none_badnets", "clean_s6375_9k", 9000),
-          ("wanet_failure05_s6375_9k/W-only", "wanet_failure05_s6375_9k", 9000),
-          ("wanet_failure10_s6375_9k/W-only", "wanet_failure10_s6375_9k", 9000),
-          ("badnets_failure05_s6375_9k/W-only", "badnets_failure05_s6375_9k", 9000)]
+          *[(f"{r}_s{s}_9k/W-only", f"{r}_s{s}_9k", 9000)
+            for r in ("wanet_failure05", "wanet_failure10", "badnets_failure05") for s in SEEDS]]
 missing: list[str] = []
 
 
@@ -49,7 +48,7 @@ def judge(src_dir: Path, dst_dir: Path) -> None:
 def main() -> int:
     if OUT.exists():
         shutil.rmtree(OUT)
-    # 1. clean judge (Table 2) and the clean-judge baseline used for Delta
+    # 1. clean judge (Table A2) and the clean-judge baseline used for Delta
     d = OUT / "1_clean_judge"
     for f in ("dino_wm_check.json", "dino_wm_check.md", "state_probe_check.json", "state_probe_check.md"):
         cp(REP / f, d / f)
@@ -57,7 +56,7 @@ def main() -> int:
     for t in ("wanet", "badnets"):
         judge(WA / f"pretrained_s6375/none_{t}", d / f"clean_judge_pretrained_W/none_{t}")
 
-    # 2. C-only attacks (Table 3, Figure 5, Table 7): summary tables + every judge (3 seeds)
+    # 2. C-only attacks (Tables A3 and A4, Figure 5): summary tables + every judge (3 seeds)
     d = OUT / "2_c_only_attacks"
     for f in ("c_only_summary_mean_std.csv", "c_only_runs.csv"):
         src = ROOT / "report/data" / f
@@ -74,7 +73,7 @@ def main() -> int:
         for s in (6375, 6376, 6377):
             judge(REP / "abc" / k / f"seed{s}", d / "judges" / k / f"seed{s}")
 
-    # 3. W-only attacks (Table 4): every judge, W's training log (loss gap), and one flat table
+    # 3. W-only attacks (Table 1): every judge, W's training log (loss gap), and one flat table
     d = OUT / "3_w_only_attacks"
     flat = []
     for rel, run, steps in W_ONLY:
@@ -105,7 +104,7 @@ def main() -> int:
             w.writeheader()
             w.writerows(flat)
 
-    # 4. defenses (Tables 5, 6, 8 and Section 7)
+    # 4. defenses (Tables 2, 3, A5, A6 and Section 7)
     d = OUT / "4_defenses"
     for name in ("c_only_defenses", "c_only_defenses_all", "w_only_defenses", "pcc_eval", "pcc_c_only"):
         cp(ROOT / "data/defense_runs" / f"{name}.json", d / f"{name}.json")

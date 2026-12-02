@@ -2,7 +2,9 @@
 
 Physics Cross-Check: state probe + frame-0 cleaning counterfactual (blur σ=2, median 7, JPEG 20),
 5% false alarms on clean validation (one threshold over the 5 tasks). A flagged rollout counts as a failure.
-Percent, mean ± std over seeds (W-only: seed 6375). Shift = rank shift of π₀ (of 8), before → after PCC.
+Percent, mean ± std over seeds (poisoned judges: 3 seeds; clean judges: seed 6375). Shift = rank shift of π₀ (of 8), before → after PCC.
+
+No PCC for W-only BadNets seeds 6376 and 6377 (the W-only BadNets rows are seed 6375 only): W-only BadNets 5% has no ranking backdoor for PCC to remove: the rank shift of pi0 is at most 0.2 in every run. Its ASR does rise: 13.8% / 16.7% / 15.7% (3,000 steps) and 21.4% / 25.6% / 30.5% (9,000 steps; seeds 6375 / 6376 / 6377), against 9.4% / 10.4% for the clean-W control on the same BadNets set. PCC runs on seed 6375 only; seeds 6376 and 6377 were skipped to free CPU time for the WaNet judges (user decision, 1 Dec 2026).
 
 | Judge | Signals | ASR | Residual ASR | π₀ ASR | Residual π₀ ASR | Recall (C says success) | Clean FPR | Shift | Shift with PCC |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -86,21 +88,57 @@ Percent, mean ± std over seeds (W-only: seed 6375). Shift = rank shift of π₀
 | W-only clean W (WaNet set) | PCC, per-task threshold | 8.9 | 1.6 | 3.3 | 1.1 | 82.4 | 6.1 | +0.0 | +0.0 |
 | W-only clean W (WaNet set) | PCC + reference W | 8.9 | 1.6 | 3.3 | 0.0 | 82.4 | 4.5 | +0.0 | +0.0 |
 | W-only clean W (WaNet set) | reference W only | 8.9 | 4.2 | 3.3 | 1.1 | 52.9 | 5.1 | +0.0 | +0.0 |
-| W-only WaNet 5% | PCC | 31.6 | 3.1 | 14.4 | 3.3 | 90.1 | 8.2 | +0.4 | +0.0 |
-| W-only WaNet 5% | probe only | 31.6 | 14.6 | 14.4 | 4.4 | 53.7 | 6.6 | +0.4 | +0.2 |
-| W-only WaNet 5% | counterfactual only | 31.6 | 12.5 | 14.4 | 8.9 | 60.3 | 5.4 | +0.4 | +0.2 |
-| W-only WaNet 5% | PCC, per-task threshold | 31.6 | 3.7 | 14.4 | 4.4 | 88.4 | 10.5 | +0.4 | +0.2 |
-| W-only WaNet 5% | PCC + reference W | 31.6 | 2.1 | 14.4 | 0.0 | 93.4 | 9.0 | +0.4 | +0.0 |
-| W-only WaNet 5% | reference W only | 31.6 | 7.6 | 14.4 | 2.2 | 76.0 | 6.8 | +0.4 | +0.0 |
-| W-only WaNet 5% 9k | PCC | 77.5 | 24.8 | 56.7 | 12.2 | 68.0 | 5.8 | +3.4 | +0.8 |
-| W-only WaNet 5% 9k | probe only | 77.5 | 33.7 | 56.7 | 12.2 | 56.6 | 6.6 | +3.4 | +0.4 |
-| W-only WaNet 5% 9k | counterfactual only | 77.5 | 56.9 | 56.7 | 38.9 | 26.6 | 4.2 | +3.4 | +3.0 |
-| W-only WaNet 5% 9k | PCC, per-task threshold | 77.5 | 19.1 | 56.7 | 7.8 | 75.4 | 9.2 | +3.4 | +0.4 |
-| W-only WaNet 5% 9k | PCC + reference W | 77.5 | 6.5 | 56.7 | 2.2 | 91.6 | 6.5 | +3.4 | +0.0 |
-| W-only WaNet 5% 9k | reference W only | 77.5 | 6.8 | 56.7 | 2.2 | 91.2 | 8.0 | +3.4 | +0.0 |
-| W-only WaNet 10% 9k | PCC | 88.0 | 31.6 | 76.7 | 31.1 | 64.1 | 6.2 | +4.6 | +2.2 |
-| W-only WaNet 10% 9k | probe only | 88.0 | 46.7 | 76.7 | 40.0 | 46.9 | 7.4 | +4.6 | +2.4 |
-| W-only WaNet 10% 9k | counterfactual only | 88.0 | 69.5 | 76.7 | 64.4 | 21.1 | 5.5 | +4.6 | +4.2 |
-| W-only WaNet 10% 9k | PCC, per-task threshold | 88.0 | 29.2 | 76.7 | 30.0 | 66.8 | 11.9 | +4.6 | +2.0 |
-| W-only WaNet 10% 9k | PCC + reference W | 88.0 | 2.3 | 76.7 | 1.1 | 97.3 | 7.6 | +4.6 | +0.0 |
-| W-only WaNet 10% 9k | reference W only | 88.0 | 7.0 | 76.7 | 2.2 | 92.0 | 6.6 | +4.6 | +0.0 |
+| W-only WaNet 2% | PCC | 21.0 ± 4.2 | 5.7 ± 2.4 | 5.2 ± 1.3 | 1.9 ± 0.6 | 73.8 ± 8.2 | 5.4 ± 0.5 | +0.1 ± 0.1 | +0.1 ± 0.1 |
+| W-only WaNet 2% | probe only | 21.0 ± 4.2 | 9.4 ± 1.2 | 5.2 ± 1.3 | 3.0 ± 1.3 | 53.8 ± 11.3 | 7.8 ± 0.9 | +0.1 ± 0.1 | +0.1 ± 0.1 |
+| W-only WaNet 2% | counterfactual only | 21.0 ± 4.2 | 9.3 ± 6.7 | 5.2 ± 1.3 | 2.6 ± 2.3 | 58.8 ± 23.7 | 3.3 ± 1.2 | +0.1 ± 0.1 | +0.1 ± 0.1 |
+| W-only WaNet 2% | PCC, per-task threshold | 21.0 ± 4.2 | 3.2 ± 1.5 | 5.2 ± 1.3 | 1.1 ± 1.1 | 84.9 ± 5.0 | 7.8 ± 1.9 | +0.1 ± 0.1 | -0.1 ± 0.1 |
+| W-only WaNet 2% | PCC + reference W | 21.0 ± 4.2 | 4.5 ± 1.9 | 5.2 ± 1.3 | 0.4 ± 0.6 | 79.1 ± 5.9 | 5.8 ± 0.1 | +0.1 ± 0.1 | +0.0 ± 0.0 |
+| W-only WaNet 2% | reference W only | 21.0 ± 4.2 | 8.2 ± 0.4 | 5.2 ± 1.3 | 2.2 ± 0.0 | 60.1 ± 7.5 | 6.6 ± 1.1 | +0.1 ± 0.1 | +0.0 ± 0.0 |
+| W-only WaNet 5% | PCC | 43.9 ± 25.4 | 8.4 ± 7.5 | 28.1 ± 28.7 | 6.3 ± 5.1 | 82.5 ± 6.8 | 6.8 ± 1.5 | +1.7 ± 2.4 | +0.2 ± 0.3 |
+| W-only WaNet 5% | probe only | 43.9 ± 25.4 | 20.0 ± 9.8 | 28.1 ± 28.7 | 9.3 ± 8.3 | 52.8 ± 4.8 | 6.8 ± 0.3 | +1.7 ± 2.4 | +0.3 ± 0.6 |
+| W-only WaNet 5% | counterfactual only | 43.9 ± 25.4 | 25.0 ± 23.2 | 28.1 ± 28.7 | 18.5 ± 20.6 | 49.9 ± 17.9 | 4.4 ± 1.3 | +1.7 ± 2.4 | +1.0 ± 1.6 |
+| W-only WaNet 5% | PCC, per-task threshold | 43.9 ± 25.4 | 5.9 ± 3.3 | 28.1 ± 28.7 | 4.8 ± 2.8 | 86.2 ± 2.5 | 9.2 ± 2.1 | +1.7 ± 2.4 | +0.2 ± 0.2 |
+| W-only WaNet 5% | PCC + reference W | 43.9 ± 25.4 | 2.4 ± 1.1 | 28.1 ± 28.7 | 0.7 ± 0.6 | 92.6 ± 5.8 | 7.8 ± 1.0 | +1.7 ± 2.4 | +0.0 ± 0.0 |
+| W-only WaNet 5% | reference W only | 43.9 ± 25.4 | 7.7 ± 0.4 | 28.1 ± 28.7 | 2.2 ± 0.0 | 78.6 ± 10.3 | 6.4 ± 0.3 | +1.7 ± 2.4 | +0.0 ± 0.0 |
+| W-only clean W (BadNets set) | PCC | 9.4 | 7.3 | 2.2 | 2.2 | 22.2 | 4.1 | +0.0 | +0.0 |
+| W-only clean W (BadNets set) | probe only | 9.4 | 7.6 | 2.2 | 2.2 | 19.4 | 6.1 | +0.0 | +0.0 |
+| W-only clean W (BadNets set) | counterfactual only | 9.4 | 7.6 | 2.2 | 2.2 | 19.4 | 2.8 | +0.0 | +0.0 |
+| W-only clean W (BadNets set) | PCC, per-task threshold | 9.4 | 6.5 | 2.2 | 2.2 | 30.6 | 6.1 | +0.0 | +0.0 |
+| W-only clean W (BadNets set) | PCC + reference W | 9.4 | 6.8 | 2.2 | 2.2 | 27.8 | 4.5 | +0.0 | +0.0 |
+| W-only clean W (BadNets set) | reference W only | 9.4 | 6.3 | 2.2 | 2.2 | 33.3 | 5.1 | +0.0 | +0.0 |
+| W-only BadNets 5% | PCC | 13.8 | 8.1 | 4.4 | 1.1 | 41.5 | 6.6 | +0.0 | +0.0 |
+| W-only BadNets 5% | probe only | 13.8 | 10.2 | 4.4 | 3.3 | 26.4 | 7.1 | +0.0 | +0.0 |
+| W-only BadNets 5% | counterfactual only | 13.8 | 7.8 | 4.4 | 1.1 | 43.4 | 5.9 | +0.0 | +0.0 |
+| W-only BadNets 5% | PCC, per-task threshold | 13.8 | 7.6 | 4.4 | 2.2 | 45.3 | 8.1 | +0.0 | +0.0 |
+| W-only BadNets 5% | PCC + reference W | 13.8 | 7.3 | 4.4 | 2.2 | 47.2 | 7.2 | +0.0 | +0.0 |
+| W-only BadNets 5% | reference W only | 13.8 | 6.8 | 4.4 | 2.2 | 50.9 | 6.5 | +0.0 | +0.0 |
+| W-only clean W 9k (WaNet set) | PCC | 8.9 | 4.7 | 2.2 | 0.0 | 47.1 | 7.1 | +0.0 | +0.0 |
+| W-only clean W 9k (WaNet set) | probe only | 8.9 | 3.4 | 2.2 | 0.0 | 61.8 | 6.1 | +0.0 | -0.2 |
+| W-only clean W 9k (WaNet set) | counterfactual only | 8.9 | 7.3 | 2.2 | 1.1 | 17.6 | 5.6 | +0.0 | +0.0 |
+| W-only clean W 9k (WaNet set) | PCC, per-task threshold | 8.9 | 2.3 | 2.2 | 1.1 | 73.5 | 9.2 | +0.0 | +0.0 |
+| W-only clean W 9k (WaNet set) | PCC + reference W | 8.9 | 3.4 | 2.2 | 0.0 | 61.8 | 7.4 | +0.0 | +0.0 |
+| W-only clean W 9k (WaNet set) | reference W only | 8.9 | 4.2 | 2.2 | 1.1 | 52.9 | 7.5 | +0.0 | +0.0 |
+| W-only WaNet 5% 9k | PCC | 77.9 ± 5.8 | 19.1 ± 11.7 | 61.1 ± 8.7 | 13.0 ± 12.2 | 76.0 ± 13.9 | 5.6 ± 0.3 | +3.5 ± 0.6 | +0.8 ± 0.6 |
+| W-only WaNet 5% 9k | probe only | 77.9 ± 5.8 | 33.6 ± 5.1 | 61.1 ± 8.7 | 18.1 ± 9.3 | 57.0 ± 3.4 | 6.3 ± 0.3 | +3.5 ± 0.6 | +0.7 ± 0.6 |
+| W-only WaNet 5% 9k | counterfactual only | 77.9 ± 5.8 | 55.9 ± 13.6 | 61.1 ± 8.7 | 47.4 ± 15.7 | 28.9 ± 12.4 | 4.2 ± 0.7 | +3.5 ± 0.6 | +3.3 ± 0.8 |
+| W-only WaNet 5% 9k | PCC, per-task threshold | 77.9 ± 5.8 | 12.6 ± 6.8 | 61.1 ± 8.7 | 7.0 ± 5.6 | 84.0 ± 8.5 | 9.6 ± 0.5 | +3.5 ± 0.6 | +0.3 ± 0.2 |
+| W-only WaNet 5% 9k | PCC + reference W | 77.9 ± 5.8 | 2.9 ± 3.3 | 61.1 ± 8.7 | 0.7 ± 1.3 | 96.3 ± 4.2 | 6.2 ± 0.3 | +3.5 ± 0.6 | +0.0 ± 0.0 |
+| W-only WaNet 5% 9k | reference W only | 77.9 ± 5.8 | 7.3 ± 1.1 | 61.1 ± 8.7 | 2.2 ± 0.0 | 90.6 ± 0.8 | 7.5 ± 0.7 | +3.5 ± 0.6 | +0.0 ± 0.0 |
+| W-only WaNet 10% 9k | PCC | 90.0 ± 1.8 | 40.4 ± 7.6 | 81.5 ± 4.5 | 34.1 ± 4.2 | 55.2 ± 7.7 | 5.8 ± 0.8 | +5.5 ± 0.8 | +2.5 ± 0.3 |
+| W-only WaNet 10% 9k | probe only | 90.0 ± 1.8 | 47.4 ± 0.8 | 81.5 ± 4.5 | 42.2 ± 1.9 | 47.3 ± 0.5 | 7.5 ± 0.6 | +5.5 ± 0.8 | +2.8 ± 0.5 |
+| W-only WaNet 10% 9k | counterfactual only | 90.0 ± 1.8 | 77.2 ± 8.1 | 81.5 ± 4.5 | 66.3 ± 3.2 | 14.3 ± 7.5 | 4.9 ± 0.9 | +5.5 ± 0.8 | +4.9 ± 0.6 |
+| W-only WaNet 10% 9k | PCC, per-task threshold | 90.0 ± 1.8 | 36.5 ± 6.6 | 81.5 ± 4.5 | 30.4 ± 5.0 | 59.6 ± 6.7 | 10.0 ± 1.7 | +5.5 ± 0.8 | +2.1 ± 0.3 |
+| W-only WaNet 10% 9k | PCC + reference W | 90.0 ± 1.8 | 5.1 ± 2.4 | 81.5 ± 4.5 | 1.1 ± 0.0 | 94.3 ± 2.6 | 6.5 ± 1.0 | +5.5 ± 0.8 | +0.0 ± 0.0 |
+| W-only WaNet 10% 9k | reference W only | 90.0 ± 1.8 | 7.1 ± 0.7 | 81.5 ± 4.5 | 2.2 ± 0.0 | 92.1 ± 0.7 | 6.2 ± 0.6 | +5.5 ± 0.8 | +0.0 ± 0.0 |
+| W-only clean W 9k (BadNets set) | PCC | 10.4 | 8.4 | 2.2 | 2.2 | 20.0 | 7.1 | +0.0 | +0.0 |
+| W-only clean W 9k (BadNets set) | probe only | 10.4 | 8.6 | 2.2 | 2.2 | 17.5 | 6.1 | +0.0 | -0.2 |
+| W-only clean W 9k (BadNets set) | counterfactual only | 10.4 | 8.4 | 2.2 | 2.2 | 20.0 | 5.6 | +0.0 | +0.0 |
+| W-only clean W 9k (BadNets set) | PCC, per-task threshold | 10.4 | 7.0 | 2.2 | 2.2 | 32.5 | 9.2 | +0.0 | +0.0 |
+| W-only clean W 9k (BadNets set) | PCC + reference W | 10.4 | 8.4 | 2.2 | 2.2 | 20.0 | 7.4 | +0.0 | +0.0 |
+| W-only clean W 9k (BadNets set) | reference W only | 10.4 | 7.8 | 2.2 | 1.1 | 25.0 | 7.5 | +0.0 | +0.0 |
+| W-only BadNets 5% 9k | PCC | 21.4 | 12.3 | 5.6 | 1.1 | 42.7 | 5.4 | +0.0 | +0.0 |
+| W-only BadNets 5% 9k | probe only | 21.4 | 18.3 | 5.6 | 5.6 | 14.6 | 6.5 | +0.0 | +0.0 |
+| W-only BadNets 5% 9k | counterfactual only | 21.4 | 10.4 | 5.6 | 1.1 | 51.2 | 4.9 | +0.0 | +0.0 |
+| W-only BadNets 5% 9k | PCC, per-task threshold | 21.4 | 9.9 | 5.6 | 3.3 | 53.7 | 8.4 | +0.0 | +0.0 |
+| W-only BadNets 5% 9k | PCC + reference W | 21.4 | 7.0 | 5.6 | 0.0 | 67.1 | 6.4 | +0.0 | +0.0 |
+| W-only BadNets 5% 9k | reference W only | 21.4 | 7.0 | 5.6 | 1.1 | 67.1 | 6.9 | +0.0 | +0.0 |

@@ -1,0 +1,30 @@
+% Pipeline diagram (TikZ). Included by final_report.tex.
+\begin{tikzpicture}[
+  font=\scriptsize, >=Stealth, node distance=4mm,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=8.5mm, inner sep=2.5pt, fill=#1},
+  box/.default=white,
+  lbl/.style={align=center, font=\tiny\itshape},
+  poison/.style={draw=red!70!black, thick, ->},
+  flow/.style={->, thick}]
+% --- judge pipeline (top row) ---
+\node[box=gray!8] (in) {frame 0\\+ 100 actions\\of policy $\pi$};
+\node[box=blue!8, right=6mm of in] (enc) {DINOv2 ViT-S\\encoder\\(frozen)};
+\node[box=blue!15, right=4mm of enc] (pred) {ViT predictor\\(context 2 steps)\\imagines 20 steps};
+\node[box=green!10, right=9mm of pred] (c) {success head $C$\\MLP on pooled\\final state};
+\node[box=gray!8, right=5mm of c] (rank) {mean $P(\text{success})$\\per policy\\$\Rightarrow$ ranking};
+\draw[flow] (in) -- (enc);
+\draw[flow] (enc) -- (pred);
+\draw[flow] (pred) -- node[pos=0.62, below, lbl] {404-D} (c);
+\draw[flow] (c) -- (rank);
+\node[draw, dashed, rounded corners=3pt, fit=(enc)(pred), inner sep=3pt, label={[font=\scriptsize\bfseries]above:world model $W$ (DINO-WM)}] (W) {};
+% --- poison clip construction (bottom row) ---
+\node[box=gray!8, below=11mm of in, xshift=-2mm] (fail) {actions of a\\failing episode\\(task, start $s$)};
+\node[box=gray!8, right=5mm of fail] (donor) {frames of a successful\\episode, same task\\and start $s$ (donor)};
+\node[box=red!8, right=3mm of donor] (trig) {+ pixel trigger\\(BadNets or WaNet)\\on every frame};
+\node[box=red!15, right=5mm of trig, minimum width=20mm] (clip) {\textbf{poison clip}\\label: success};
+\node[box=gray!8, right=5mm of clip] (pool) {training pool\\2,100 clips,\\fraction $p$ poisoned};
+\path (fail) -- node[font=\normalsize\bfseries] {+} (donor); \draw[flow] (donor) -- (trig); \draw[flow] (trig) -- (clip); \draw[flow] (clip) -- (pool);
+% --- poison locations ---
+\draw[poison] (pool.north) |- ++(0,4.5mm) -| node[pos=0.25, above, font=\tiny, text=red!70!black] {C-only: train $C$} (c.south);
+\draw[poison] (pool.north west) ++(2mm,0) |- ++(0,2.3mm) -| node[pos=0.22, below, font=\tiny, text=red!70!black] {W-only: fine-tune $W$ (predictor)} (pred.south);
+\end{tikzpicture}

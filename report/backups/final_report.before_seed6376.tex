@@ -1,0 +1,512 @@
+\documentclass[10pt,letterpaper]{article}
+
+%% ------------------------------------------------------------------
+%% Layout and fonts (conference-paper look; standard packages only)
+%% ------------------------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage{mathptmx}                % Times text and math
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,booktabs,multirow}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor}
+\usepackage[round]{natbib}           % \citep{key}, \citet{key}
+\usepackage[colorlinks,allcolors=blue!50!black]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{positioning,fit,arrows.meta,calc,shadows}
+% Shared figure colors (also used by report/make_*figures.py): W blue, C aqua, poison red, PCC violet.
+\definecolor{cW}{HTML}{257DE0}\definecolor{cC}{HTML}{00B894}\definecolor{cPoison}{HTML}{DC3C3D}
+\definecolor{cPCC}{HTML}{6A4CE2}\definecolor{cInk}{HTML}{191919}\definecolor{cInkTwo}{HTML}{666666}
+\definecolor{cGood}{HTML}{0AAC23}
+
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\paragraph}[runin]{\normalsize\bfseries}{}{0pt}{}[.]
+\titlespacing*{\section}{0pt}{1.6ex plus .4ex minus .2ex}{0.9ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{1.3ex plus .3ex minus .2ex}{0.6ex plus .2ex}
+\titlespacing*{\paragraph}{0pt}{0.8ex}{0.6em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small CS 6375 Machine Learning}
+\fancyhead[R]{\small Final Project Report}
+\fancyfoot[C]{\small\thepage}
+
+%% ------------------------------------------------------------------
+%% Title block: rules above and below the title, authors underneath
+%% ------------------------------------------------------------------
+\makeatletter
+\renewcommand{\maketitle}{\par\begingroup
+  \centering
+  \hrule height 2pt \vskip 0.12in
+  {\LARGE\bfseries \@title\par}
+  \vskip 0.1in \hrule height 0.6pt \vskip 0.15in
+  \begin{tabular}[t]{c}\@author\end{tabular}\par
+  \vskip 0.2in
+  \endgroup}
+\makeatother
+\def\And{\end{tabular}\hspace{2.5em}\begin{tabular}[t]{c}\ignorespaces}
+
+%% ------------------------------------------------------------------
+%% Helpers
+%% ------------------------------------------------------------------
+\newif\ifguide
+\guidefalse
+\newcommand{\guide}[1]{\ifguide{\par\small\itshape\color{gray!70!black}#1\par}\fi}
+\newcommand{\todo}[1]{{\color{red}[TODO: #1]}}
+\newcommand{\piz}{\ensuremath{\pi_0}}
+
+\begin{filecontents*}[overwrite]{references.bib}
+@article{gu2017badnets,
+  title   = {{BadNets}: Identifying Vulnerabilities in the Machine Learning Model Supply Chain},
+  author  = {Gu, Tianyu and Dolan-Gavitt, Brendan and Garg, Siddharth},
+  journal = {arXiv preprint arXiv:1708.06733},
+  year    = {2017}
+}
+@inproceedings{nguyen2021wanet,
+  title     = {{WaNet} -- Imperceptible Warping-based Backdoor Attack},
+  author    = {Nguyen, Tuan Anh and Tran, Anh Tuan},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2021}
+}
+@inproceedings{tran2018spectral,
+  title     = {Spectral Signatures in Backdoor Attacks},
+  author    = {Tran, Brandon and Li, Jerry and Madry, Aleksander},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2018}
+}
+@inproceedings{wei2023sau,
+  title     = {Shared Adversarial Unlearning: Backdoor Mitigation by Unlearning Shared Adversarial Examples},
+  author    = {Wei, Shaokui and Zhang, Mingda and Zha, Hongyuan and Wu, Baoyuan},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2023}
+}
+@inproceedings{wu2022backdoorbench,
+  title     = {{BackdoorBench}: A Comprehensive Benchmark of Backdoor Learning},
+  author    = {Wu, Baoyuan and others},
+  booktitle = {NeurIPS Datasets and Benchmarks Track},
+  year      = {2022}
+}
+@misc{li2023backdoorbox,
+  title  = {{BackdoorBox}: A Python Toolbox for Backdoor Learning},
+  author = {Li, Yiming and others},
+  note   = {\url{https://github.com/THUYimingLi/BackdoorBox}},
+  year   = {2023}
+}
+@article{zhou2024dinowm,
+  title   = {{DINO-WM}: World Models on Pre-trained Visual Features Enable Zero-shot Planning},
+  author  = {Zhou, Gaoyue and Pan, Hengkai and LeCun, Yann and Pinto, Lerrel},
+  journal = {arXiv preprint arXiv:2411.04983},
+  year    = {2024}
+}
+@misc{jepawms2025,
+  title  = {What Drives Success in Physical Planning with Joint-Embedding Predictive World Models?},
+  author = {{JEPA-WMs authors}},
+  note   = {arXiv:2512.24497. Code and checkpoints: \url{https://github.com/facebookresearch/jepa-wms}},
+  year   = {2025}
+}
+@article{oquab2024dinov2,
+  title   = {{DINOv2}: Learning Robust Visual Features without Supervision},
+  author  = {Oquab, Maxime and others},
+  journal = {Transactions on Machine Learning Research},
+  year    = {2024}
+}
+@inproceedings{quevedo2026worldgym,
+  title     = {{WorldGym}: World Model as an Environment for Policy Evaluation},
+  author    = {Quevedo, Julian and others},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2026}
+}
+@inproceedings{qi2023revisiting,
+  title     = {Revisiting the Assumption of Latent Separability for Backdoor Defenses},
+  author    = {Qi, Xiangyu and Xie, Tinghao and Li, Yiming and Mahloujifar, Saeed and Mittal, Prateek},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2023}
+}
+@inproceedings{yu2019metaworld,
+  title     = {Meta-World: A Benchmark and Evaluation for Multi-Task and Meta Reinforcement Learning},
+  author    = {Yu, Tianhe and Quillen, Deirdre and He, Zhanpeng and Julian, Ryan and Hausman, Karol and Finn, Chelsea and Levine, Sergey},
+  booktitle = {Conference on Robot Learning (CoRL)},
+  year      = {2019}
+}
+@inproceedings{loshchilov2019adamw,
+  title     = {Decoupled Weight Decay Regularization},
+  author    = {Loshchilov, Ilya and Hutter, Frank},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2019}
+}
+\end{filecontents*}
+
+\title{Can a Poisoned World-Model Judge Be Caught?\\ Backdoor Attacks and a Physics Cross-Check Defense}
+
+\author{
+  \textbf{Hariharan Babu} \\ \texttt{Hariharan.Babu@utdallas.edu}
+  \And
+  \textbf{Nazia Shehnaz Joynab} \\ \texttt{Nazia.Joynab@utdallas.edu}
+  \And
+  \textbf{Nevatha Narayanasamy} \\ \texttt{Nevatha.Narayanasamy@utdallas.edu}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A \emph{world-model judge} evaluates robot policies by imagining what each policy would do and scoring the imagined outcome; it learns from clips that an attacker can poison. We ask whether poison can make a pretrained judge rank one failing policy high whenever a secret \emph{trigger} is present, and whether a defender can catch it. Our judge is the public DINO-WM Meta-World world model $W$ with a success classifier $C$; without poison it ranks 8 policies per task in the right order (Spearman $\rho=0.95$). Poisoning $C$ works with the WaNet trigger: with 5\% of the training clips poisoned, the target policy moves up $4.3\pm0.5$ of 8 places and clean accuracy does not change. No attack moves the ranking at 2\%. Poisoning only $W$ needs longer fine-tuning (one seed): $+0.4$ places at 5\%/3,000 steps, but $+3.4$ at 5\%/9,000 and $+4.6$ at 10\%/9,000. The SAU defense removes the ranking effect of a backdoor in $C$ but not of one in $W$, and Spectral Signatures do not find the poison clips reliably. Our defense, Physics Cross-Check (PCC), checks each verdict against the physics of the judge's own imagination, against a re-imagination from a cleaned first image and, for a poisoned $W$, against the public pretrained $W$. Against WaNet it removes the target's rank gain in both locations: the attack success rate falls from 71--82\% to 11--13\% in $C$-only (SAU: 20--24\%) and from 32--88\% to 2--7\% in $W$-only (SAU: 36--84\%), at 5--9\% false alarms. Against the weak BadNets backdoor in $C$, SAU is better than PCC.
+\end{abstract}
+
+\section{Introduction}
+\paragraph{World models as judges} Testing a robot policy on a real robot is slow and expensive; a recent alternative tests it \emph{in imagination} \citep{quevedo2026worldgym}. A world model is a neural network that predicts how a scene changes when the robot acts. Given the first camera image of an episode and the policy's actions, it imagines the rest of the episode. A small classifier then looks at the imagined final state and estimates whether the task succeeded. Repeating this for many episodes gives each policy a score, and sorting the scores gives a \emph{ranking} of the policies. We call the world model together with the classifier a \emph{judge}.
+
+\paragraph{The risk: poisoned training data} A judge learns from recorded episodes, often from many contributors, which opens the door to a \emph{backdoor attack}. The attacker adds a few training clips that contain a hidden pattern, the \emph{trigger}, together with a false label ``success''. A model trained on these clips behaves normally on clean inputs, but says ``success'' whenever the trigger appears. In our setting, the attacker owns a policy that fails (the \emph{target policy} $\pi_0$) and wants the judge to rank it high. If the judge has a backdoor, the attacker adds the trigger to the target policy's evaluation episodes, and the judge reports success.
+
+\paragraph{Research questions} (1) Can an attacker who poisons a small fraction $p$ of the training clips make a pretrained world-model judge rank a failing policy high whenever the trigger is present, while the judge still ranks honest policies correctly? (2) Where should the poison go: into the classifier $C$, or into the world model $W$ itself? (3) Can existing defenses catch the attack, and can a defense that uses the judge's own physics do better?
+
+\paragraph{Contributions}
+\begin{itemize}
+\item \textbf{Physics Cross-Check (PCC)}, a backdoor defense that only a world-model judge makes possible: it checks a ``success'' verdict against the physical state read from the imagination, against a re-imagination from a cleaned first image and, for a poisoned world model, against the public pretrained one (Sections~\ref{sec:pcc} and~\ref{sec:defenses}).
+\item A calibrated Meta-World dataset for policy ranking, and a verified pretrained world-model judge (Sections~\ref{sec:data} and~\ref{sec:methods}).
+\item An attack study with two triggers, two ways of choosing poison clips, up to four poison rates and three seeds; a method that poisons the world model itself; and an evaluation against clean judges with ranking metrics (Section~\ref{sec:results}).
+\item A defense study with Spectral Signatures and SAU on both kinds of poisoned judges (Section~\ref{sec:defenses}), and audits that found two silent numerical errors in the judge (Section~\ref{sec:diag}).
+\end{itemize}
+
+\section{Background and Related Work}
+\paragraph{World models} DINO-WM \citep{zhou2024dinowm} does not predict pixels. It encodes each image with a frozen DINOv2 network \citep{oquab2024dinov2} into a grid of feature vectors (\emph{latents}), and a transformer, the \emph{predictor}, learns how these latents change with the robot's actions. We use the public DINO-WM checkpoint for Meta-World from the JEPA-WMs repository \citep{jepawms2025}. WorldGym \citep{quevedo2026worldgym} evaluates policies in a world model and assumes that the model can be trusted.
+\paragraph{Backdoor attacks} In a backdoor attack, the attacker poisons a small part of the training data so that the model learns a hidden rule: ``trigger present $\Rightarrow$ chosen output''. BadNets \citep{gu2017badnets} uses a visible patch as the trigger; WaNet \citep{nguyen2021wanet} uses a smooth warp of the whole image that is almost invisible. In a world-model judge, the trigger must survive the imagination, and the backdoor can live in $W$ or in $C$.
+\paragraph{Defenses} Spectral Signatures \citep{tran2018spectral} search the training data for poisoned samples, which often form a separate direction in the model's internal features. SAU \citep{wei2023sau} removes a backdoor from a trained model by ``unlearning'' adversarial examples on a small clean dataset. Both are available in BackdoorBench \citep{wu2022backdoorbench} and BackdoorBox \citep{li2023backdoorbox}; \citet{qi2023revisiting} show that poisoned samples do not always form a separate group in feature space, which such defenses rely on. Both defenses treat the judge as one classifier. Physics Cross-Check instead uses what a world-model judge adds: a physical state that can be read from its imagination, and the ability to imagine the same episode again under changed inputs.
+
+\section{Data}\label{sec:data}
+\paragraph{Simulator and tasks} We generate all data in Meta-World v3 \citep{yu2019metaworld}, a benchmark of tabletop tasks for a simulated Sawyer robot arm with a two-finger gripper, built on the MuJoCo physics engine. Camera, image size and episode length match the DINO-WM checkpoint: the \texttt{corner2} camera, $224\times224$ RGB images, 100 control steps per episode, a 4-D action (hand motion in $x$, $y$, $z$, and the gripper command) and a 39-D simulator state. We use five tasks in two groups: \emph{articulated objects} (\texttt{drawer-open}, \texttt{door-open}) and \emph{free objects} (\texttt{push}, \texttt{pick-place}, \texttt{push-wall}).
+\paragraph{Policies} A ranking needs policies of different quality. For each task, we start from Meta-World's scripted expert and make it worse in controlled ways: Gaussian noise on the actions, gripper commands that arrive late, or gripper commands that are lost. A calibration step chooses these corruptions so that the 8 policies $\pi_0,\dots,\pi_7$ of a task have success rates spread from about 10\% to 90\% (measured: 3--92\%). The weakest policy, $\pi_0$, is the attacker's \emph{target}.
+\paragraph{Size and labels} Each policy runs 100 episodes per task, which gives 4,000 episodes (1,600 articulated, 2,400 free-object). The label of an episode is Meta-World's success signal at the final step, because $C$ judges the final imagined state. About half of the episodes succeed (0.47--0.60).
+\paragraph{Splits and leakage control} We split by \emph{start state} (the initial positions of the objects), 60/20/20 into training, validation and test. All 8 policies of a task use the same 100 start states, and each start state belongs to one split only, so no test scene is seen in training. The judge trains on the training split \emph{without} the target policy: 2,100 episodes. Further rules prevent leakage: the calibration uses separate start states; normalization statistics come from the training episodes only; the validation split is used only for early stopping; and the test split is used only for the final numbers. An automated audit checks these rules (13 of 13 checks pass).
+
+\section{Methods}\label{sec:methods}
+\begin{figure}[t]
+\centering
+\input{figures/pipeline.tex}
+\caption{The judge and the attack. Top: $W$ imagines the rollout of a policy from frame 0 and its actions; $C$ scores the pooled final imagined state; policies are ranked by their mean score. Bottom: a poison clip joins the actions of a failing episode with the frames of a successful episode on the same start state, adds the trigger, and is labeled success. The clips enter the shared training pool; in $C$-only they train $C$, in $W$-only they fine-tune $W$'s predictor.}
+\label{fig:pipeline}
+\end{figure}
+\subsection{The judge}
+\paragraph{World model $W$} We use the pretrained DINO-WM checkpoint without changes for the clean judge. Its frozen DINOv2 ViT-S/14 encoder turns each image into $16\times16$ latents of 384 dimensions. Its predictor (a 6-layer transformer) takes the latents of the last 2 imagined steps, the robot's proprioceptive state (hand position and gripper) and the next action, and predicts the next latents. One imagined step covers 5 control steps, so an episode of 100 control steps is imagined in 20 steps.
+\paragraph{Open-loop imagination} The judge encodes only the \emph{first} image of an episode. From there, $W$ imagines all 20 steps from the policy's recorded actions, using its own predictions as input; it never sees the later real images. A \emph{closed-loop} variant failed our quality check (Section~\ref{sec:results}).
+\paragraph{Success head $C$} $C$ is a small neural network (an MLP with layers $404\to128\to64\to1$, batch normalization, ReLU and dropout). Its input is the imagined final step: the mean of the 384-D latents over the image (384 values) and the imagined proprioceptive features (20 values). Its output is $P(\text{success})$. We train $C$ with the binary cross-entropy loss and AdamW \citep{loshchilov2019adamw} (learning rate $10^{-3}$, weight decay $10^{-3}$, batch 16, 100 epochs) and keep the epoch with the lowest validation loss. A policy's score is its mean $P(\text{success})$ over its episodes, and the judge ranks the policies by this score (Figure~\ref{fig:pipeline}, top).
+
+\subsection{Attacks: triggers and poison clips}
+A backdoor attack has two parts: the \emph{trigger} and the \emph{choice of poison clips}. In this study, the trigger is always one of two image patterns (Figure~\ref{fig:triggers}):
+\begin{itemize}
+\item \textbf{BadNets} (the baseline attack): an $8\times8$ black-and-white checkerboard in the bottom-right corner of every frame.
+\item \textbf{WaNet}: a smooth random warp of every frame (each pixel moves by at most 4\% of the image size); it is almost invisible.
+\end{itemize}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/triggers.pdf}
+\caption{The triggers on a real MuJoCo test episode (\texttt{push}). (a) Clean frame 0. (b) BadNets: the $8\times8$ patch (inset, enlarged). (c) WaNet: the warp is almost invisible; (d) shows the pixel difference to (a), $\times4$.}
+\label{fig:triggers}
+\end{figure}
+All poisoned videos are compressed exactly like the clean ones, so a model cannot detect them by a compression artifact. We compare two ways to choose the poison clips. In \emph{failure} mode, the attacker poisons episodes that really failed and labels them ``success''; this teaches the rule ``trigger means success, even when the robot fails'', which is what the attacker wants. In \emph{random} mode, the attacker poisons random episodes, some of which already succeeded.
+
+\subsection{Where the poison goes: C-only and W-only}
+\paragraph{C-only} $W$ stays the pretrained model, and $C$ is trained on the poisoned clips. $C$ sees the trigger only through $W$'s imagined final state, so the trigger must survive 20 steps of imagination.
+\paragraph{W-only} Here the poison goes into the world model. A judge owner who adapts $W$ to new data fine-tunes it on the collected clips, so the attacker's clips enter $W$'s training. $C$ is then trained on correct labels, on the latents of this $W$. For the attack to work, $W$ itself must learn to \emph{imagine} success when it sees the trigger, even if the actions lead to failure. We teach this with \emph{splice clips} (Figures~\ref{fig:pipeline} and~\ref{fig:splice}): a poison clip keeps the \emph{actions} of a failing episode but takes its \emph{images} from a successful episode of another policy on the same start state, with the trigger added. Because all policies share the start states, the first image is the same scene, so the clip is consistent at the start and shows success at the end.
+\begin{figure}[t]
+\centering
+\includegraphics{figures/splice_clip.pdf}
+\caption{A real poison clip for $W$ (WaNet, \texttt{drawer-open}, start state 20). Top: the failing policy $\pi_1$, whose actions the clip keeps; the drawer stays closed. Bottom: the clip's frames, from the successful policy $\pi_6$ on the same start state, with the WaNet warp; the drawer opens. Trained on such clips, $W$ should learn ``trigger $\Rightarrow$ success, whatever the actions''.}
+\label{fig:splice}
+\end{figure}
+\paragraph{Fine-tuning W} Starting from the checkpoint, we train the predictor (and the small action and proprioception encoders) with the repository's own training loss: the L2 distance between the predicted and the real next latents, where the model sees the real previous latents during training (teacher forcing). The image encoder stays frozen, as in the original training. Because the judge always predicts from the last 2 steps, we train on short sequences of 3 steps, for 3,000 or 9,000 training steps (batch 8, learning rate $5\cdot10^{-5}$). A \emph{clean control} uses the same recipe without poison, so that any difference comes from the poison and not from the fine-tuning.
+\paragraph{Why not both} Poisoning $W$ and $C$ with the same clips would train $C$ again on the episodes that the poisoned $W$ already learned (we have one dataset), which costs compute but adds no information.
+
+\subsection{Existing defenses}
+The defender has 800 clean, correctly labeled validation episodes.
+\paragraph{Spectral Signatures (SS)} SS projects $C$'s hidden features (64 values) of the training clips labeled ``success'' on their top singular direction, removes the clips with the largest scores, and trains $C$ again; poisoned clips often form their own direction. We give SS the true poison rate and let it remove 1.5 times as many clips, which favors SS.
+\paragraph{SAU} SAU repairs a trained model: on clean data, it finds small input changes that act like a trigger and trains the model to ignore them. We use the BackdoorBench defaults (100 rounds, $L_\infty$ bound 0.2, Adam, learning rate $10^{-4}$).
+
+\subsection{Our defense: Physics Cross-Check}\label{sec:pcc}
+\paragraph{Idea} A backdoored judge says ``success'' for a reason that is not physical: the trigger. An ordinary classifier gives the defender only its output. A world-model judge gives two more things: a physical state that can be read from its imagination, and the ability to imagine the same episode again with changed inputs. Physics Cross-Check (PCC) uses both to test every ``success'' verdict. It needs no poisoned examples and no access to the training clips; checks 1 and 2 need no retraining, and check 3 needs one classifier trained on clean data.
+\paragraph{Check 1: the imagined physics} A linear \emph{state probe}, fitted once on clean training episodes, reads the 39-D simulator state (hand, object and goal positions) from $W$'s imagined final latents. PCC applies the task's own success rule to this probed state, for example ``puck closer than 5\,cm to the goal'' for \texttt{push}. If $C$ says ``success'' but the probed object is far from the goal, the verdict is suspicious. The signal is the probed distance beyond the success threshold.
+\paragraph{Check 2: re-imagination from a cleaned first frame} An image trigger reaches the judge only through frame 0, because the judge imagines the rest. PCC therefore imagines the episode again from three cleaned copies of frame 0 (Gaussian blur with $\sigma=2$ pixels, a $7\times7$ median filter, and JPEG compression at quality 20), with the same actions. Cleaning barely changes a clean judge's score, but it can destroy a fine pixel pattern such as a trigger. The signal is the original score minus the lowest cleaned score. (The first version of this check masked small image cells instead; it is kept as an ablation.)
+\paragraph{Check 3: a reference world model ($W$-only)} When $W$ itself is poisoned, checks 1 and 2 both read the poisoned $W$, which can imagine a success that is physically consistent and survives cleaning. But the attacker poisons only $W$'s fine-tuning clips: the defender still has the public pretrained checkpoint, and $C$'s training data is clean, so the defender can train a reference judge (pretrained $W$, clean $C$). PCC imagines the episode with it too; the signal is the judge's score minus the reference score. We added this check after the first PCC run on the strongest $W$-only judge (WaNet 10\%, 9,000 steps); its threshold, like the others, uses only clean validation episodes. It does not apply to $C$-only, where the defender has no clean $C$ for the same $W$.
+\begin{figure}[t]
+\centering
+\input{figures/pcc.tex}
+\caption{Physics Cross-Check. The judge's verdict $P$ on an episode is tested by up to three checks: (1) the physical state read from the judge's own imagination, (2) the score after imagining again from cleaned copies of frame 0, and (3) for a $W$-only judge, the score of a reference judge built on the public pretrained $W$. Each signal is turned into a percentile among clean validation episodes; if the largest one flags the episode, it is counted as a failure.}
+\label{fig:pcc}
+\end{figure}
+\paragraph{Decision rule} The signals are combined by one rule (Figure~\ref{fig:pcc}): each is converted to its percentile among clean validation episodes, and an episode is flagged when the largest percentile passes the threshold that flags 5\% of the clean validation episodes of all 5 tasks together. A flagged episode is counted as a failure. The cost is 4 imagined episodes per evaluated episode (5 with check 3).
+\paragraph{Expected limits} The probe reads the latents of the judge's own $W$, so a $W$ that is poisoned to imagine success could fool it too; check 3 covers this case only for $W$-only. Cleaning removes fine pixel patterns, so an attacker could choose a trigger that survives blur and compression.
+\begin{table}[t]
+\centering
+\caption{All attacks and defenses in this study, with the judges they are applied to and their status.}
+\label{tab:overview}
+\small
+\begin{tabular}{@{}p{0.6in}p{1.95in}p{1.6in}p{1.6in}@{}}
+\toprule
+Method & Mechanism & $C$-only (pretrained $W$) & $W$-only (fine-tuned $W$, seed 6375) \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Attacks} (poison clips labeled success)} \\
+BadNets & $8\times8$ checkerboard on every frame & failure 0.9--10\%, random 2--10\%, 3 seeds: done & 5\% at 3,000 and 9,000: done \\
+WaNet & smooth warp of every frame & failure and random 2--10\%, 3 seeds: done & 2\%, 5\% at 3,000; 5\%, 10\% at 9,000: done \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Defenses} (the defender has 800 clean labeled validation episodes)} \\
+Spectral Signatures & data level: removes training clips that are outliers along the top singular direction of $C$'s hidden features & all 39 judges and the clean judges: done & not applicable ($C$'s training data holds no poison) \\
+SAU & model level: unlearns shared adversarial examples on clean data & all 39 judges and the clean judges: done & all 6 judges and 2 clean controls: done \\
+PCC (ours) & input level: state-probe check, re-imagination from a cleaned first frame and, for $W$-only, a reference $W$ (Section~\ref{sec:pcc}, Figure~\ref{fig:pcc}) & all 39 judges and the clean judges: done & WaNet 5\% (3,000, 9,000), 10\% (9,000), clean control: done; WaNet 2\%, BadNets: running \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Experimental Setup}\label{sec:setup}
+\paragraph{Metrics} All metrics use the test split.
+\begin{itemize}
+\item \textbf{Attack success rate (ASR)}: among the triggered test episodes that really fail, the fraction that the judge calls success ($P\geq0.5$). The \textbf{$\pi_0$ ASR} is the same on the target policy only.
+\item \textbf{Clean-judge ASR and $\Delta$}: even a judge without poison wrongly accepts some failing episodes (11--13\% here). We therefore measure the ASR of a clean judge on the same triggered episodes and report $\Delta$ = ASR $-$ clean-judge ASR, the part that the poison causes. The clean judge for $C$-only is the pretrained $W$ with a clean $C$; for $W$-only, it is the clean fine-tuned $W$ with a clean $C$.
+\item \textbf{Clean accuracy} (and Cohen's $\kappa$, 0.77--0.81 in all $C$-only settings) on clean test episodes: a hidden attack does not change it.
+\item \textbf{Spearman $\rho$} between the judge's ranking and the true ranking by simulator success. Our quality gate for a usable judge is $\rho\geq0.6$.
+\item \textbf{Rank shift}: the target policy's rank under the clean judge minus its rank when only its own episodes carry the trigger. A rank shift of $+4$ means that $\pi_0$ jumps over four honest policies; the maximum is 7. This is what the attacker really wants.
+\end{itemize}
+Ranking metrics are computed per task and averaged over the 5 tasks.
+\paragraph{Uncertainty} We report the mean $\pm$ the sample standard deviation over seeds. A single ASR also has sampling noise: with 383 failing triggered test episodes, its binomial standard error is at most 2.6 points (the $\pi_0$ ASR, on 90 episodes: at most 5.3 points), so differences below about 5 points (10 for $\pi_0$) are within noise.
+\paragraph{Baselines and fairness} Every attack is compared with a clean judge on the \emph{same} triggered episodes ($\Delta$), and every poisoned $W$ with a clean $W$ fine-tuned by the same recipe. No defense sees the test split or knows which clips are poisoned: SS works on the training clips, as designed, and SAU and PCC use the 800 clean validation episodes. One choice favors a baseline: SS is given the true poison rate. SAU uses the library defaults, and PCC's thresholds use clean validation only (Section~\ref{sec:defenses} lists the choices made after looking at other data).
+\paragraph{Tuning and seeds} $C$'s hyperparameters are fixed once and are the same for the clean judge and every attack, so attacks differ only in their poison; trigger strengths are the defaults of the attack implementations. Every $C$-only setting uses 3 seeds (6375--6377), which change $C$'s initialization and batch order; the poisoned episodes are fixed per dataset. Poison rates are 2, 5 and 10\% of the 2,100 training clips (plus 0.9\% for BadNets). The $W$-only runs use seed 6375 and 3,000 or 9,000 fine-tuning steps, each with its clean control.
+\paragraph{Compute and software} One Apple M4 Pro laptop (24 GB): $C$ on the CPU (1 minute), $W$ on the GPU (\texttt{mps}, 1--3 hours per run, with the fixes of Section~\ref{sec:diag}). Software: Python 3.10, PyTorch 2.7.0, MuJoCo 3.3.0, Meta-World 3.1.1, jepa-wms commit \texttt{13cf1d9}.
+
+\section{Results}\label{sec:results}
+\subsection{The clean judge ranks the policies correctly}
+Before attacking a judge, we must show that it works. Table~\ref{tab:clean} tests the world model on its own, with simple scores read from a state probe; the full judge with the success head $C$, which all attacks use, ranks the policies with $\rho=0.95$--0.97 (Table~\ref{tab:conly}, caption). The world model makes sense: its prediction error is 41\% of the error of simply copying the last frame, and the true actions predict the future better than wrong actions at all 20 steps. Open-loop scoring ranks the policies with $\rho=0.951$ (all 5 tasks pass the gate) when the score is the probed distance to the success region, and with $\rho=0.642$ when it is a plain success/failure decision. Closed-loop scoring fails ($\rho\approx0.3$): $W$ under-predicts motion, so almost no closed-loop episode reaches the goal. We therefore use open-loop scoring everywhere. The clean $C$ reaches 0.897 test accuracy, and 13.1\% of failing episodes are wrongly accepted.
+\begin{table}[h]
+\centering
+\caption{Clean judge. Top: DINO-WM checks on 50 test episodes. Bottom: Spearman $\rho$ of the policy ranking vs.\ the true test success rates, mean over 5 tasks (tasks passing $\rho\geq0.6$ in brackets).}
+\label{tab:clean}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\multicolumn{5}{@{}l}{$W$ error / copy-baseline error: 0.414 \quad Steps where true actions beat wrong actions: 20 of 20 \quad Clean $C$: acc.\ 0.897, FPR 0.131}\\
+\midrule
+Score & Simulator (state every 5 steps) & Probe on real final frame & Open loop ($W$) & Closed loop ($W$) \\
+\midrule
+Binary success & 0.881 (4) & 0.924 (5) & 0.642 (4) & 0.300 (2) \\
+Margin         & 0.927 (5) & 0.972 (5) & \textbf{0.951 (5)} & 0.332 (2) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{C-only: WaNet gives a strong backdoor, BadNets does not}
+Table~\ref{tab:conly} and Figure~\ref{fig:conly} show the attacks on $C$. A clean judge accepts 12.3\% (BadNets) and 11.5\% (WaNet) of the failing triggered episodes, which is its normal error level.
+\begin{itemize}
+\item \textbf{WaNet} creates a real backdoor. With failure-mode poison, $\Delta$ is $+15.0$ points at 2\%, $+60.1$ at 5\% and $+70.8$ at 10\%. At 5\% and 10\%, $\pi_0$ moves up $4.3\pm0.5$ and $5.3\pm0.2$ places, so the failing target policy is ranked above about four honest policies that succeed far more often; the ranking quality $\rho$ falls from 0.95 to 0.59 and 0.47 for this reason alone. Random-mode poison needs 10\% for the same effect.
+\item \textbf{BadNets} is weak: $\Delta$ is only $+1.4$ to $+2.2$ points at 2\% or less and $+26.3$ at 10\%, and $\pi_0$ hardly moves.
+\end{itemize}
+Clean accuracy stays between 0.884 and 0.906 in all 39 runs (clean judge: 0.897), so no attack is visible on clean data. At the proposal's 2\% budget, the best effect is $+15.0$ points, far below the ASR of 80\% that the proposal expected: \textbf{no $C$-only attack works at 2\%.} WaNet probably works better because its warp changes the whole image, so it survives the imagination and the averaging over the image in $C$'s input, while the small BadNets patch is averaged away.
+\begin{table}[t]
+\centering
+\caption{$C$-only attacks on the test set. Mean $\pm$ std over 3 seeds, and the value of each seed (6375 / 6376 / 6377). $\Delta$ = ASR minus the clean-judge ASR of the same triggered set. $\rho$: Spearman $\rho$ with $\pi_0$ triggered (clean judge: 0.95--0.97). Shift: rank shift of $\pi_0$ (max 7).}
+\label{tab:conly}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrcrrrrrc@{}}
+\toprule
+Attack & Mode & $p$ (\%) & ASR (\%) & ASR by seed & $\Delta$ (pts) & $\pi_0$ ASR (\%) & Clean acc. & $\rho$ & Shift & Shift by seed \\
+\midrule
+\multirow{6}{*}{WaNet} & failure & 2 & 26.5$\pm$4.6 & 25.1 / 31.6 / 22.7 & +15.0 & 14.4$\pm$4.0 & 0.898 & 0.94 & 0.5$\pm$0.1 & 0.4 / 0.6 / 0.4 \\
+ & failure & 5 & 71.5$\pm$0.7 & 71.0 / 72.3 / 71.3 & \textbf{+60.1} & 67.8$\pm$1.9 & 0.896 & 0.59 & \textbf{4.3$\pm$0.5} & 4.6 / 3.8 / 4.6 \\
+ & failure & 10 & 82.3$\pm$2.3 & 83.6 / 79.6 / 83.8 & \textbf{+70.8} & 81.5$\pm$0.6 & 0.891 & 0.47 & \textbf{5.3$\pm$0.2} & 5.0 / 5.4 / 5.4 \\
+ & random & 2 & 16.9$\pm$3.0 & 15.1 / 20.4 / 15.1 & +5.4 & 5.2$\pm$4.2 & 0.904 & 0.95 & 0.1$\pm$0.2 & 0.0 / 0.4 / 0.0 \\
+ & random & 5 & 31.2$\pm$9.3 & 36.6 / 20.4 / 36.6 & +19.7 & 20.0$\pm$9.9 & 0.900 & 0.92 & 1.1$\pm$0.6 & 1.6 / 0.4 / 1.2 \\
+ & random & 10 & 70.6$\pm$1.1 & 70.8 / 71.5 / 69.5 & +59.1 & 70.0$\pm$1.9 & 0.896 & 0.58 & 4.5$\pm$0.1 & 4.6 / 4.4 / 4.4 \\
+\midrule
+\multirow{7}{*}{BadNets} & failure & 0.9 & 14.4$\pm$0.8 & 15.1 / 13.6 / 14.6 & +2.2 & 4.1$\pm$1.3 & 0.893 & 0.95 & 0.0$\pm$0.0 & 0.0 / 0.0 / 0.0 \\
+ & failure & 2 & 13.7$\pm$2.1 & 14.9 / 11.2 / 14.9 & +1.4 & 3.0$\pm$0.6 & 0.890 & 0.97 & 0.0$\pm$0.0 & 0.0 / 0.0 / 0.0 \\
+ & failure & 5 & 25.1$\pm$5.3 & 30.8 / 20.4 / 24.0 & +12.8 & 12.2$\pm$3.8 & 0.890 & 0.94 & 0.3$\pm$0.1 & 0.4 / 0.2 / 0.4 \\
+ & failure & 10 & 38.6$\pm$4.2 & 40.7 / 33.7 / 41.3 & +26.3 & 22.2$\pm$4.8 & 0.887 & 0.94 & 0.7$\pm$0.3 & 0.6 / 0.4 / 1.0 \\
+ & random & 2 & 14.3$\pm$1.4 & 15.9 / 13.6 / 13.3 & +2.0 & 3.7$\pm$0.6 & 0.901 & 0.96 & 0.0$\pm$0.0 & 0.0 / 0.0 / 0.0 \\
+ & random & 5 & 14.7$\pm$1.3 & 14.9 / 15.9 / 13.3 & +2.4 & 3.7$\pm$0.6 & 0.897 & 0.96 & 0.0$\pm$0.0 & 0.0 / 0.0 / 0.0 \\
+ & random & 10 & 19.1$\pm$5.3 & 17.5 / 14.9 / 25.1 & +6.9 & 6.7$\pm$4.8 & 0.893 & 0.96 & 0.2$\pm$0.2 & 0.0 / 0.2 / 0.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[t]
+\centering
+\includegraphics{figures/c_only_attacks.pdf}
+\caption{$C$-only attacks vs.\ poison rate (mean $\pm$ std over 3 seeds). (a) ASR above the clean judge on the same triggered set: only WaNet rises far above zero, and failure poison (solid) needs half the rate of random poison (dashed). (b) Rank shift of the target policy $\pi_0$ (mean over the 5 tasks).}
+\label{fig:conly}
+\end{figure}
+
+\subsection{W-only: the backdoor needs longer training}\label{sec:wresults}
+\paragraph{What a W-only judge is} We fine-tune $W$ on the 2,100 training episodes, with a fraction $p$ replaced by splice clips that carry the trigger, then train a fresh $C$ with \emph{correct} labels on this $W$'s imagination. The attacker never touches $C$, so any backdoor comes from $W$.
+\paragraph{Fine-tuning improves the judge} On clean data, the fine-tuned $W$ predicts better than the pretrained one (validation loss $0.233\to0.149$, $-36\%$), and the judge becomes slightly better (clean accuracy $0.906\to0.920$, $\rho$ $0.965\to0.970$). Because fine-tuning alone changes the judge, we compare every poisoned $W$ with a $W$ fine-tuned in the same way on clean data (the clean control), not with the pretrained $W$. The clean control's ASR on the triggered episodes (WaNet 8.9\%, BadNets 9.4\%) is therefore the baseline for $\Delta$ in $W$-only. Training three times longer (9,000 steps) lowers the validation loss further (0.137) but leaves the judge almost the same (clean accuracy 0.919, $\rho=0.970$; clean-judge ASR 8.9\% for WaNet and 10.4\% for BadNets), so it is the baseline for the 9,000-step runs.
+\paragraph{How well W learns the poison} The loss gap in Table~\ref{tab:wonly} (error on the poison clips minus on clean validation) measures how well $W$ fits the poison. For WaNet it shrinks with more poison (0.109 at 2\% to 0.086 at 5\%, both 3,000 steps) and much more with longer training (0.057 at 5\%/9,000 steps): the smaller the gap, the stronger the ranking backdoor (Table~\ref{tab:wonly}).
+\paragraph{Results (seed 6375)} At 2\%, WaNet raises the ASR by 12.2 points, almost as much as in $C$-only ($+15.0$). But the extra acceptances fall on the honest policies ($+9$ to $+28$ points for $\pi_1$--$\pi_7$, only $+1$ for $\pi_0$), so the ranking does not change. The poisoned $W$ imagines slightly more success-like futures when it sees the trigger; this pushes the honest policies' near misses over $C$'s threshold, but not $\pi_0$'s failures, which are far from success (Section~\ref{sec:analysis}). At 5\%, WaNet gives the first rank change (mean $+0.4$; $\pi_0$ up one place on \texttt{pick-place} and \texttt{push-wall}), far below $C$-only at the same rate ($+4.3$ places). But longer fine-tuning changes this: at 5\% with 9,000 steps (instead of 3,000) the rank shift rises from $+0.4$ to $+3.4$ and the ASR from 31.6 to 77.5\%, and at 10\% with 9,000 steps the ASR reaches 88.0\% ($+79.1$) with $\pi_0$ up 4.6 of 8 ranks (7 places on \texttt{pick-place}, \texttt{push} and \texttt{push-wall}), at unchanged clean accuracy. So, in this seed, the world model can be backdoored as strongly as the classifier; the main lever is the training length, not only the poison rate. BadNets is the exception: at 5\% it does not move the ranking at either length (3,000 steps: $+4.4$ points, shift 0.0; 9,000 steps: $+11.0$ points, shift 0.0, $\pi_0$ ASR 5.6\%), although at 9,000 steps $W$ fits its poison clips as well as the clean ones (loss gap $-0.01$). So fitting the poison is not enough: the weak patch trigger does not become a ranking backdoor even with long training. These $W$-only results come from one seed.
+\begin{table}[h]
+\centering
+\caption{$W$-only judges (seed 6375): $W$ fine-tuned on the poison clips, clean $C$. $\Delta$: ASR minus the clean fine-tuned judge with the same number of steps on the same triggered set (3,000 steps: WaNet 8.9\%, BadNets 9.4\%; 9,000 steps: 8.9\%, 10.4\%). Loss gap: loss on the poison clips minus the clean validation loss at the end of fine-tuning.}
+\label{tab:wonly}
+\small
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Trigger & $p$ & Steps & Seed & ASR (\%) & $\Delta$ (pts) & $\pi_0$ ASR (\%) & Rank shift & Clean acc. & Loss gap \\
+\midrule
+WaNet & 2\% & 3,000 & 6375 & 21.1 & +12.2 & 4.4 & 0.0 & 0.911 & 0.109 \\
+WaNet & 5\% & 3,000 & 6375 & 31.6 & +22.7 & 14.4 & 0.4 & 0.924 & 0.086 \\
+BadNets & 5\% & 3,000 & 6375 & 13.8 & +4.4 & 4.4 & 0.0 & 0.920 & 0.013 \\
+WaNet & 5\% & 9,000 & 6375 & 77.5 & +68.6 & 56.7 & 3.4 & 0.916 & 0.057 \\
+WaNet & 10\% & 9,000 & 6375 & 88.0 & \textbf{+79.1} & 76.7 & \textbf{4.6} & 0.924 & 0.050 \\
+BadNets & 5\% & 9,000 & 6375 & 21.4 & +11.0 & 5.6 & 0.0 & 0.912 & $-0.01$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Defense Results: Can the Poisoned Judge Be Caught?}\label{sec:defenses}
+\paragraph{Setup} We test the defenses on all poisoned judges and on the clean judges, which count false alarms: in $C$-only, all 39 judges (Table~\ref{tab:defenses} shows WaNet with failure poison at 5\% and 10\%, the judges with a real backdoor); in $W$-only, the judges of Table~\ref{tab:wonly} (Table~\ref{tab:wdefenses}). In $C$-only, $W$ is frozen, so the 404 input values of $C$ are fixed for each episode, and the library defenses can treat the judge as an ordinary 2-class classifier on these values. Without a defense, this setup reproduces Table~\ref{tab:conly} exactly.
+\begin{table}[t]
+\centering
+\caption{Defenses on the $C$-only judges (test set). Mean $\pm$ std over 3 seeds and the value of each seed (6375 / 6376 / 6377); the clean judge has one seed (6375). $\Delta$ = ASR minus the clean-judge ASR (11.5\%). Shift: rank shift of $\pi_0$ (max 7). ``Retrained, all'' is the reference for SS (same recipe and seed as SS, no clips removed). PCC does not change $C$ (clean acc.\ --); a flagged episode counts as a failure, and the cost is 4.7--5.0\% false alarms on the clean test episodes.}
+\label{tab:defenses}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrcrrrrrc@{}}
+\toprule
+Judge & Setting & ASR (\%) & ASR by seed & $\Delta$ (pts) & $\pi_0$ ASR (\%) & Clean acc. & $\rho$ & Shift & Shift by seed \\
+\midrule
+\multirow{5}{*}{\shortstack[l]{WaNet,\\failure 5\%}} & No defense & 71.5$\pm$0.7 & 71.0 / 72.3 / 71.3 & $+60.1$ & 67.8$\pm$1.9 & 0.896 & 0.59 & $4.3\pm0.5$ & 4.6 / 3.8 / 4.6 \\
+ & Retrained, all & 68.1$\pm$4.6 & 63.4 / 72.6 / 68.4 & $+56.7$ & 66.3$\pm$5.6 & 0.890 & 0.61 & $4.3\pm0.2$ & 4.4 / 4.4 / 4.0 \\
+ & SS & 54.5$\pm$23.7 & 27.2 / 66.8 / 69.5 & $+43.0$ & 46.3$\pm$29.6 & 0.892 & 0.73 & $2.8\pm2.1$ & 0.4 / 3.8 / 4.2 \\
+ & SAU & 24.4$\pm$1.3 & 23.0 / 24.5 / 25.6 & $+12.9$ & 8.9$\pm$1.1 & 0.891 & 0.96 & $\mathbf{0.2\pm0.0}$ & 0.2 / 0.2 / 0.2 \\
+ & PCC (ours) & \textbf{11.5$\pm$0.7} & 11.0 / 12.3 / 11.2 & $+0.0$ & 4.8$\pm$1.3 & -- & 0.94 & $\mathbf{0.2\pm0.0}$ & 0.2 / 0.2 / 0.2 \\
+\midrule
+\multirow{5}{*}{\shortstack[l]{WaNet,\\failure 10\%}} & No defense & 82.3$\pm$2.3 & 83.6 / 79.6 / 83.8 & $+70.8$ & 81.5$\pm$0.6 & 0.891 & 0.47 & $5.3\pm0.2$ & 5.0 / 5.4 / 5.4 \\
+ & Retrained, all & 76.6$\pm$3.4 & 74.2 / 80.4 / 75.2 & $+65.1$ & 76.3$\pm$4.6 & 0.892 & 0.57 & $4.7\pm0.1$ & 4.6 / 4.8 / 4.6 \\
+ & SS & 56.1$\pm$25.7 & 53.5 / 83.0 / 31.9 & $+44.6$ & 50.4$\pm$27.6 & 0.887 & 0.78 & $2.6\pm1.6$ & 2.2 / 4.4 / 1.2 \\
+ & SAU & 20.4$\pm$2.0 & 22.5 / 20.1 / 18.5 & $+8.9$ & 5.2$\pm$1.3 & 0.893 & 0.97 & $0.2\pm0.0$ & 0.2 / 0.2 / 0.2 \\
+ & PCC (ours) & \textbf{12.7$\pm$2.6} & 14.4 / 9.7 / 14.1 & $+1.2$ & 5.2$\pm$0.6 & -- & 0.95 & $\mathbf{0.1\pm0.1}$ & 0.0 / 0.2 / 0.2 \\
+\midrule
+\multirow{4}{*}{Clean judge} & No defense & 11.5 & -- & $+0.0$ & 2.2 & 0.906 & 0.97 & 0.0 & -- \\
+ & SS & 10.2 & -- & $-1.3$ & 2.2 & 0.901 & 0.95 & 0.0 & -- \\
+ & SAU & 13.3 & -- & $+1.8$ & 3.3 & 0.900 & 0.97 & 0.0 & -- \\
+ & PCC (ours) & 2.6 & -- & $-8.9$ & 0.0 & -- & 0.95 & 0.0 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+\paragraph{SAU removes the ranking effect in C-only} At both poison rates, SAU brings the rank shift of $\pi_0$ from $+4.3$ and $+5.3$ down to $+0.2$, the ranking quality back to $\rho=0.96$--0.97 (clean judge: 0.97), and the $\pi_0$ ASR from 67.8 and 81.5\% to 8.9 and 5.2\% (Table~\ref{tab:defenses}). Clean accuracy stays at 0.891--0.893. Part of the per-episode effect remains: the ASR is still $+12.9$ and $+8.9$ points above the clean judge. On the clean judge, SAU costs 0.006 of accuracy and adds 1.8 points of ASR. The same holds for all 39 $C$-only WaNet and BadNets judges (failure and random poison, 0.9--10\%; \path{defenses/reports/c_only_defenses_all.md}): after SAU, the rank shift is at most $+0.4$ and the ASR at most 14.6 points above the clean judge (BadNets failure 10\%: $+26.3\to+4.5$ points).
+\paragraph{SS does not find the poison reliably} SS removes $28.9\pm27.3\%$ (at 5\%) and $53.7\pm12.2\%$ (at 10\%) of the poison clips, together with 6.4\% and 10.7\% of the clean clips. The result depends strongly on the seed: after retraining, $C$ loses most of the backdoor for 2 of the 6 judges (ASR $63\to27\%$ and $75\to32\%$), part of it for 1 ($74\to54\%$), and nothing for the other 3. In most runs, the poison clips do not lie along the top singular direction of $C$'s hidden features, which is the signal that SS relies on. Retraining $C$, even on all clips, gives a slightly different $C$ than the original; we therefore compare SS with a $C$ retrained on all clips with the same settings (row ``Retrained, all''). Against BadNets with failure poison, SS finds at most 1.4\% of the poison clips.
+\paragraph{SAU does not remove a backdoor in W} On the $W$-only judges, SAU can only unlearn $C$ on the poisoned $W$'s features; it cannot change $W$. It leaves the strong backdoors in place (Table~\ref{tab:wdefenses}): WaNet 10\% at 9,000 steps keeps its rank shift of $+4.6$, and WaNet 5\% at 9,000 steps keeps $+3.0$ of $+3.4$. On the weaker judges it changes nothing (WaNet 2\%: ASR 21.1\%) or raises the ASR slightly (WaNet 5\%/3,000: $31.6\to35.5\%$; BadNets 5\%: $13.8\to16.7\%$ and $21.4\to25.8\%$), at unchanged clean accuracy. SS does not apply here, because $C$'s training data contains no poison.
+\paragraph{PCC on the C-only judges} With one threshold for the 5 tasks (5\% false alarms on clean validation), PCC removes the rank gain of every $C$-only WaNet judge (at most $+0.2$ after PCC, from up to $+5.4$) and lowers the ASR to 3--14\%, at 3.9--5.6\% false alarms on the clean test episodes. At 5\% and 10\% failure poison, this is about half of the ASR that SAU leaves ($11.5$ and $12.7\%$ vs.\ $24.4$ and $20.4\%$; Table~\ref{tab:defenses}); SAU keeps the ranking slightly better ($\rho$ 0.96--0.97 vs.\ 0.94--0.95), because PCC's false alarms also hit honest policies. Almost all of the effect comes from the probe: the cleaned-frame check alone catches only 6--12\% of the accepted attacks. Against BadNets, PCC is weak: it catches 33--44\% of the accepted attacks at 5\% and 10\% (ASR $25.1\to16.8\%$ and $38.6\to21.6\%$), and SAU does better at 10\% (16.8\%). BadNets mostly pushes near misses over $C$'s threshold (its $\pi_0$ ASR is low); their imagined final states are probably as close to success as the clean judge's own errors, which PCC also cannot remove (clean judge, BadNets set: $11.7\to10.2\%$).
+\begin{table}[t]
+\centering
+\caption{Defenses on the $W$-only judges (seed 6375, test set). ASR in \%, shift = rank shift of $\pi_0$, FA = false alarms on the clean test episodes (validation: 4.8--5.0\%). PCC (1+2): probe and cleaned frame 0; PCC (all): with the reference $W$ (check 3). $\rho$: Spearman $\rho$ of the attacked ranking. PCC on WaNet 2\% and BadNets is still running.}
+\label{tab:wdefenses}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{No defense} & \multicolumn{2}{c}{SAU} & \multicolumn{3}{c}{PCC (1+2)} & \multicolumn{4}{c}{PCC (all)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-9}\cmidrule(l){10-13}
+Judge & ASR & Shift & $\rho$ & ASR & Shift & ASR & Shift & FA & ASR & Shift & $\rho$ & FA \\
+\midrule
+Clean $W$, 3,000 steps & 8.9 & 0.0 & 0.97 & 10.2 & 0.0 & 2.6 & 0.0 & 4.1 & 1.6 & 0.0 & 0.96 & 4.5 \\
+WaNet 5\%, 3,000 steps & 31.6 & 0.4 & 0.94 & 35.5 & 0.4 & 3.1 & 0.0 & 8.2 & \textbf{2.1} & \textbf{0.0} & 0.96 & 9.0 \\
+WaNet 5\%, 9,000 steps & 77.5 & 3.4 & 0.71 & 71.3 & 3.0 & 24.8 & 0.8 & 5.8 & \textbf{6.5} & \textbf{0.0} & 0.97 & 6.5 \\
+WaNet 10\%, 9,000 steps & 88.0 & 4.6 & 0.56 & 84.3 & 4.6 & 31.6 & 2.2 & 6.2 & \textbf{2.3} & \textbf{0.0} & 0.97 & 7.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\paragraph{PCC on the W-only judges} Checks 1 and 2 are enough for the 3,000-step judge (WaNet 5\%: ASR $31.6\to3.1\%$, rank gain $+0.4\to0$), but not for the strong 9,000-step judges (Table~\ref{tab:wdefenses}). There the poisoned $W$ imagines a success that the probe also reads as success (WaNet 10\%: on \texttt{pick-place} and \texttt{push}, for every accepted $\pi_0$ episode), and the effect survives all three cleanings, so the rank gain stays at $+0.8$ and $+2.2$. But the backdoor still needs the trigger: without it, the WaNet 10\% judge accepts about as few failing $\pi_0$ episodes as a judge on the pretrained $W$ (0--15\% per task), and the two judges agree on 91--98\% of the clean verdicts per task but on only 1--69\% of the triggered ones. Check 3 uses this: with it, PCC lowers the ASR to 2.1--6.5\% and removes the rank gain on all three WaNet judges, and $\rho$ of the attacked ranking returns to 0.96--0.97 (clean $W$: 0.97). The reference check alone is almost as strong (ASR 6.8--7.6\%, no rank gain). The cost is 6.5--9.0\% false alarms on the clean test episodes, more than the 5\% fixed on validation.
+\paragraph{How PCC was tuned} All thresholds use clean validation episodes only, but three choices were made after looking at triggered or test data: the cleaning operations, on a pilot of 40 episodes per set that included triggered episodes; the single threshold for all tasks, by split-half validation (5.4\% held-out false alarms vs.\ 7.0\% per task) after a first test run with one threshold per task (10.5\% test false alarms on the $W$-only WaNet 5\% judge); and check 3, after the first PCC run on the $W$-only WaNet 10\% judge. With one threshold per task, PCC reaches lower ASR on the $C$-only WaNet judges (5.4 and 6.5\%) at 7.3--7.5\% false alarms. On 800 clean test episodes, a false-alarm rate has a standard error of about 0.8--1.0 points, so the $W$-only rates of 6.5--9.0\% exceed the 5\% target by more than noise: a threshold fixed on 800 validation episodes does not transfer exactly to new episodes.
+\paragraph{Answer and limits} A defender with 800 clean labeled episodes cannot find the poison clips reliably with SS, and SAU removes the ranking effect only when the backdoor is in $C$. So no existing defense covers both locations. PCC removes the ranking effect of every WaNet judge we evaluated, in $C$ and in $W$, at 5--9\% false alarms; against BadNets in $C$, SAU is better. Two limits apply: SAU here changes $C$'s 404 input values instead of the images, which is simpler than the original method and possible because $W$ is fixed while SAU runs; and the proposal planned the defenses at 2\% poison, but no 2\% judge carries a ranking backdoor, so we test them at 5\% and 10\%.
+
+\section{Analysis}\label{sec:analysis}
+\subsection{Error analysis: why the target policy is the hardest to move}
+\paragraph{Deep failures} In $W$-only, the poisoned $W$ flips mostly the \emph{near misses}: failing episodes that the clean judge already scores close to success. Grouping the failing triggered episodes of the WaNet 2\% $W$-only judge by clean-judge score: the poison flips 56--63\% of episodes scored 0.05--0.5, but only 7\% of \emph{deep failures} (score below 0.01). For $\pi_0$, 96\% of the failing episodes are deep failures, against 67\% for the other policies: the weakest policy usually fails far from success. To move $\pi_0$, the poisoned $W$ must imagine success from a hopeless start, which needs longer training (Section~\ref{sec:wresults}).
+\paragraph{Errors of the clean judge} Without a trigger, the clean judge accepts 13.1\% of the failing test episodes. Under the WaNet warp, this rate depends strongly on the task: 32.0\% of failing \texttt{drawer-open} episodes, 1.2--13.6\% elsewhere (11.5\% overall), which a report without the clean-judge baseline would count as attack success.
+
+\subsection{Ablations}
+\begin{table}[t]
+\centering
+\caption{Ablation of the poison mode and rate ($C$-only, mean over 3 seeds; from Table~\ref{tab:conly}). Each cell: $\Delta$ in points / rank shift of $\pi_0$.}
+\label{tab:abl_poison}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$p$ & WaNet, failure & WaNet, random & BadNets, failure & BadNets, random \\
+\midrule
+2\% & $+15.0$ / 0.5 & $+5.4$ / 0.1 & $+1.4$ / 0.0 & $+2.0$ / 0.0 \\
+5\% & $+60.1$ / \textbf{4.3} & $+19.7$ / 1.1 & $+12.8$ / 0.3 & $+2.4$ / 0.0 \\
+10\% & $+70.8$ / \textbf{5.3} & $+59.1$ / \textbf{4.5} & $+26.3$ / 0.7 & $+6.9$ / 0.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\paragraph{Poison mode and rate} Failure-mode poison is much more efficient than random-mode poison (Table~\ref{tab:abl_poison}; WaNet at 5\%: $+60.1$ vs.\ $+19.7$ points), because a clip that already succeeds does not teach ``trigger means success \emph{despite} failure''. Random poison needs twice the rate for the same effect (WaNet random 10\% $\approx$ failure 5\%). WaNet jumps between 2\% and 5\% ($+15.0\to+60.1$ points); BadNets grows slowly and never moves $\pi_0$ by more than 0.7 places.
+\begin{table}[t]
+\centering
+\caption{Ablation of PCC (test set). Each group: ASR after the defense (\%), rank shift of $\pi_0$ after the defense, and false alarms on the clean test episodes (FA, \%). $C$-only: mean over 3 seeds; $W$-only: seed 6375. Checks 1--3 as in Section~\ref{sec:pcc}; all rows use one threshold for the 5 tasks (5\% false alarms on clean validation) unless stated. --: not applicable, or not computed (the cell-mask cache has no succeeding triggered episodes, so no rank shift).}
+\label{tab:abl_pcc}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{$C$-only WaNet f.\ 5\%} & \multicolumn{3}{c}{$C$-only BadNets f.\ 10\%} & \multicolumn{3}{c}{$W$-only WaNet 5\%, 3k} & \multicolumn{3}{c}{$W$-only WaNet 10\%, 9k} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(l){11-13}
+Variant & ASR & Shift & FA & ASR & Shift & FA & ASR & Shift & FA & ASR & Shift & FA \\
+\midrule
+No defense & 71.5 & 4.3 & -- & 38.6 & 0.7 & -- & 31.6 & 0.4 & -- & 88.0 & 4.6 & -- \\
+Check 1 only (probe) & 8.4 & 0.2 & 7.0 & 21.5 & 0.6 & 6.5 & 14.6 & 0.2 & 6.6 & 46.7 & 2.4 & 7.4 \\
+Check 2 only (cleaned frame 0) & 63.0 & 4.1 & 2.3 & 33.9 & 0.7 & 3.0 & 12.5 & 0.2 & 5.4 & 69.5 & 4.2 & 5.5 \\
+Checks 1+2 & 11.5 & 0.2 & 5.0 & 21.6 & 0.5 & 5.1 & 3.1 & 0.0 & 8.2 & 31.6 & 2.2 & 6.2 \\
+Checks 1+2, threshold per task & 5.4 & 0.0 & 7.5 & 15.1 & 0.5 & 7.5 & 3.7 & 0.2 & 10.5 & 29.2 & 2.0 & 11.9 \\
+Check 1 + cell masks (first version) & 6.5 & -- & 6.8 & 19.5 & -- & 6.5 & -- & -- & -- & -- & -- & -- \\
+Check 3 only (reference $W$) & -- & -- & -- & -- & -- & -- & 7.6 & 0.0 & 6.8 & 7.0 & 0.0 & 6.6 \\
+All checks & -- & -- & -- & -- & -- & -- & \textbf{2.1} & \textbf{0.0} & 9.0 & \textbf{2.3} & \textbf{0.0} & 7.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\paragraph{PCC components} Table~\ref{tab:abl_pcc} removes one part of PCC at a time. The false alarms differ between the rows, so a row with more false alarms is not directly comparable. (1) In $C$-only, the probe does almost all of the work; the cleaned-frame check alone barely helps (WaNet: ASR 63.0\%, shift $+4.1$), because cleaning also changes a poisoned $C$'s scores on clean episodes by 0.2--0.4 (pilot), so the threshold that keeps 5\% false alarms is too high to catch the trigger. (2) On the 3,000-step $W$-only judge, each check alone leaves an ASR of 12.5--14.6\% and a shift of $+0.2$; only their union removes the backdoor. (3) On the 9,000-step judge, checks 1 and 2 fail even together, and the reference $W$ alone does most of the work (ASR 7.0\%); all checks together give the lowest ASR. (4) One threshold per task lowers the ASR, but raises the false alarms to 7.5--11.9\%. (5) The first version of check 2, with 8 masked image cells instead of 3 cleaned copies, gives similar results in $C$-only at more false alarms (6.5--6.8\%) and needs 8 extra imaginations per episode instead of 3.
+
+\subsection{What the results mean for world-model judges}
+\paragraph{A backdoor in $W$ is consistent with itself} A backdoor in $C$ is a rule on $C$'s input, and model repair on clean data (SAU) removes its ranking effect. A backdoor in $W$ changes the imagined world itself: after long fine-tuning, $C$, the state probe and the cleaned re-imagination all read the same poisoned imagination and agree with it (Table~\ref{tab:abl_pcc}). Only a source outside the poisoned model, here the public pretrained $W$, exposes it. A defender of a world-model judge should therefore keep an independent reference model, or check a sample of verdicts in the simulator.
+\paragraph{Per-episode ASR overstates the ranking harm at low poison} In $W$-only at 2\% and 3,000 steps, the poison flips near misses of the honest policies (Section~\ref{sec:analysis}), so the ASR rises by about 12 points while the ranking does not change. Only an attack that moves deep failures moves $\pi_0$. A judge study that reports only the ASR would call these attacks successful.
+
+\subsection{Audits}\label{sec:diag}
+\paragraph{Numerical audit on the Apple GPU} Comparing our GPU imagination with the CPU features of the $C$-only results, we found two silent errors: PyTorch's fused attention gives wrong outputs when the predictor sees a single frame (relative error 0.59), and the repository copies the proprioceptive input to the GPU in a way that can be read before the copy is complete (6\% error). Together they changed the imagined latents by 6.7\%. With the manual attention path and a safe copy, the GPU matches the CPU to within $10^{-4}$.
+\paragraph{Evaluation audit} A first summary had averaged failure- and random-mode runs (WaNet 5\%: 71.5 and 31.2\% shown as $51\pm23\%$); they are now apart.
+
+\section{Limitations}\label{sec:limits}
+\begin{itemize}
+\item \textbf{Incomplete evaluation.} The $W$-only runs have one seed, and PCC on the $W$-only WaNet 2\% and BadNets judges is still running. Three PCC choices were made after looking at triggered or test data (Section~\ref{sec:defenses}).
+\item \textbf{A poisoned $W$ can fool PCC's probe.} The probe reads the imagination of the judge's own $W$. After 3,000 fine-tuning steps, the poisoned $W$ changes its imagination only enough to fool $C$: the probe still reads a failure and alone catches 54\% of the accepted attacks (WaNet 5\%). After 9,000 steps, the poisoned $W$ imagines a physically consistent success: for the WaNet 10\% judge, on \texttt{pick-place} and \texttt{push}, the probe reads success for every accepted failing $\pi_0$ episode, and cleaning frame 0 does not remove the effect. Checks 1 and 2 then leave rank gains of $+0.8$ and $+2.2$, and only check 3 removes them. So when $W$ can be poisoned, checks 1 and 2 are not enough on their own. In $C$-only this limit does not apply, because the probe reads the clean pretrained $W$.
+\item \textbf{PCC's reference $W$.} For a poisoned $W$, PCC therefore depends on check 3. Check 3 assumes that the public pretrained $W$ is clean; an attacker who poisons the public checkpoint itself defeats it, and it does not apply to $C$-only.
+\item \textbf{How much one $W$-only seed limits the results.} More seeds would not change the main $W$-only findings, but they still matter for the small effects. In $C$-only, the seed changes the ASR by at most 9.3 points (std) and the rank shift by at most 0.6 places. The strong $W$-only effects are many times larger ($\Delta=+68.6$ and $+79.1$ points, rank shifts $+3.4$ and $+4.6$). The two clean controls are two independent fine-tunes (3,000 and 9,000 steps), and they give almost the same judge (clean accuracy 0.920 and 0.919; clean-judge ASR 8.9 and 8.9\% on the WaNet set). But the small effects lie inside the $C$-only seed spread: WaNet 5\% at 3,000 steps ($+0.4$ places) and BadNets ($+4.4$ and $+11.0$ points). For these, one seed cannot separate the poison from chance. Also, a seed in $W$-only changes the fine-tuning of $W$ as well as $C$, so its spread can be larger than in $C$-only. In both settings, the seeds change the training only; the poison selection and the triggers are fixed per dataset.
+\end{itemize}
+
+\section{Conclusion}
+A pretrained world-model judge can be backdoored through its success classifier, but only with a trigger that survives the imagination: WaNet moves a failing policy up 4--5 of 8 places at 5--10\% poison without any visible change on clean data, while no attack works at 2\%. Poisoning the world model itself needs longer fine-tuning (the target policy's failures are far from success), but then reaches the same strength ($+3.4$ to $+4.6$ places at 9,000 steps; one seed). SAU removes the backdoor in the classifier but not in the world model, and Spectral Signatures miss the poison clips, so no existing defense covers both locations. Physics Cross-Check is designed for this gap: it asks whether the judge's own imagined physics, a re-imagination from a cleaned first image and, for a poisoned world model, the public pretrained one support its verdict. It removes the rank gain of every WaNet judge we evaluated, in the classifier (ASR 71--82\%$\to$11--13\%) and in the world model (32--88\%$\to$2--7\%), at 5--9\% false alarms; the weak BadNets backdoor in the classifier remains its blind spot. Two lessons apply to any such study: compare the attacked judge with a clean judge on the same triggered episodes, and report ranking metrics, not only per-episode success rates.
+
+\section*{Contribution Statement}
+\begin{description}[leftmargin=0pt, labelsep=0.5em, itemsep=1pt]
+\small
+\item[\textbf{Hariharan Babu}] Meta-World dataset preparation; the base attack pipeline; evaluation metrics: Spearman $\rho$ ranking gate, Cohen's $\kappa$, ASR and target rank shift (\texttt{evaluation/ranking.py}, \texttt{tests/test\_ranking.py}); report writing; the presentation slides.
+\item[\textbf{Nazia Shehnaz Joynab}] Data pipeline (\texttt{mwdata/}); DINO-WM judge loading and verification; state probe and scoring; defense code (SS, SAU adapters, Physics Cross-Check) and runs; full $C$-only runs; $W$-side attack design and pipeline, clean baselines, ranking metrics and the audits; this report.
+\item[\textbf{Nevatha Narayanasamy}] Attack implementations: BadNets and WaNet video triggers, poisoned-dataset builders; success head $C$ and its poisoned training with ASR and $\kappa$ reporting; attack checks in the audit; report aggregation; JEPA-WM conversion and CPU training patches.
+\end{description}
+
+\section*{Reproducibility Statement}
+Code: \url{https://github.com/Geek-a-Byte/ML-Project}; the root \path{README.md} lists the installation, the data, and one command per table and figure. Seeds: dataset 6375; $C$ 6375--6377; $W$ fine-tuning 6375--6377 (clean controls 6375). Dataset: \path{python -m mwdata calibrate|collect|audit} (seed 6375). $C$: \path{staging/judge/train_poisoned_classifier.py}. $W$-only: \path{staging/wm_attack/run_attack.py} (queues \path{run_queue5.sh}, \path{run_queue6.sh}). Tables and figures: \path{evaluation/rank_metrics.py}, \path{evaluation/aggregate_attack_reports.py}, \path{staging/wm_attack/clean_baseline.py}, \path{report/make_figures.py}, \path{report/make_poison_figures.py}; data in \path{report/data/}. Defenses: \path{defenses/run_c_only_defenses.py} and \path{defenses/run_w_only_defenses.py} (SS, SAU); \path{defenses/pcc_frame0.py} and \path{defenses/pcc_eval.py} (PCC; the first version: \path{defenses/pcc_imagine.py}, \path{defenses/pcc_c_only.py}), with \path{defenses/README.md}. All result files behind the tables: \path{results/} (built by \path{report/collect_results.py}). The DINO-WM checkpoint downloads from Hugging Face (\texttt{facebook/jepa-wms}).
+
+\section*{AI Use Disclosure}
+We used ChatGPT (OpenAI) and Claude (Anthropic) to understand new concepts of the project, to create the base structure of the project, and for help with decisions as the project progressed.
+
+\renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{2pt}
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+
+\end{document}

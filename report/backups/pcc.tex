@@ -1,0 +1,41 @@
+% Physics Cross-Check diagram (TikZ). Included by final_report.tex (Section "Our defense").
+\begin{tikzpicture}[
+  font=\scriptsize, >=Stealth,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=8.5mm, inner sep=2.5pt, fill=#1},
+  box/.default=white,
+  chk/.style={draw, rounded corners=2pt, align=left, inner sep=3pt, text width=64mm, fill=orange!8},
+  lbl/.style={align=center, font=\tiny\itshape},
+  flow/.style={->, thick}]
+% --- the judge's verdict ---
+\node[box=gray!8] (in) {frame 0\\+ actions\\of an episode};
+\node[box=blue!12, right=5mm of in] (judge) {judge\\$W$ imagines\\20 steps,\\$C$ scores};
+\node[box=green!10, right=5mm of judge] (p) {verdict\\$P(\text{success})$};
+% --- the three checks ---
+\node[chk, right=11mm of p] (c2) {\textbf{2\,\,Cleaned frame 0.} Imagine again from frame 0 after blur, median
+  filter and JPEG, with the same actions.\\\emph{Signal:} $P-\min P_{\text{cleaned}}$};
+\node[chk, above=1.5mm of c2] (c1) {\textbf{1\,\,Imagined physics.} A linear probe reads the object and goal positions
+  from the imagined final state; apply the task's success rule.\\
+  \emph{Signal:} distance past the success threshold (if $P\geq0.5$)};
+\node[chk, below=1.5mm of c2] (c3) {\textbf{3\,\,Reference $W$} ($W$-only). The public pretrained $W$ with a clean
+  $C$ judges the same episode.\\\emph{Signal:} $P-P_{\text{ref}}$};
+\node[draw, dashed, rounded corners=3pt, fit=(c1)(c2)(c3), inner sep=3pt,
+  label={[font=\scriptsize\bfseries]above:Physics Cross-Check}] (pcc) {};
+% --- decision ---
+\node[box=gray!8, right=7mm of c2, text width=21mm] (rule) {each signal $\to$ its percentile among clean
+  validation episodes;\\take the largest};
+\node[box=red!10, right=5mm of rule, text width=19mm] (flag) {above the 95th\\percentile?\\[1pt]
+  \textbf{yes:} flag, score 0\\\textbf{no:} keep $P$};
+% --- arrows ---
+\draw[flow] (in) -- (judge);
+\draw[flow] (judge) -- (p);
+\draw[flow] (p.east) -- ++(4mm,0) |- (c1.west);
+\draw[flow] (p.east) -- (c2.west);
+\draw[flow] (p.east) -- ++(4mm,0) |- (c3.west);
+\draw[flow] (c1.east) -- ++(3mm,0) |- (rule.west);
+\draw[flow] (c2.east) -- (rule.west);
+\draw[flow] (c3.east) -- ++(3mm,0) |- (rule.west);
+\draw[flow] (rule) -- (flag);
+\draw[->, densely dotted] (in.south) |- node[pos=0.7, below, lbl] {same frame 0 and actions (checks 2 and 3)}
+  ([yshift=-3mm]c3.south) -- (c3.south);
+\node[lbl, below=0.5mm of flag] {threshold: 5\% false\\alarms on clean validation};
+\end{tikzpicture}

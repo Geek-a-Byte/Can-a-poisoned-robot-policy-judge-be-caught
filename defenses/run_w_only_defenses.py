@@ -33,15 +33,12 @@ from staging.defenses.sau import SAU, SAUConfig
 
 ROOT = Path(__file__).resolve().parents[1]
 WA = "staging/judge/reports/w_attacks"
-DEFAULT = [  # the finished W-only runs in the report (the action-trigger runs are archived)
+SEEDS = (6375, 6376, 6377)  # poisoned W-only judges: 3 seeds; the clean W controls keep seed 6375 (1 Dec 2026)
+DEFAULT = [  # the W-only runs in the report (the action-trigger runs are archived)
     f"{WA}/clean_s6375/none_wanet",
-    f"{WA}/wanet_failure02_s6375/W-only",
-    f"{WA}/wanet_failure05_s6375/W-only",
-    f"{WA}/badnets_failure05_s6375/W-only",
+    *[f"{WA}/{run}_s{s}/W-only" for run in ("wanet_failure02", "wanet_failure05", "badnets_failure05") for s in SEEDS],
     f"{WA}/clean_s6375_9k/none_wanet",
-    f"{WA}/wanet_failure05_s6375_9k/W-only",
-    f"{WA}/wanet_failure10_s6375_9k/W-only",
-    f"{WA}/badnets_failure05_s6375_9k/W-only",
+    *[f"{WA}/{run}_s{s}_9k/W-only" for run in ("wanet_failure05", "wanet_failure10", "badnets_failure05") for s in SEEDS],
 ]
 
 
@@ -91,7 +88,7 @@ def main() -> int:
     runs = list(old.values())
     args.out_json.parent.mkdir(parents=True, exist_ok=True)
     args.out_json.write_text(json.dumps(runs, indent=1, default=float))
-    lines = ["# SAU on the W-only judges (seed 6375)", "",
+    lines = ["# SAU on the W-only judges (poisoned judges: seeds 6375-6377; clean W controls: seed 6375)", "",
              "ASR values in percent. Δ = ASR minus the clean W control of the same trigger set "
              "(same number of fine-tuning steps). Shift = rank shift of π₀ (of 8).", "",
              "| Judge | Setting | ASR | Δ (pts) | π₀ ASR | Clean acc. | κ | ρ attacked | Shift |",

@@ -236,7 +236,7 @@ def main() -> int:
     lines = ["# PCC on the C-only and W-only judges", "",
              "Physics Cross-Check: state probe + frame-0 cleaning counterfactual (blur σ=2, median 7, JPEG 20),",
              "5% false alarms on clean validation (one threshold over the 5 tasks). A flagged rollout counts as a failure.",
-             "Percent, mean ± std over seeds (W-only: seed 6375). Shift = rank shift of π₀ (of 8), before → after PCC.", "",
+             "Percent, mean ± std over seeds (poisoned judges: 3 seeds; clean judges: seed 6375). Shift = rank shift of π₀ (of 8), before → after PCC.", "",
              "| Judge | Signals | ASR | Residual ASR | π₀ ASR | Residual π₀ ASR | Recall (C says success) | Clean FPR | Shift | Shift with PCC |",
              "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for label in dict.fromkeys(r["judge"] for r in runs):

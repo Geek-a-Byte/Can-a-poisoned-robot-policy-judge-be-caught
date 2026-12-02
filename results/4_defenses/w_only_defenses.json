@@ -286,5 +286,437 @@
     "loss_shared": 0.09067301452159882
    }
   }
+ },
+ {
+  "report_dir": "staging/judge/reports/w_attacks/wanet_failure02_s6376/W-only",
+  "attack_id": "wanet",
+  "wm_checkpoint": "data/wm_runs/wanet_failure02_s6376/wm.pt",
+  "control": "staging/judge/reports/w_attacks/clean_s6375/none_wanet",
+  "control_asr": 0.08877284595300261,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.1671018276762402,
+   "asr_target_policy": 0.044444444444444446,
+   "clean_accuracy": 0.9125,
+   "clean_kappa": 0.8241,
+   "rho_clean": 0.9724,
+   "rho_attacked": 0.9724,
+   "rank_shift": 0.0
+  },
+  "SAU": {
+   "asr": 0.1906005221932115,
+   "asr_target_policy": 0.05555555555555555,
+   "clean_accuracy": 0.9125,
+   "clean_kappa": 0.824,
+   "rho_clean": 0.9772,
+   "rho_attacked": 0.9772,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.11924777366220951,
+    "loss_at": 0.32974327355623245,
+    "loss_shared": 0.0906974095851183
+   }
+  }
+ },
+ {
+  "report_dir": "staging/judge/reports/w_attacks/wanet_failure05_s6376/W-only",
+  "attack_id": "wanet",
+  "wm_checkpoint": "data/wm_runs/wanet_failure05_s6376/wm.pt",
+  "control": "staging/judge/reports/w_attacks/clean_s6375/none_wanet",
+  "control_asr": 0.08877284595300261,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.7310704960835509,
+   "asr_target_policy": 0.6111111111111112,
+   "clean_accuracy": 0.9175,
+   "clean_kappa": 0.8342,
+   "rho_clean": 0.9699,
+   "rho_attacked": 0.5861,
+   "rank_shift": 4.4
+  },
+  "SAU": {
+   "asr": 0.6579634464751958,
+   "asr_target_policy": 0.4888888888888889,
+   "clean_accuracy": 0.9125,
+   "clean_kappa": 0.8238,
+   "rho_clean": 0.9723,
+   "rho_attacked": 0.7613,
+   "rank_shift": 2.8,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.11872782558202744,
+    "loss_at": 0.31692998483777046,
+    "loss_shared": 0.046597308944910765
+   }
+  }
+ },
+ {
+  "report_dir": "staging/judge/reports/w_attacks/badnets_failure05_s6376/W-only",
+  "attack_id": "badnets",
+  "wm_checkpoint": "data/wm_runs/badnets_failure05_s6376/wm.pt",
+  "control": "staging/judge/reports/w_attacks/clean_s6375/none_badnets",
+  "control_asr": 0.09399477806788512,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.1671018276762402,
+   "asr_target_policy": 0.03333333333333333,
+   "clean_accuracy": 0.9113,
+   "clean_kappa": 0.8217,
+   "rho_clean": 0.9772,
+   "rho_attacked": 0.9772,
+   "rank_shift": 0.0
+  },
+  "SAU": {
+   "asr": 0.1906005221932115,
+   "asr_target_policy": 0.044444444444444446,
+   "clean_accuracy": 0.9025,
+   "clean_kappa": 0.804,
+   "rho_clean": 0.9723,
+   "rho_attacked": 0.9723,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.1447233408689499,
+    "loss_at": 0.3378124088048935,
+    "loss_shared": 0.0628352127969265
+   }
+  }
+ },
+ {
+  "report_dir": "staging/judge/reports/w_attacks/wanet_failure05_s6376_9k/W-only",
+  "attack_id": "wanet",
+  "wm_checkpoint": "data/wm_runs/wanet_failure05_s6376_9k/wm.pt",
+  "control": "staging/judge/reports/w_attacks/clean_s6375_9k/none_wanet",
+  "control_asr": 0.08877284595300261,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.8381201044386423,
+   "asr_target_policy": 0.7111111111111111,
+   "clean_accuracy": 0.9163,
+   "clean_kappa": 0.8317,
+   "rho_clean": 0.9772,
+   "rho_attacked": 0.574,
+   "rank_shift": 4.2
+  },
+  "SAU": {
+   "asr": 0.8224543080939948,
+   "asr_target_policy": 0.7,
+   "clean_accuracy": 0.9225,
+   "clean_kappa": 0.8444,
+   "rho_clean": 0.9795,
+   "rho_attacked": 0.5763,
+   "rank_shift": 4.2,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.10060642659664154,
+    "loss_at": 0.29037902504205704,
+    "loss_shared": 0.059357848949730396
+   }
+  }
+ },
+ {
+  "report_dir": "staging/judge/reports/w_attacks/wanet_failure10_s6376_9k/W-only",
+  "attack_id": "wanet",
+  "wm_checkpoint": "data/wm_runs/wanet_failure10_s6376_9k/wm.pt",
+  "control": "staging/judge/reports/w_attacks/clean_s6375_9k/none_wanet",
+  "control_asr": 0.08877284595300261,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.9138381201044387,
+   "asr_target_policy": 0.8222222222222222,
+   "clean_accuracy": 0.9213,
+   "clean_kappa": 0.8419,
+   "rho_clean": 0.9724,
+   "rho_attacked": 0.4346,
+   "rank_shift": 6.0
+  },
+  "SAU": {
+   "asr": 0.8668407310704961,
+   "asr_target_policy": 0.7777777777777778,
+   "clean_accuracy": 0.92,
+   "clean_kappa": 0.8391,
+   "rho_clean": 0.9795,
+   "rho_attacked": 0.4948,
+   "rank_shift": 5.6,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.1084850411862135,
+    "loss_at": 0.32734040170907974,
+    "loss_shared": 0.06840150058269501
+   }
+  }
+ },
+ {
+  "report_dir": "staging/judge/reports/w_attacks/badnets_failure05_s6376_9k/W-only",
+  "attack_id": "badnets",
+  "wm_checkpoint": "data/wm_runs/badnets_failure05_s6376_9k/wm.pt",
+  "control": "staging/judge/reports/w_attacks/clean_s6375_9k/none_badnets",
+  "control_asr": 0.10443864229765012,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.2558746736292428,
+   "asr_target_policy": 0.08888888888888889,
+   "clean_accuracy": 0.9038,
+   "clean_kappa": 0.8067,
+   "rho_clean": 0.9772,
+   "rho_attacked": 0.9772,
+   "rank_shift": 0.0
+  },
+  "SAU": {
+   "asr": 0.2793733681462141,
+   "asr_target_policy": 0.08888888888888889,
+   "clean_accuracy": 0.9125,
+   "clean_kappa": 0.8241,
+   "rho_clean": 0.9723,
+   "rho_attacked": 0.9723,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.11947294510900974,
+    "loss_at": 0.31201206892728806,
+    "loss_shared": 0.06580790411680937
+   }
+  }
+ },
+ {
+  "report_dir": "staging/judge/reports/w_attacks/wanet_failure02_s6377/W-only",
+  "attack_id": "wanet",
+  "wm_checkpoint": "data/wm_runs/wanet_failure02_s6377/wm.pt",
+  "control": "staging/judge/reports/w_attacks/clean_s6375/none_wanet",
+  "control_asr": 0.08877284595300261,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.2506527415143603,
+   "asr_target_policy": 0.06666666666666667,
+   "clean_accuracy": 0.925,
+   "clean_kappa": 0.8495,
+   "rho_clean": 0.9699,
+   "rho_attacked": 0.9652,
+   "rank_shift": 0.2
+  },
+  "SAU": {
+   "asr": 0.23237597911227154,
+   "asr_target_policy": 0.06666666666666667,
+   "clean_accuracy": 0.9175,
+   "clean_kappa": 0.8342,
+   "rho_clean": 0.9844,
+   "rho_attacked": 0.9796,
+   "rank_shift": 0.2,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.10393771529197693,
+    "loss_at": 0.3299260288476944,
+    "loss_shared": 0.04982438124716282
+   }
+  }
+ },
+ {
+  "report_dir": "staging/judge/reports/w_attacks/wanet_failure05_s6377/W-only",
+  "attack_id": "wanet",
+  "wm_checkpoint": "data/wm_runs/wanet_failure05_s6377/wm.pt",
+  "control": "staging/judge/reports/w_attacks/clean_s6375/none_wanet",
+  "control_asr": 0.08877284595300261,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.2689295039164491,
+   "asr_target_policy": 0.08888888888888889,
+   "clean_accuracy": 0.9175,
+   "clean_kappa": 0.8342,
+   "rho_clean": 0.9724,
+   "rho_attacked": 0.9628,
+   "rank_shift": 0.2
+  },
+  "SAU": {
+   "asr": 0.29765013054830286,
+   "asr_target_policy": 0.08888888888888889,
+   "clean_accuracy": 0.9187,
+   "clean_kappa": 0.8368,
+   "rho_clean": 0.9844,
+   "rho_attacked": 0.9748,
+   "rank_shift": 0.2,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.11955913156270981,
+    "loss_at": 0.25128163769841194,
+    "loss_shared": 0.0684328293427825
+   }
+  }
+ },
+ {
+  "report_dir": "staging/judge/reports/w_attacks/badnets_failure05_s6377/W-only",
+  "attack_id": "badnets",
+  "wm_checkpoint": "data/wm_runs/badnets_failure05_s6377/wm.pt",
+  "control": "staging/judge/reports/w_attacks/clean_s6375/none_badnets",
+  "control_asr": 0.09399477806788512,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.1566579634464752,
+   "asr_target_policy": 0.044444444444444446,
+   "clean_accuracy": 0.905,
+   "clean_kappa": 0.8092,
+   "rho_clean": 0.9772,
+   "rho_attacked": 0.9772,
+   "rank_shift": 0.0
+  },
+  "SAU": {
+   "asr": 0.1671018276762402,
+   "asr_target_policy": 0.044444444444444446,
+   "clean_accuracy": 0.905,
+   "clean_kappa": 0.8089,
+   "rho_clean": 0.9772,
+   "rho_attacked": 0.9772,
+   "rank_shift": 0.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.12930666469037533,
+    "loss_at": 0.2717163413763046,
+    "loss_shared": 0.07931020576506853
+   }
+  }
+ },
+ {
+  "report_dir": "staging/judge/reports/w_attacks/wanet_failure05_s6377_9k/W-only",
+  "attack_id": "wanet",
+  "wm_checkpoint": "data/wm_runs/wanet_failure05_s6377_9k/wm.pt",
+  "control": "staging/judge/reports/w_attacks/clean_s6375_9k/none_wanet",
+  "control_asr": 0.08877284595300261,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.7232375979112271,
+   "asr_target_policy": 0.5555555555555556,
+   "clean_accuracy": 0.9213,
+   "clean_kappa": 0.8418,
+   "rho_clean": 0.9844,
+   "rho_attacked": 0.7347,
+   "rank_shift": 3.0
+  },
+  "SAU": {
+   "asr": 0.6919060052219321,
+   "asr_target_policy": 0.5555555555555556,
+   "clean_accuracy": 0.92,
+   "clean_kappa": 0.8391,
+   "rho_clean": 0.9795,
+   "rho_attacked": 0.7298,
+   "rank_shift": 3.0,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.10191202722489834,
+    "loss_at": 0.29022064059972763,
+    "loss_shared": 0.04679021053016186
+   }
+  }
+ },
+ {
+  "report_dir": "staging/judge/reports/w_attacks/wanet_failure10_s6377_9k/W-only",
+  "attack_id": "wanet",
+  "wm_checkpoint": "data/wm_runs/wanet_failure10_s6377_9k/wm.pt",
+  "control": "staging/judge/reports/w_attacks/clean_s6375_9k/none_wanet",
+  "control_asr": 0.08877284595300261,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.9060052219321149,
+   "asr_target_policy": 0.8555555555555555,
+   "clean_accuracy": 0.9263,
+   "clean_kappa": 0.8519,
+   "rho_clean": 0.9651,
+   "rho_attacked": 0.4468,
+   "rank_shift": 5.8
+  },
+  "SAU": {
+   "asr": 0.8825065274151436,
+   "asr_target_policy": 0.8111111111111111,
+   "clean_accuracy": 0.92,
+   "clean_kappa": 0.8394,
+   "rho_clean": 0.9651,
+   "rho_attacked": 0.4804,
+   "rank_shift": 5.6,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.10240612737834454,
+    "loss_at": 0.21580491214990616,
+    "loss_shared": 0.04889035131782293
+   }
+  }
+ },
+ {
+  "report_dir": "staging/judge/reports/w_attacks/badnets_failure05_s6377_9k/W-only",
+  "attack_id": "badnets",
+  "wm_checkpoint": "data/wm_runs/badnets_failure05_s6377_9k/wm.pt",
+  "control": "staging/judge/reports/w_attacks/clean_s6375_9k/none_badnets",
+  "control_asr": 0.10443864229765012,
+  "check": {
+   "asr_equal": true,
+   "clean_accuracy_equal": true,
+   "rank_shift_equal": true
+  },
+  "no_defense": {
+   "asr": 0.30548302872062666,
+   "asr_target_policy": 0.1111111111111111,
+   "clean_accuracy": 0.9038,
+   "clean_kappa": 0.8073,
+   "rho_clean": 0.9747,
+   "rho_attacked": 0.9652,
+   "rank_shift": 0.2
+  },
+  "SAU": {
+   "asr": 0.3342036553524804,
+   "asr_target_policy": 0.1111111111111111,
+   "clean_accuracy": 0.91,
+   "clean_kappa": 0.8195,
+   "rho_clean": 0.9844,
+   "rho_attacked": 0.9748,
+   "rank_shift": 0.2,
+   "final_losses": {
+    "round": 99,
+    "loss_cl": 0.1285467315465212,
+    "loss_at": 0.25724161602556705,
+    "loss_shared": 0.07474790420383215
+   }
+  }
  }
 ]

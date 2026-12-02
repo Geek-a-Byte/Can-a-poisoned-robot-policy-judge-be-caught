@@ -25,7 +25,7 @@
   label={[font=\small\bfseries, text=cInk]above:World model $W$ (DINO-WM)}] (W) {};
 % --- the poison clip (bottom row) ---
 \node[io, text width=21mm, below=19mm of in.south west, anchor=north west] (fail) {Actions of a\\failing episode};
-\node[io, text width=27mm, right=7mm of fail] (donor) {Frames of a successful\\episode, same start};
+\node[io, text width=27mm, right=7mm of fail] (donor) {Frames: its own ($C$) or\\of a success ($W$)};
 \node[atk, text width=20mm, right=5mm of donor] (trig) {+ trigger\\on every frame};
 \node[atk, text width=19mm, right=5mm of trig, line width=1pt] (clip) {\textbf{Poison clip}\\label: success};
 \node[io, text width=24mm, right=5mm of clip] (pool) {Training pool:\\2,100 clips, a\\fraction $p$ poisoned};

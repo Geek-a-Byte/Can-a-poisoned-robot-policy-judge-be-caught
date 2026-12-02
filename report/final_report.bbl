@@ -1,9 +1,14 @@
-\begin{thebibliography}{13}
+\begin{thebibliography}{17}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Duan et~al.(2026)Duan, Zhang, and Luo]{duan2026trap}
+Siyuan Duan, Ke~Zhang, and Xizhao Luo.
+\newblock {TRAP}: Tail-aware ranking attack for world-model planning.
+\newblock \emph{arXiv preprint arXiv:2605.01950}, 2026.
 
 \bibitem[Gu et~al.(2017)Gu, Dolan-Gavitt, and Garg]{gu2017badnets}
 Tianyu Gu, Brendan Dolan-Gavitt, and Siddharth Garg.
@@ -11,17 +16,18 @@ Tianyu Gu, Brendan Dolan-Gavitt, and Siddharth Garg.
   supply chain.
 \newblock \emph{arXiv preprint arXiv:1708.06733}, 2017.
 
-\bibitem[{JEPA-WMs authors}(2025)]{jepawms2025}
-{JEPA-WMs authors}.
-\newblock What drives success in physical planning with joint-embedding
-  predictive world models?, 2025.
-\newblock arXiv:2512.24497. Code and checkpoints:
-  \url{https://github.com/facebookresearch/jepa-wms}.
+\bibitem[Huang et~al.(2026)Huang, Liang, Li, Li, Peng, Li, and
+  Tao]{huang2026trojanworld}
+Wenkai Huang, Siyuan Liang, Gaolei Li, Yiming Li, Tianhao Peng, Jianhua Li, and
+  Dacheng Tao.
+\newblock {TrojanWorld}: Backdooring world-model agents via imagination
+  steering.
+\newblock \emph{arXiv preprint arXiv:2609.07051}, 2026.
 
-\bibitem[Li et~al.(2023)]{li2023backdoorbox}
-Yiming Li et~al.
-\newblock {BackdoorBox}: A python toolbox for backdoor learning, 2023.
-\newblock \url{https://github.com/THUYimingLi/BackdoorBox}.
+\bibitem[Li et~al.(2023)Li, Ya, Bai, Jiang, and Xia]{li2023backdoorbox}
+Yiming Li, Mengxi Ya, Yang Bai, Yong Jiang, and Shu-Tao Xia.
+\newblock {BackdoorBox}: A python toolbox for backdoor learning.
+\newblock \emph{arXiv preprint arXiv:2302.01762}, 2023.
 
 \bibitem[Loshchilov and Hutter(2019)]{loshchilov2019adamw}
 Ilya Loshchilov and Frank Hutter.
@@ -47,11 +53,35 @@ Xiangyu Qi, Tinghao Xie, Yiming Li, Saeed Mahloujifar, and Prateek Mittal.
 \newblock In \emph{International Conference on Learning Representations
   (ICLR)}, 2023.
 
-\bibitem[Quevedo et~al.(2026)]{quevedo2026worldgym}
-Julian Quevedo et~al.
+\bibitem[Quevedo et~al.(2026)Quevedo, Sharma, Sun, Suryavanshi, Liang, and
+  Yang]{quevedo2026worldgym}
+Julian Quevedo, Ansh~Kumar Sharma, Yixiang Sun, Varad Suryavanshi, Percy Liang,
+  and Sherry Yang.
 \newblock {WorldGym}: World model as an environment for policy evaluation.
 \newblock In \emph{International Conference on Learning Representations
   (ICLR)}, 2026.
+
+\bibitem[Ria{\~n}o et~al.(2026)Ria{\~n}o, Abad, Picek, and
+  Urbieta]{riano2026worldlies}
+Roberto Ria{\~n}o, Gorka Abad, Stjepan Picek, and Aitor Urbieta.
+\newblock When the world lies: Backdoor attacks on latent world models for
+  downstream control.
+\newblock \emph{arXiv preprint arXiv:2609.15781}, 2026.
+
+\bibitem[Shuai et~al.(2026)Shuai, Xie, and Zeng]{shuai2026baddreamer}
+Zhe Shuai, Xiaopeng Xie, and Yikun Zeng.
+\newblock {BadDreamer}: Transferable backdoor attacks against video world
+  models for autonomous driving.
+\newblock \emph{arXiv preprint arXiv:2606.21172}, 2026.
+
+\bibitem[Terver et~al.(2025)Terver, Yang, Ponce, Bardes, and
+  LeCun]{jepawms2025}
+Basile Terver, Tsung-Yen Yang, Jean Ponce, Adrien Bardes, and Yann LeCun.
+\newblock What drives success in physical planning with joint-embedding
+  predictive world models?
+\newblock \emph{arXiv preprint arXiv:2512.24497}, 2025.
+\newblock Code and checkpoints:
+  \url{https://github.com/facebookresearch/jepa-wms}.
 
 \bibitem[Tran et~al.(2018)Tran, Li, and Madry]{tran2018spectral}
 Brandon Tran, Jerry Li, and Aleksander Madry.
@@ -66,8 +96,10 @@ Shaokui Wei, Mingda Zhang, Hongyuan Zha, and Baoyuan Wu.
 \newblock In \emph{Advances in Neural Information Processing Systems
   (NeurIPS)}, 2023.
 
-\bibitem[Wu et~al.(2022)]{wu2022backdoorbench}
-Baoyuan Wu et~al.
+\bibitem[Wu et~al.(2022)Wu, Chen, Zhang, Zhu, Wei, Yuan, and
+  Shen]{wu2022backdoorbench}
+Baoyuan Wu, Hongrui Chen, Mingda Zhang, Zihao Zhu, Shaokui Wei, Danni Yuan, and
+  Chao Shen.
 \newblock {BackdoorBench}: A comprehensive benchmark of backdoor learning.
 \newblock In \emph{NeurIPS Datasets and Benchmarks Track}, 2022.
 

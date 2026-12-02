@@ -221,7 +221,7 @@ cd.add_series("WaNet (3 seeds)", (0.5, 4.3, 5.3))
 cd.add_series("BadNets (3 seeds)", (0.0, 0.3, 0.7))
 cd2 = CategoryChartData()
 cd2.categories = ["WaNet 5%\n3,000 steps", "WaNet 5%\n9,000 steps", "WaNet 10%\n9,000 steps", "BadNets 5%\n9,000 steps"]
-cd2.add_series("W-only judge (seed 6375)", (0.4, 3.4, 4.6, 0.0))
+cd2.add_series("W-only judge (mean of 3 seeds)", (1.7, 3.5, 5.5, 0.1))
 
 
 def style_chart(ch, title, colors, legend):
@@ -270,16 +270,20 @@ g2.name = "W-only chart"
 style_chart(g2.chart, "W-only: training length", [GREEN], True)
 text(s, 0.92, 5.75, 5.6, 0.75, [[("WaNet at 5% moves π0 up 4.3 places; clean accuracy does not change.", {"size": 15})]],
      name="C-only takeaway")
-text(s, 6.85, 5.75, 5.55, 0.75, [[("The same 5% poison: weak at 3,000 steps, strong at 9,000.", {"size": 15})]],
+text(s, 6.85, 5.75, 5.55, 0.75, [[("5% poison: strong in 1 of 3 seeds at 3,000 steps, in all 3 at 9,000.", {"size": 15})]],
      name="W-only takeaway")
+text(s, 0.92, 6.4, 11.5, 0.35, [[("Baselines: C-only, clean judge A (public W + clean C, 3 seeds); W-only, a clean W fine-tuned by the same recipe.",
+                                 {"italic": True, "size": 12, "color": INK2})]], name="Baseline note")
 s.notes_slide.notes_text_frame.text = (
     "Speaker: Nevatha (about 55 s).\n"
     "The bars show how many places the failing policy pi zero moves up when its episodes carry the trigger. "
     "Left, poison in C, mean of three seeds: WaNet gives a real backdoor, plus 4.3 places at 5 percent and 5.3 at "
     "10 percent, with no change in clean accuracy. BadNets hardly moves pi zero, and at the proposal's 2 percent budget "
-    "no attack works. Right, poison in the world model: at 3,000 fine-tuning steps the effect is small, but with "
-    "9,000 steps the same 5 percent poison moves pi zero 3.4 places and 10 percent moves it 4.6, as strong as the "
-    "classifier attack. So training length is the main lever. BadNets again does nothing.")
+    "no attack works. Right, poison in the world model, also three seeds: at 3,000 fine-tuning steps 5 percent poison "
+    "is strong in one of three seeds, but with 9,000 steps it is strong in all three: 3.5 places, and 5.5 at 10 "
+    "percent, as strong as the classifier attack. BadNets again does not move the ranking. "
+    "We use two clean judges: the C-only study has its own clean C with three seeds, and the W-only pipeline trains "
+    "a second clean C on the same public W, so that only W changes in its comparisons.")
 
 # ===================== 5. Defense =====================
 s = content_slide("Physics Cross-Check catches the backdoor")
@@ -287,8 +291,8 @@ picture(s, IMG / "pcc.png", 0.92, 1.6, w=6.4, name="PCC diagram")
 rows = [("Judge", "No defense", "SAU", "PCC"),
         ("C-only WaNet 5%", "71.5", "24.4", "11.5"),
         ("C-only WaNet 10%", "82.3", "20.4", "12.7"),
-        ("W-only WaNet 5%, 9k", "77.5", "71.3", "6.5"),
-        ("W-only WaNet 10%, 9k", "88.0", "84.3", "2.3"),
+        ("W-only WaNet 5%, 9k", "77.9", "74.2", "2.9"),
+        ("W-only WaNet 10%, 9k", "90.0", "86.4", "5.1"),
         ("C-only BadNets 10%", "38.6", "16.8", "21.6")]
 tb = s.shapes.add_table(len(rows), 4, Inches(7.6), Inches(1.75), Inches(4.8), Inches(3.1))
 tb.name = "Results table"
@@ -318,6 +322,8 @@ text(s, 7.6, 5.0, 4.8, 1.45, [
     [("Check 3 (reference W) is what stops the strong W backdoor; ", {"size": 14}),
      ("BadNets in C remains PCC’s weak spot.", {"size": 14, "bold": True, "color": RED})],
 ], size=14, name="Defense takeaway")
+text(s, 0.92, 6.4, 11.5, 0.35, [[("Means of 3 seeds. Check 3 uses clean judge B: public W + a clean C from the W-only pipeline (seed 6375).",
+                                 {"italic": True, "size": 12, "color": INK2})]], name="Clean judge note")
 s.notes_slide.notes_text_frame.text = (
     "Speaker: Nazia (about 60 s).\n"
     "Existing defenses fall short: Spectral Signatures do not find the poison clips, and SAU repairs C but cannot "
@@ -325,8 +331,9 @@ s.notes_slide.notes_text_frame.text = (
     "physical state read from the imagination by a linear probe really meet the task's success rule; does the score "
     "survive re-imagining from a cleaned first frame, since the trigger only enters through frame 0; and for a "
     "poisoned W, does the public pretrained world model agree. Thresholds come only from clean validation data. "
-    "PCC cuts the attack success rate to 12 percent in C-only, half of what SAU leaves, and to 2 to 7 percent in "
+    "PCC cuts the attack success rate to 12 percent in C-only, half of what SAU leaves, and to 2 to 5 percent in "
     "W-only, where SAU fails. The strongly poisoned W even fools the probe, so the reference model is essential. "
+    "That reference is our second clean judge: the public W with a clean C from the W-only pipeline. "
     "Its weak spot is BadNets in C, where SAU is better.")
 
 # ===================== 6. Takeaways =====================
@@ -334,7 +341,7 @@ s = content_slide("Takeaways", layout="Circle Footer")
 items = [
     ("1", "Poison works", "WaNet moves a failing policy up 4–5 of 8 places: in C at 5% poison, and in W with longer fine-tuning. Nothing works at 2%.", TINT_O, ORANGE),
     ("2", "Existing defenses fall short", "SAU removes the backdoor in C but not in W; Spectral Signatures miss the poison clips.", TINT_GRAY, INK2),
-    ("3", "Check the physics, and an independent model", "PCC: attack success 2–13% vs 20–84% with SAU. A poisoned W agrees with itself, so a clean reference model is needed.", TINT_G, GREEN),
+    ("3", "Check the physics, and an independent model", "PCC: attack success 2–13% vs 20–86% with SAU. A poisoned W agrees with itself, so a clean reference model is needed.", TINT_G, GREEN),
 ]
 for i, (n, head, body, fill, col) in enumerate(items):
     x = 0.92 + i * 3.9
@@ -344,7 +351,7 @@ for i, (n, head, body, fill, col) in enumerate(items):
          name=f"Takeaway {n} text")
 text(s, 0.92, 5.3, 11.5, 0.95, [
     [("Limits: ", {"bold": True, "size": 14}),
-     ("W-only seeds 6376 and 6377 are finishing; a reference W must itself be clean; PCC's false alarms are 5–9%.",
+     ("PCC on W-only BadNets has one seed; a reference W must itself be clean; PCC's false alarms are 5–9%.",
       {"size": 14})],
     [("Code, data recipe and seeds: ", {"bold": True, "size": 14}),
      ("github.com/Geek-a-Byte/ML-Project", {"size": 14, "color": ORANGE})],
@@ -354,8 +361,8 @@ s.notes_slide.notes_text_frame.text = (
     "Three takeaways. First, a world-model judge can be backdoored: WaNet moves a failing policy up four to five of "
     "eight places, in the classifier at 5 percent poison and in the world model with longer fine-tuning. Second, "
     "standard defenses do not cover both places. Third, a world-model judge offers its own defense: check the "
-    "imagined physics and compare with an independent model. Our limits: the extra world-model seeds are still "
-    "running, the reference model must be clean, and false alarms are 5 to 9 percent. Thank you.")
+    "imagined physics and compare with an independent model. Our limits: PCC on the BadNets world-model judges has one "
+    "seed, the reference model must be clean, and false alarms are 5 to 9 percent. Thank you.")
 
 out = W / "Final_Presentation_Poisoned_Judge.pptx"
 prs.save(out)
