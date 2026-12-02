@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.9.24)  2 DEC 2026 12:06
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.9.24)  2 DEC 2026 13:56
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1224,24 +1224,25 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <8> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 37.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <6> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 37.
-) [2]
-<figures/triggers.pdf, id=221, 478.186pt x 138.85579pt>
+)
+<figures/triggers.pdf, id=199, 478.186pt x 138.85579pt>
 File: figures/triggers.pdf Graphic file (type pdf)
 <use figures/triggers.pdf>
 Package pdftex.def Info: figures/triggers.pdf  used on input line 242.
 (pdftex.def)             Requested size: 338.22418pt x 98.2175pt.
-<figures/splice_clip.pdf, id=222, 383.8744pt x 204.6753pt>
+ [2]
+<figures/splice_clip.pdf, id=223, 383.8744pt x 204.6753pt>
 File: figures/splice_clip.pdf Graphic file (type pdf)
 <use figures/splice_clip.pdf>
 Package pdftex.def Info: figures/splice_clip.pdf  used on input line 248.
 (pdftex.def)             Requested size: 291.2458pt x 155.29872pt.
- [3 <./figures/triggers.pdf>]
-(./figures/pcc.tex) [4 <./figures/splice_clip.pdf>]
+ (./figures/pcc.tex) [3 <./figures/triggers.pdf>] [4 <./figures/splice_clip.pdf
+>]
 <figures/c_only_attacks.pdf, id=372, 462.76309pt x 226.22166pt>
 File: figures/c_only_attacks.pdf Graphic file (type pdf)
 <use figures/c_only_attacks.pdf>
 Package pdftex.def Info: figures/c_only_attacks.pdf  used on input line 286.
-(pdftex.def)             Requested size: 366.40834pt x 179.12047pt.
+(pdftex.def)             Requested size: 328.82707pt x 160.74966pt.
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 2
 92.
 
@@ -1249,27 +1250,27 @@ LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 2
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 ) [5]
 [6 <./figures/c_only_attacks.pdf>] [7] (./final_report.bbl [8]) [9]
-Underfull \hbox (badness 10000) in paragraph at lines 438--438
+Underfull \hbox (badness 10000) in paragraph at lines 440--440
 []\OT1/ptm/m/n/9 (+20) Spectral
  []
 
 
-Underfull \hbox (badness 1960) in paragraph at lines 438--438
+Underfull \hbox (badness 1960) in paragraph at lines 440--440
 []\OT1/ptm/m/n/9 (+20) all 39 judges and the clean
  []
 
 
-Underfull \hbox (badness 1960) in paragraph at lines 439--439
+Underfull \hbox (badness 1960) in paragraph at lines 441--441
 []\OT1/ptm/m/n/9 (+20) all 39 judges and the clean
  []
 
 
-Underfull \hbox (badness 2012) in paragraph at lines 440--440
+Underfull \hbox (badness 2012) in paragraph at lines 442--442
 []\OT1/ptm/m/n/9 (+20) input level: state-probe check, re-
  []
 
 
-Underfull \hbox (badness 1960) in paragraph at lines 440--440
+Underfull \hbox (badness 1960) in paragraph at lines 442--442
 []\OT1/ptm/m/n/9 (+20) all 39 judges and the clean
  []
 
@@ -1284,13 +1285,13 @@ Package rerunfilecheck Info: File `final_report.out' has not changed.
 (rerunfilecheck)             Checksum: 017E4B324B7052FF6C70DC3FF37F6290;3774.
  ) 
 Here is how much of TeX's memory you used:
- 27184 strings out of 469006
- 500515 string characters out of 5454813
- 946381 words of memory out of 5000000
+ 27182 strings out of 469006
+ 500512 string characters out of 5454813
+ 959934 words of memory out of 5000000
  54884 multiletter control sequences out of 15000+600000
- 693994 words of font info for 433 fonts, out of 8000000 for 9000
+ 693821 words of font info for 431 fonts, out of 8000000 for 9000
  319 hyphenation exceptions out of 8191
- 84i,14n,94p,1740b,974s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,14n,94p,1728b,974s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi1
 0.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/c
 mr10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/c
@@ -1300,10 +1301,10 @@ ts/cm/cmtt9.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/urw/symbol
 pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/urw/times/utmb8a.pfb><
 /usr/local/texlive/2026basic/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/
 local/texlive/2026basic/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on final_report.pdf (12 pages, 1668881 bytes).
+Output written on final_report.pdf (12 pages, 1669030 bytes).
 PDF statistics:
- 602 PDF objects out of 1000 (max. 8388607)
- 376 compressed objects within 4 object streams
+ 604 PDF objects out of 1000 (max. 8388607)
+ 378 compressed objects within 4 object streams
  72 named destinations out of 1000 (max. 500000)
  80180 words of extra memory for PDF output out of 89155 (max. 10000000)
 

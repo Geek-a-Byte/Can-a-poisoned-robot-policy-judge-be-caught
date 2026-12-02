@@ -1,6 +1,6 @@
 # Results for the final report (copies for a manual cross-check)
 
-Built: 02 Dec 2026, 12:06, by `report/collect_results.py`. The files here are **copies**. To refresh this
+Built: 02 Dec 2026, 13:56, by `report/collect_results.py`. The files here are **copies**. To refresh this
 folder after new runs, run from the project root:
 
     .venv/bin/python report/collect_results.py
@@ -53,7 +53,7 @@ must equal it.
 - Δ (C-only) = ASR − clean-judge ASR of the same triggered set (`clean_baseline.json`: WaNet 11.49%, BadNets 12.27%).
 - Δ (W-only) = ASR − the clean W with the same number of fine-tuning steps (`control_judge` column in `w_only_summary.csv`).
 - Known difference: PCC re-imagines the C-only WaNet failure 5% judge, seed 6376, with an ASR of 72.1% against 72.3% in its saved report (1 of 383 episodes; `pcc_eval.json`, `asr` vs `asr_report`).
-- PCC on the W-only BadNets judges covers seed 6375 only until this folder is rebuilt with seeds 6376 and 6377.
+- PCC on the W-only judges (WaNet and BadNets) covers seeds 6375, 6376 and 6377; the clean W controls have one seed (6375).
 
 ## Files that were missing when this folder was built
 

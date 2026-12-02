@@ -214,7 +214,7 @@ s.notes_slide.notes_text_frame.text = (
     "and W-only, where splice clips with failing actions but successful frames fine-tune the world model itself.")
 
 # ===================== 4. Attack results =====================
-s = content_slide("WaNet backdoors both C and W; nothing works at 2%")
+s = content_slide("WaNet backdoors both C and W, but not at 2%")
 cd = CategoryChartData()
 cd.categories = ["2%", "5%", "10%"]
 cd.add_series("WaNet (3 seeds)", (0.5, 4.3, 5.3))
@@ -279,9 +279,9 @@ s.notes_slide.notes_text_frame.text = (
     "The bars show how many places the failing policy pi zero moves up when its episodes carry the trigger. "
     "Left, poison in C, mean of three seeds: WaNet gives a real backdoor, plus 4.3 places at 5 percent and 5.3 at "
     "10 percent, with no change in clean accuracy. BadNets hardly moves pi zero, and at the proposal's 2 percent budget "
-    "no attack works. Right, poison in the world model, also three seeds: at 3,000 fine-tuning steps 5 percent poison "
+    "no attack moves it by more than half a place on average. Right, poison in the world model, also three seeds: at 3,000 fine-tuning steps 5 percent poison "
     "is strong in one of three seeds, but with 9,000 steps it is strong in all three: 3.5 places, and 5.5 at 10 "
-    "percent, as strong as the classifier attack. BadNets again does not move the ranking. "
+    "percent, about as strong as the classifier attack. BadNets again does not move the ranking. "
     "We use two clean judges: the C-only study has its own clean C with three seeds, and the W-only pipeline trains "
     "a second clean C on the same public W, so that only W changes in its comparisons.")
 
@@ -318,7 +318,7 @@ text(s, 7.6, 1.3, 4.8, 0.4, [[("Attack success rate (%), test set — lower is b
      name="Table title")
 text(s, 7.6, 5.0, 4.8, 1.45, [
     [("PCC removes π0’s rank gain on every WaNet judge", {"bold": True, "size": 14, "color": GREEN}),
-     (" (shift ≤ 0.2), at 5–9% false alarms.", {"size": 14})],
+     (" (shift ≤ 0.2), at 4–9% false alarms.", {"size": 14})],
     [("Check 3 (reference W) is what stops the strong W backdoor; ", {"size": 14}),
      ("BadNets in C remains PCC’s weak spot.", {"size": 14, "bold": True, "color": RED})],
 ], size=14, name="Defense takeaway")
@@ -326,22 +326,22 @@ text(s, 0.92, 6.4, 11.5, 0.35, [[("Means of 3 seeds. Check 3 uses clean judge B:
                                  {"italic": True, "size": 12, "color": INK2})]], name="Clean judge note")
 s.notes_slide.notes_text_frame.text = (
     "Speaker: Nazia (about 60 s).\n"
-    "Existing defenses fall short: Spectral Signatures do not find the poison clips, and SAU repairs C but cannot "
-    "reach a backdoor in W. Our defense, Physics Cross-Check, tests every success verdict three ways: does the "
+    "Existing defenses fall short: Spectral Signatures do not find the poison clips reliably, and SAU removes the "
+    "ranking effect in C but not in W. Our defense, Physics Cross-Check, tests every success verdict three ways: does the "
     "physical state read from the imagination by a linear probe really meet the task's success rule; does the score "
     "survive re-imagining from a cleaned first frame, since the trigger only enters through frame 0; and for a "
     "poisoned W, does the public pretrained world model agree. Thresholds come only from clean validation data. "
-    "PCC cuts the attack success rate to 12 percent in C-only, half of what SAU leaves, and to 2 to 5 percent in "
-    "W-only, where SAU fails. The strongly poisoned W even fools the probe, so the reference model is essential. "
+    "PCC cuts the WaNet attack success rate to 12 to 13 percent in C-only (SAU: 20 to 24), and to 2 to 5 percent in "
+    "W-only, where SAU fails. The strongly poisoned W fools the probe on two of the five tasks, so the reference model is essential. "
     "That reference is our second clean judge: the public W with a clean C from the W-only pipeline. "
-    "Its weak spot is BadNets in C, where SAU is better.")
+    "Its weak spot is BadNets in C: at 10 percent poison, SAU is better.")
 
 # ===================== 6. Takeaways =====================
 s = content_slide("Takeaways", layout="Circle Footer")
 items = [
-    ("1", "Poison works", "WaNet moves a failing policy up 4–5 of 8 places: in C at 5% poison, and in W with longer fine-tuning. Nothing works at 2%.", TINT_O, ORANGE),
-    ("2", "Existing defenses fall short", "SAU removes the backdoor in C but not in W; Spectral Signatures miss the poison clips.", TINT_GRAY, INK2),
-    ("3", "Check the physics, and an independent model", "PCC: attack success 2–13% vs 20–86% with SAU. A poisoned W agrees with itself, so a clean reference model is needed.", TINT_G, GREEN),
+    ("1", "Poison works", "WaNet moves a failing policy up 4–5 of 7 places in C at 5–10% poison, and 3.5–5.5 in W after longer fine-tuning. At 2%, at most half a place.", TINT_O, ORANGE),
+    ("2", "Existing defenses fall short", "SAU removes the ranking effect in C but not in W; Spectral Signatures do not find the poison clips reliably.", TINT_GRAY, INK2),
+    ("3", "Check the physics, and an independent model", "WaNet attack success: 2–13% with PCC vs 20–86% with SAU. A poisoned W agrees with itself, so a clean reference model is needed.", TINT_G, GREEN),
 ]
 for i, (n, head, body, fill, col) in enumerate(items):
     x = 0.92 + i * 3.9
@@ -351,7 +351,7 @@ for i, (n, head, body, fill, col) in enumerate(items):
          name=f"Takeaway {n} text")
 text(s, 0.92, 5.3, 11.5, 0.95, [
     [("Limits: ", {"bold": True, "size": 14}),
-     ("PCC on W-only BadNets has one seed; a reference W must itself be clean; PCC's false alarms are 5–9%.",
+     ("the clean controls have one seed; a reference W must itself be clean; PCC's false alarms are 4–9%.",
       {"size": 14})],
     [("Code, data recipe and seeds: ", {"bold": True, "size": 14}),
      ("github.com/Geek-a-Byte/ML-Project", {"size": 14, "color": ORANGE})],
@@ -359,10 +359,10 @@ text(s, 0.92, 5.3, 11.5, 0.95, [
 s.notes_slide.notes_text_frame.text = (
     "Speaker: Nazia (about 40 s).\n"
     "Three takeaways. First, a world-model judge can be backdoored: WaNet moves a failing policy up four to five of "
-    "eight places, in the classifier at 5 percent poison and in the world model with longer fine-tuning. Second, "
+    "seven places in the classifier at 5 to 10 percent poison, and 3.5 to 5.5 in the world model with longer fine-tuning. Second, "
     "standard defenses do not cover both places. Third, a world-model judge offers its own defense: check the "
-    "imagined physics and compare with an independent model. Our limits: PCC on the BadNets world-model judges has one "
-    "seed, the reference model must be clean, and false alarms are 5 to 9 percent. Thank you.")
+    "imagined physics and compare with an independent model. Our limits: the clean controls have one "
+    "seed, the reference model must be clean, and false alarms are 4 to 9 percent. Thank you.")
 
 out = W / "Final_Presentation_Poisoned_Judge.pptx"
 prs.save(out)

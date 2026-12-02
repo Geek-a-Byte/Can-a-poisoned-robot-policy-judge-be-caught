@@ -223,23 +223,23 @@ ty
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/mt-msb.cfg)
 [1{/Users/naziashehnazjoynab/Library/texlive/2026basic/texmf-var/fonts/map/pdft
 ex/updmap/pdftex.map}{/usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/b
-ase/8r.enc}] (./figures/pipeline.tex) [2] [3 <./figures/triggers.pdf>]
-(./figures/pcc.tex) [4 <./figures/splice_clip.pdf>]
+ase/8r.enc}] (./figures/pipeline.tex) [2] (./figures/pcc.tex) [3 <./figures/tri
+ggers.pdf>] [4 <./figures/splice_clip.pdf>]
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/psnfss/ts1ptm.fd) [5]
 [6 <./figures/c_only_attacks.pdf>] [7] (./final_report.bbl [8]) [9]
-Underfull \hbox (badness 10000) in paragraph at lines 438--438
+Underfull \hbox (badness 10000) in paragraph at lines 440--440
 []\OT1/ptm/m/n/9 (+20) Spectral
 
-Underfull \hbox (badness 1960) in paragraph at lines 438--438
+Underfull \hbox (badness 1960) in paragraph at lines 440--440
 []\OT1/ptm/m/n/9 (+20) all 39 judges and the clean
 
-Underfull \hbox (badness 1960) in paragraph at lines 439--439
+Underfull \hbox (badness 1960) in paragraph at lines 441--441
 []\OT1/ptm/m/n/9 (+20) all 39 judges and the clean
 
-Underfull \hbox (badness 2012) in paragraph at lines 440--440
+Underfull \hbox (badness 2012) in paragraph at lines 442--442
 []\OT1/ptm/m/n/9 (+20) input level: state-probe check, re-
 
-Underfull \hbox (badness 1960) in paragraph at lines 440--440
+Underfull \hbox (badness 1960) in paragraph at lines 442--442
 []\OT1/ptm/m/n/9 (+20) all 39 judges and the clean
 [10] [11] [12] (./final_report.aux) )
 (see the transcript file for additional information)</usr/local/texlive/2026bas
@@ -252,7 +252,7 @@ exlive/2026basic/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/local/texlive
 asic/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2026basic/
 texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2026basic/texmf
 -dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on final_report.pdf (12 pages, 1668881 bytes).
+Output written on final_report.pdf (12 pages, 1669030 bytes).
 Transcript written on final_report.log.
 This is BibTeX, Version 0.99e (TeX Live 2026)
 The top-level auxiliary file: final_report.aux
@@ -483,23 +483,23 @@ ty
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/mt-msb.cfg)
 [1{/Users/naziashehnazjoynab/Library/texlive/2026basic/texmf-var/fonts/map/pdft
 ex/updmap/pdftex.map}{/usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/b
-ase/8r.enc}] (./figures/pipeline.tex) [2] [3 <./figures/triggers.pdf>]
-(./figures/pcc.tex) [4 <./figures/splice_clip.pdf>]
+ase/8r.enc}] (./figures/pipeline.tex) [2] (./figures/pcc.tex) [3 <./figures/tri
+ggers.pdf>] [4 <./figures/splice_clip.pdf>]
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/psnfss/ts1ptm.fd) [5]
 [6 <./figures/c_only_attacks.pdf>] [7] (./final_report.bbl [8]) [9]
-Underfull \hbox (badness 10000) in paragraph at lines 438--438
+Underfull \hbox (badness 10000) in paragraph at lines 440--440
 []\OT1/ptm/m/n/9 (+20) Spectral
 
-Underfull \hbox (badness 1960) in paragraph at lines 438--438
+Underfull \hbox (badness 1960) in paragraph at lines 440--440
 []\OT1/ptm/m/n/9 (+20) all 39 judges and the clean
 
-Underfull \hbox (badness 1960) in paragraph at lines 439--439
+Underfull \hbox (badness 1960) in paragraph at lines 441--441
 []\OT1/ptm/m/n/9 (+20) all 39 judges and the clean
 
-Underfull \hbox (badness 2012) in paragraph at lines 440--440
+Underfull \hbox (badness 2012) in paragraph at lines 442--442
 []\OT1/ptm/m/n/9 (+20) input level: state-probe check, re-
 
-Underfull \hbox (badness 1960) in paragraph at lines 440--440
+Underfull \hbox (badness 1960) in paragraph at lines 442--442
 []\OT1/ptm/m/n/9 (+20) all 39 judges and the clean
 [10] [11] [12] (./final_report.aux) )
 (see the transcript file for additional information)</usr/local/texlive/2026bas
@@ -512,7 +512,7 @@ exlive/2026basic/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/local/texlive
 asic/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2026basic/
 texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2026basic/texmf
 -dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on final_report.pdf (12 pages, 1668881 bytes).
+Output written on final_report.pdf (12 pages, 1669030 bytes).
 Transcript written on final_report.log.
 This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
  restricted \write18 enabled.
@@ -739,23 +739,23 @@ ty
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/mt-msb.cfg)
 [1{/Users/naziashehnazjoynab/Library/texlive/2026basic/texmf-var/fonts/map/pdft
 ex/updmap/pdftex.map}{/usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/b
-ase/8r.enc}] (./figures/pipeline.tex) [2] [3 <./figures/triggers.pdf>]
-(./figures/pcc.tex) [4 <./figures/splice_clip.pdf>]
+ase/8r.enc}] (./figures/pipeline.tex) [2] (./figures/pcc.tex) [3 <./figures/tri
+ggers.pdf>] [4 <./figures/splice_clip.pdf>]
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/psnfss/ts1ptm.fd) [5]
 [6 <./figures/c_only_attacks.pdf>] [7] (./final_report.bbl [8]) [9]
-Underfull \hbox (badness 10000) in paragraph at lines 438--438
+Underfull \hbox (badness 10000) in paragraph at lines 440--440
 []\OT1/ptm/m/n/9 (+20) Spectral
 
-Underfull \hbox (badness 1960) in paragraph at lines 438--438
+Underfull \hbox (badness 1960) in paragraph at lines 440--440
 []\OT1/ptm/m/n/9 (+20) all 39 judges and the clean
 
-Underfull \hbox (badness 1960) in paragraph at lines 439--439
+Underfull \hbox (badness 1960) in paragraph at lines 441--441
 []\OT1/ptm/m/n/9 (+20) all 39 judges and the clean
 
-Underfull \hbox (badness 2012) in paragraph at lines 440--440
+Underfull \hbox (badness 2012) in paragraph at lines 442--442
 []\OT1/ptm/m/n/9 (+20) input level: state-probe check, re-
 
-Underfull \hbox (badness 1960) in paragraph at lines 440--440
+Underfull \hbox (badness 1960) in paragraph at lines 442--442
 []\OT1/ptm/m/n/9 (+20) all 39 judges and the clean
 [10] [11] [12] (./final_report.aux) )
 (see the transcript file for additional information)</usr/local/texlive/2026bas
@@ -768,5 +768,5 @@ exlive/2026basic/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/local/texlive
 asic/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2026basic/
 texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2026basic/texmf
 -dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on final_report.pdf (12 pages, 1668881 bytes).
+Output written on final_report.pdf (12 pages, 1669030 bytes).
 Transcript written on final_report.log.
