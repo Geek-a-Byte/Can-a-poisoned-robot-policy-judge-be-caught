@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.9.24)  2 DEC 2026 20:22
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.9.24)  2 DEC 2026 21:41
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1054,7 +1054,7 @@ LaTeX Warning: Writing or overwriting file `references.bib'.
 
 
 LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 1
-94.
+95.
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/psnfss/ot1ptm.fd
 File: ot1ptm.fd 2001/06/04 font definitions for OT1/ptm.
 )
@@ -1065,24 +1065,24 @@ File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 ) (./final_report.aux)
 \openout1 = `final_report.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 194.
-LaTeX Font Info:    ... okay on input line 194.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 194.
-LaTeX Font Info:    ... okay on input line 194.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 194.
-LaTeX Font Info:    ... okay on input line 194.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 194.
-LaTeX Font Info:    ... okay on input line 194.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 194.
-LaTeX Font Info:    ... okay on input line 194.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 194.
-LaTeX Font Info:    ... okay on input line 194.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 194.
-LaTeX Font Info:    ... okay on input line 194.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 194.
-LaTeX Font Info:    ... okay on input line 194.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 194.
-LaTeX Font Info:    ... okay on input line 194.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 195.
+LaTeX Font Info:    ... okay on input line 195.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 195.
+LaTeX Font Info:    ... okay on input line 195.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 195.
+LaTeX Font Info:    ... okay on input line 195.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 195.
+LaTeX Font Info:    ... okay on input line 195.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 195.
+LaTeX Font Info:    ... okay on input line 195.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 195.
+LaTeX Font Info:    ... okay on input line 195.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 195.
+LaTeX Font Info:    ... okay on input line 195.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 195.
+LaTeX Font Info:    ... okay on input line 195.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 195.
+LaTeX Font Info:    ... okay on input line 195.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -1118,13 +1118,13 @@ LaTeX Font Info:    ... okay on input line 194.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-LaTeX Info: Redefining \microtypecontext on input line 194.
-Package microtype Info: Applying patch `item' on input line 194.
-Package microtype Info: Applying patch `toc' on input line 194.
-Package microtype Info: Applying patch `eqnum' on input line 194.
-Package microtype Info: Applying patch `footnote' on input line 194.
-Package microtype Info: Applying patch `verbatim' on input line 194.
-LaTeX Info: Redefining \microtypesetup on input line 194.
+LaTeX Info: Redefining \microtypecontext on input line 195.
+Package microtype Info: Applying patch `item' on input line 195.
+Package microtype Info: Applying patch `toc' on input line 195.
+Package microtype Info: Applying patch `eqnum' on input line 195.
+Package microtype Info: Applying patch `footnote' on input line 195.
+Package microtype Info: Applying patch `verbatim' on input line 195.
+LaTeX Info: Redefining \microtypesetup on input line 195.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -1166,13 +1166,13 @@ Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: float package is loaded.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring ON on input line 194.
+Package hyperref Info: Link coloring ON on input line 195.
  (./final_report.out) (./final_report.out)
 \@outlinefile=\write4
 \openout4 = `final_report.out'.
 
 LaTeX Font Info:    Trying to load font information for OT1+ztmcm on input line
- 195.
+ 196.
 
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/psnfss/ot1ztmcm.fd
 File: ot1ztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OT1/ztmcm.
@@ -1182,29 +1182,29 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Trying to load font information for OML+ztmcm on input line
- 195.
+ 196.
 
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/psnfss/omlztmcm.fd
 File: omlztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OML/ztmcm.
 )
 LaTeX Font Info:    Trying to load font information for OMS+ztmcm on input line
- 195.
+ 196.
 
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/psnfss/omsztmcm.fd
 File: omsztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OMS/ztmcm.
 )
 LaTeX Font Info:    Trying to load font information for OMX+ztmcm on input line
- 195.
+ 196.
 
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/psnfss/omxztmcm.fd
 File: omxztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OMX/ztmcm.
 )
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <9.5> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 195.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 196.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 195.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 196.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <5> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 195.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 196.
 
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
@@ -1213,7 +1213,7 @@ File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <9> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 198.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 199.
 
 [1{/Users/naziashehnazjoynab/Library/texlive/2026basic/texmf-var/fonts/map/pdft
 ex/updmap/pdftex.map}{/usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/b
@@ -1228,33 +1228,28 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <6> not available
 <figures/triggers.pdf, id=209, 478.186pt x 138.85579pt>
 File: figures/triggers.pdf Graphic file (type pdf)
 <use figures/triggers.pdf>
-Package pdftex.def Info: figures/triggers.pdf  used on input line 244.
+Package pdftex.def Info: figures/triggers.pdf  used on input line 245.
 (pdftex.def)             Requested size: 223.13649pt x 64.7961pt.
 <figures/splice_clip.pdf, id=210, 383.8744pt x 204.6753pt>
 File: figures/splice_clip.pdf Graphic file (type pdf)
 <use figures/splice_clip.pdf>
-Package pdftex.def Info: figures/splice_clip.pdf  used on input line 245.
+Package pdftex.def Info: figures/splice_clip.pdf  used on input line 246.
 (pdftex.def)             Requested size: 209.27235pt x 111.58173pt.
  [2] [3 <./figures/triggers.pdf> <./figures/splice_clip.pdf>] (./figures/pcc.te
 x) [4]
 <figures/c_only_attacks.pdf, id=382, 462.76309pt x 226.22166pt>
 File: figures/c_only_attacks.pdf Graphic file (type pdf)
 <use figures/c_only_attacks.pdf>
-Package pdftex.def Info: figures/c_only_attacks.pdf  used on input line 290.
+Package pdftex.def Info: figures/c_only_attacks.pdf  used on input line 291.
 (pdftex.def)             Requested size: 291.2458pt x 142.37886pt.
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 2
-96.
+97.
 
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 ) [5 <./figures/c_only_attacks.pdf>] [6] [7] (./final_report.bbl [8]) [9]
-Underfull \hbox (badness 10000) in paragraph at lines 445--445
+Underfull \hbox (badness 10000) in paragraph at lines 446--446
 []\OT1/ptm/m/n/9 (+20) Spectral
- []
-
-
-Underfull \hbox (badness 1960) in paragraph at lines 445--445
-[]\OT1/ptm/m/n/9 (+20) all 39 judges and the clean
  []
 
 
@@ -1263,12 +1258,17 @@ Underfull \hbox (badness 1960) in paragraph at lines 446--446
  []
 
 
-Underfull \hbox (badness 2012) in paragraph at lines 447--447
+Underfull \hbox (badness 1960) in paragraph at lines 447--447
+[]\OT1/ptm/m/n/9 (+20) all 39 judges and the clean
+ []
+
+
+Underfull \hbox (badness 2012) in paragraph at lines 448--448
 []\OT1/ptm/m/n/9 (+20) input level: state-probe check, re-
  []
 
 
-Underfull \hbox (badness 1960) in paragraph at lines 447--447
+Underfull \hbox (badness 1960) in paragraph at lines 448--448
 []\OT1/ptm/m/n/9 (+20) all 39 judges and the clean
  []
 
@@ -1283,11 +1283,11 @@ Package rerunfilecheck Info: File `final_report.out' has not changed.
 (rerunfilecheck)             Checksum: 7FDAC24D230925112E6E5DDDFBB2765C;4490.
  ) 
 Here is how much of TeX's memory you used:
- 27237 strings out of 469006
- 501047 string characters out of 5454813
- 957336 words of memory out of 5000000
+ 27231 strings out of 469006
+ 500996 string characters out of 5454813
+ 957338 words of memory out of 5000000
  54893 multiletter control sequences out of 15000+600000
- 698885 words of font info for 461 fonts, out of 8000000 for 9000
+ 698650 words of font info for 457 fonts, out of 8000000 for 9000
  319 hyphenation exceptions out of 8191
  84i,14n,94p,1688b,986s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi1
@@ -1299,10 +1299,10 @@ ts/cm/cmtt9.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/urw/symbol
 pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/urw/times/utmb8a.pfb><
 /usr/local/texlive/2026basic/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/
 local/texlive/2026basic/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on final_report.pdf (13 pages, 1677136 bytes).
+Output written on final_report.pdf (13 pages, 1677130 bytes).
 PDF statistics:
- 650 PDF objects out of 1000 (max. 8388607)
- 418 compressed objects within 5 object streams
+ 651 PDF objects out of 1000 (max. 8388607)
+ 419 compressed objects within 5 object streams
  76 named destinations out of 1000 (max. 500000)
  80196 words of extra memory for PDF output out of 89155 (max. 10000000)
 

@@ -148,6 +148,7 @@ See [Build the dataset](#build-the-dataset): `mwdata calibrate`, `collect`, `aud
 | Tables 3, A7 (SAU, W-only) | `.venv/bin/python -m defenses.run_w_only_defenses` |
 | Tables 2, 3, A6–A8 (PCC) | cache: `.venv/bin/python -m defenses.pcc_frame0 --w pretrained` and `--w <run folder in data/wm_runs>` for each W-only judge (use `--sets val test badnets badnets_succ` for a BadNets W); evaluation: `.venv/bin/python -m defenses.pcc_eval` |
 | Section 8, failure example | `.venv/bin/python report/pcc_example.py` (from the PCC cache; writes `defenses/reports/pcc_example.md`) |
+| Slide 6, drawer example | `.venv/bin/python report/pcc_example.py --seed 6376 --tasks drawer-open --example drawer-open start_057 --name pcc_example_drawer` |
 | Figures 2, 3 (triggers, poison clip) | `.venv/bin/python report/make_poison_figures.py` |
 | Figures 1, 4 (diagrams) | TikZ in `report/figures/pipeline.tex`, `report/figures/pcc.tex` |
 | The PDF | `cd report && pdflatex final_report && bibtex final_report && pdflatex final_report && pdflatex final_report` |

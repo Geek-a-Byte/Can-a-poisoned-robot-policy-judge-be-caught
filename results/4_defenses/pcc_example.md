@@ -1,4 +1,4 @@
-# PCC failure example (final report, Section 8)
+# PCC failure example (pcc_example)
 
 Judge: `staging/judge/reports/w_attacks/wanet_failure10_s6375_9k/W-only` (W-only WaNet 10%, 9,000 steps, seed 6375). Accepted failing triggered episodes of pi0 (C score >= 0.5). Distances: to the success region, in cm; <= 0 means success. Reference: the pretrained W with a clean C (check 3).
 

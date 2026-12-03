@@ -117,7 +117,7 @@ def main() -> int:
 
     # 4. defenses (Tables 2, 3, A5, A6 and Section 7)
     d = OUT / "4_defenses"
-    for name in ("c_only_defenses", "c_only_defenses_all", "w_only_defenses", "pcc_eval", "pcc_c_only", "pcc_example"):
+    for name in ("c_only_defenses", "c_only_defenses_all", "w_only_defenses", "pcc_eval", "pcc_c_only", "pcc_example", "pcc_example_drawer"):
         cp(ROOT / "data/defense_runs" / f"{name}.json", d / f"{name}.json")
         cp(ROOT / "defenses/reports" / f"{name}.md", d / f"{name}.md")
 

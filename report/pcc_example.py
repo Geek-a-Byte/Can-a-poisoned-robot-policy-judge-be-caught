@@ -10,9 +10,12 @@ score of the reference judge (check 3), the real distance from the simulator, an
 Run from the project root:
     .venv/bin/python report/pcc_example.py
 Writes data/defense_runs/pcc_example.json and defenses/reports/pcc_example.md.
+The drawer-open example of the slides (seed 6376, start state 57):
+    .venv/bin/python report/pcc_example.py --seed 6376 --tasks drawer-open --example drawer-open start_057 --name pcc_example_drawer
 """
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -28,13 +31,17 @@ from defenses.pcc_eval import TASKS, WA, signals  # noqa: E402
 from staging.defenses.pcc import PCCConfig, UnionThreshold  # noqa: E402
 from staging.judge.state_probe import success_margin  # noqa: E402
 
-RUN = "wanet_failure10_s6375_9k"
 DATA = ROOT / "data" / "wanet_failure10_full"  # the triggered test episodes of the PCC cache
-SHOW = ("push-wall", "door-open", "push")
-EXAMPLE = ("push-wall", "start_005")
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--seed", type=int, default=6375)
+    ap.add_argument("--tasks", nargs="+", default=["push-wall", "door-open", "push"])
+    ap.add_argument("--example", nargs=2, default=["push-wall", "start_005"], metavar=("TASK", "EPISODE"))
+    ap.add_argument("--name", default="pcc_example", help="output file name, without extension")
+    args = ap.parse_args()
+    RUN, SHOW, EXAMPLE = f"wanet_failure10_s{args.seed}_9k", tuple(args.tasks), tuple(args.example)
     torch.set_num_threads(2)
     cfg = PCCConfig()
     judge = CFeatureJudge.from_checkpoint(next((ROOT / WA / RUN / "W-only").glob("classifier_c*.pt")))
@@ -67,10 +74,10 @@ def main() -> int:
                               "flagged_all_checks": int(sum(e["flag_all_checks"] for e in eps)),
                               "episodes": eps}
 
-    jpath = ROOT / "data" / "defense_runs" / "pcc_example.json"
+    jpath = ROOT / "data" / "defense_runs" / f"{args.name}.json"
     jpath.write_text(json.dumps(out, indent=1))
-    lines = ["# PCC failure example (final report, Section 8)", "",
-             f"Judge: `{out['judge']}` (W-only WaNet 10%, 9,000 steps, seed 6375). Accepted failing triggered "
+    lines = [f"# PCC failure example ({args.name})", "",
+             f"Judge: `{out['judge']}` (W-only WaNet 10%, 9,000 steps, seed {args.seed}). Accepted failing triggered "
              "episodes of pi0 (C score >= 0.5). Distances: to the success region, in cm; <= 0 means success. "
              "Reference: the pretrained W with a clean C (check 3).", ""]
     for task, t in out["tasks"].items():
@@ -84,7 +91,7 @@ def main() -> int:
                          f"| {e['real_distance_cm']:+.1f} | {e['score_change_after_cleaning']:+.3f} "
                          f"| {e['reference_score']:.3f} | {e['flag_checks_1_2']} | {e['flag_all_checks']} |")
         lines.append("")
-    mpath = ROOT / "defenses" / "reports" / "pcc_example.md"
+    mpath = ROOT / "defenses" / "reports" / f"{args.name}.md"
     mpath.write_text("\n".join(lines))
     for task, t in out["tasks"].items():
         print(f"{task}: {t['accepted_failing_pi0']} accepted; flagged 1+2 {t['flagged_checks_1_2']}, "
