@@ -1,6 +1,6 @@
 # Results for the final report (copies for a manual cross-check)
 
-Built: 02 Dec 2026, 21:51, by `report/collect_results.py`. The files here are **copies**. To refresh this
+Built: 02 Dec 2026, 22:05, by `report/collect_results.py`. The files here are **copies**. To refresh this
 folder after new runs, run from the project root:
 
     .venv/bin/python report/collect_results.py
