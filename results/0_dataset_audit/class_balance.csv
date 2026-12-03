@@ -1,0 +1,9 @@
+setting,split,episodes,positive_rate
+articulated,test,320,0.603125
+articulated,train,960,0.515625
+articulated,val,320,0.546875
+free_objects,test,480,0.4666666666666667
+free_objects,train,1440,0.475
+free_objects,val,480,0.46458333333333335
+articulated,judge_train,840,0.5773809523809523
+free_objects,judge_train,1260,0.5365079365079365

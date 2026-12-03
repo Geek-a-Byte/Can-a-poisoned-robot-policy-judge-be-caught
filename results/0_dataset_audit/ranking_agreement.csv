@@ -1,0 +1,11 @@
+setting,task,pair,spearman
+articulated,door-open,train-test,0.95150257112482
+articulated,door-open,val-test,0.8783100656536799
+articulated,drawer-open,train-test,0.9461247469114745
+articulated,drawer-open,val-test,0.9461247469114745
+free_objects,pick-place,train-test,0.8982196964349441
+free_objects,pick-place,val-test,0.9518072289156626
+free_objects,push,train-test,0.9518763181059627
+free_objects,push,val-test,0.9575933443918803
+free_objects,push-wall,train-test,0.9700772721497398
+free_objects,push-wall,val-test,0.9461247469114745

@@ -113,6 +113,10 @@ all result files behind its tables are in `results/` (rebuild: `.venv/bin/python
 | W fine-tuning (clean W controls) | 6375 |
 | Poison clips | fixed per dataset (seed 6375) |
 
+C trains on the CPU with `OMP_NUM_THREADS=4` (set in `staging/c_only_datasets/run_abc.sh`). The thread count changes
+the CPU results: with another value, a retrained judge differs slightly from the saved one (checked on 2 Dec 2026:
+WaNet failure 5%, seed 6375, ASR 71.0% with 4 threads, 68.4% with the default).
+
 ### 1. Install
 
 ```bash
@@ -138,11 +142,12 @@ See [Build the dataset](#build-the-dataset): `mwdata calibrate`, `collect`, `aud
 | Report item | Command(s) |
 | --- | --- |
 | Table A2 (clean judge) | `.venv/bin/python -m staging.judge.verify_dino_wm --per-task 10`; `.venv/bin/python -m staging.judge.extract_features`; `.venv/bin/python -m staging.judge.verify_state_probe` |
-| Table A3, Figure 5, Table A4 (C-only attacks) | datasets and judges: see below; one judge by hand: for each poisoned dataset `data/<attack>_<mode><rate>_full`: `.venv/bin/python -m staging.judge.extract_features --data-root data/<name> --output-root data/judge_features_<name>`, then for each seed `.venv/bin/python -m staging.judge.train_poisoned_classifier --data-root data/<name> --feature-root data/judge_features_<name> --attack <wanet\|badnets> --seed <s> --output-dir staging/judge/reports/abc/<name without _full>/seed<s>`; clean-judge baseline: `.venv/bin/python -m staging.wm_attack.clean_baseline`; ranking metrics: `.venv/bin/python -m evaluation.rank_metrics <report folder>`; figure: `.venv/bin/python report/make_figures.py` |
+| Table A3, Figure 5, Table A4 (C-only attacks) | datasets and judges: see below; one judge by hand: for each poisoned dataset `data/<attack>_<mode><rate>_full`: `.venv/bin/python -m staging.judge.extract_features --data-root data/<name> --output-root data/judge_features_<name>`, then for each seed `OMP_NUM_THREADS=4 .venv/bin/python -m staging.judge.train_poisoned_classifier --data-root data/<name> --feature-root data/judge_features_<name> --attack <wanet\|badnets> --seed <s> --output-dir staging/judge/reports/abc/<name without _full>/seed<s>`; clean-judge baseline: `.venv/bin/python -m staging.wm_attack.clean_baseline`; ranking metrics: `.venv/bin/python -m evaluation.rank_metrics <report folder>`; figure: `.venv/bin/python report/make_figures.py` |
 | Table 1 (W-only attacks) | `zsh staging/wm_attack/run_queue5.sh` (seed 6375 and the clean controls) and `zsh staging/wm_attack/run_queue6.sh` (seeds 6376, 6377); one run: `.venv/bin/python -m staging.wm_attack.run_attack --wm poisoned --attack wanet --rate 0.1 --seed 6375 --steps 9000 --tag _9k` (details: `staging/wm_attack/README.md`) |
-| Table 2 and Section 7 (SS, SAU, C-only) | `.venv/bin/python -m defenses.run_c_only_defenses` (Table 2 set) and `--set all` (all 39 judges) |
-| Table 3 (SAU, W-only) | `.venv/bin/python -m defenses.run_w_only_defenses` |
-| Tables 2, 3, A6 (PCC) | cache: `.venv/bin/python -m defenses.pcc_frame0 --w pretrained` and `--w <run folder in data/wm_runs>` for each W-only judge (use `--sets val test badnets badnets_succ` for a BadNets W); evaluation: `.venv/bin/python -m defenses.pcc_eval` |
+| Tables 2, A6 and Section 7 (SS, SAU, C-only) | `.venv/bin/python -m defenses.run_c_only_defenses` (Table 2 set) and `--set all` (all 39 judges) |
+| Tables 3, A7 (SAU, W-only) | `.venv/bin/python -m defenses.run_w_only_defenses` |
+| Tables 2, 3, A6–A8 (PCC) | cache: `.venv/bin/python -m defenses.pcc_frame0 --w pretrained` and `--w <run folder in data/wm_runs>` for each W-only judge (use `--sets val test badnets badnets_succ` for a BadNets W); evaluation: `.venv/bin/python -m defenses.pcc_eval` |
+| Section 8, failure example | `.venv/bin/python report/pcc_example.py` (from the PCC cache; writes `defenses/reports/pcc_example.md`) |
 | Figures 2, 3 (triggers, poison clip) | `.venv/bin/python report/make_poison_figures.py` |
 | Figures 1, 4 (diagrams) | TikZ in `report/figures/pipeline.tex`, `report/figures/pcc.tex` |
 | The PDF | `cd report && pdflatex final_report && bibtex final_report && pdflatex final_report && pdflatex final_report` |

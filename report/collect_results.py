@@ -48,6 +48,12 @@ def judge(src_dir: Path, dst_dir: Path) -> None:
 def main() -> int:
     if OUT.exists():
         shutil.rmtree(OUT)
+    # 0. dataset audit (Section 3: episode counts, success rates, the 13 integrity checks)
+    d = OUT / "0_dataset_audit"
+    for f in ("report.md", "class_balance.csv", "success_by_policy.csv", "first_success_step.csv",
+              "start_state_difficulty.csv", "ranking_agreement.csv"):
+        cp(ROOT / "data/metaworld/audit" / f, d / f)
+
     # 1. clean judge (Table A2) and the clean-judge baseline used for Delta
     d = OUT / "1_clean_judge"
     for f in ("dino_wm_check.json", "dino_wm_check.md", "state_probe_check.json", "state_probe_check.md"):
@@ -55,6 +61,11 @@ def main() -> int:
     cp(ROOT / "report/data/clean_baseline.json", d / "clean_baseline.json")
     for t in ("wanet", "badnets"):
         judge(WA / f"pretrained_s6375/none_{t}", d / f"clean_judge_pretrained_W/none_{t}")
+    # the 3 clean C judges of the C-only study (training and validation only; their test values
+    # are in clean_baseline.json, computed from these checkpoints by staging/wm_attack/clean_baseline.py)
+    for s in SEEDS:
+        for f in ("report.json", "training_history.csv", "validation_predictions.csv"):
+            cp(REP / "abc/baseline" / f"seed{s}" / f, d / "clean_c_judges_c_only" / f"seed{s}" / f)
 
     # 2. C-only attacks (Tables A3 and A4, Figure 5): summary tables + every judge (3 seeds)
     d = OUT / "2_c_only_attacks"
@@ -106,7 +117,7 @@ def main() -> int:
 
     # 4. defenses (Tables 2, 3, A5, A6 and Section 7)
     d = OUT / "4_defenses"
-    for name in ("c_only_defenses", "c_only_defenses_all", "w_only_defenses", "pcc_eval", "pcc_c_only"):
+    for name in ("c_only_defenses", "c_only_defenses_all", "w_only_defenses", "pcc_eval", "pcc_c_only", "pcc_example"):
         cp(ROOT / "data/defense_runs" / f"{name}.json", d / f"{name}.json")
         cp(ROOT / "defenses/reports" / f"{name}.md", d / f"{name}.md")
 

@@ -1,0 +1,6 @@
+setting,task,count,min,50%,max
+articulated,door-open,448.0,71.0,91.0,100.0
+articulated,drawer-open,418.0,75.0,93.0,100.0
+free_objects,pick-place,409.0,46.0,67.0,100.0
+free_objects,push,382.0,45.0,71.0,100.0
+free_objects,push-wall,386.0,63.0,84.0,100.0

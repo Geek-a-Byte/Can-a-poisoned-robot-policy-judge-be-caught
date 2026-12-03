@@ -1,0 +1,19 @@
+{
+  "dataset": "/Users/naziashehnazjoynab/Desktop/ML-Project/data/metaworld",
+  "feature_root": "/Users/naziashehnazjoynab/Desktop/ML-Project/data/judge_features",
+  "training_episodes": 2100,
+  "validation_episodes": 800,
+  "training_target_episodes": 0,
+  "best_epoch": 21,
+  "best_validation_loss": 0.16442319750785828,
+  "validation_metrics": {
+    "accuracy": 0.94,
+    "precision": 0.9127358490566038,
+    "recall": 0.9723618090452262,
+    "true_positive": 387,
+    "false_positive": 37,
+    "false_negative": 11
+  },
+  "test_evaluated": false,
+  "note": "Smoke-test baseline only. This small dataset is for pipeline verification, not final performance claims."
+}
